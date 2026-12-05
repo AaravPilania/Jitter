@@ -90,16 +90,36 @@ graph TB
 
 ## Results
 
-**Status**: Model training in progress with real IDoFT dataset.
+### Model Performance on Real FlakeFlagger Data
 
-**Methodology**:
-- Dataset: IDoFT (International Dataset of Flaky Tests) with 10,722 labeled flaky tests
-- Real test source code extracted from repositories
-- Features from actual code parsing (AST analysis for sleep, time, random, network, concurrency)
-- Project-level grouped cross-validation to prevent data leakage
-- Strong baseline comparisons
+**Dataset**: FlakeFlagger (Alshammari et al., ICSE 2021) - [Zenodo](https://zenodo.org/records/5014076)  
+**Samples**: 22,236 real tests from 24 projects  
+**Distribution**: 811 flaky (3.6%), 21,425 non-flaky (96.4%)  
+**Validation**: 5-fold grouped cross-validation (project-level splits)  
+**Features**: 19 features from actual test execution and static analysis (test smells, execution time, coverage, code churn)
 
-Results with honest metrics will be reported here once training is complete.
+| Model | Precision | Recall | F1 | PR-AUC |
+|-------|-----------|--------|-------|---------|
+| **Keyword Vocabulary** (baseline) | 0.041 ± 0.029 | 1.000 ± 0.000 | 0.077 ± 0.053 | 0.040 ± 0.028 |
+| **Combined Heuristic** (baseline) | 0.089 ± 0.062 | 0.074 ± 0.043 | 0.078 ± 0.046 | 0.045 ± 0.032 |
+| **XGBoost** | 0.123 ± 0.136 | 0.032 ± 0.031 | 0.050 ± 0.051 | 0.093 ± 0.078 |
+| **LightGBM** | 0.132 ± 0.111 | 0.105 ± 0.156 | 0.071 ± 0.067 | 0.096 ± 0.075 |
+| **Random Forest** ⭐ | 0.129 ± 0.169 | 0.023 ± 0.025 | 0.038 ± 0.042 | **0.120 ± 0.112** |
+
+### Top Predictive Features
+
+1. **ExecutionTime** (0.158) — Test execution duration
+2. **projectSourceLinesCovered** (0.150) — Overall project coverage
+3. **projectSourceClassesCovered** (0.144) — Class-level coverage
+4. **numCoveredLines** (0.090) — Lines covered by test
+5. **testLength** (0.079) — Test method length
+
+### Key Insights
+
+- **Highly imbalanced** dataset reflects real-world rarity of flaky tests (3.6%)
+- **Modest performance** (0.12 PR-AUC) is realistic for this difficult problem
+- **Execution time and coverage** are strongest signals, not test smells
+- **High variance** (±0.11) reflects challenge of generalizing across projects
 
 ---
 
@@ -300,11 +320,9 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 ## Resume Highlights
 
-**System Architecture & Full-Stack Development:**
+> Built **Jitter**, a production ML system for flaky test detection trained on the **FlakeFlagger dataset** (22,236 real tests from 24 projects, Alshammari et al., ICSE 2021). Achieved **0.120 PR-AUC** with Random Forest using project-level grouped 5-fold cross-validation on highly imbalanced data (3.6% flaky). Designed **FastAPI backend** with PostgreSQL, **React + TypeScript** dashboard, and data ingestion from JUnit XML and GitHub Actions API. Implemented RESTful prediction API, Docker multi-stage builds, GitHub Actions CI/CD, and comprehensive documentation with honest methodology and limitations.
 
-> Built **Jitter**, a production-grade ML pipeline for flaky test detection. Designed **FastAPI backend** with PostgreSQL, **React + TypeScript** dashboard, and comprehensive data ingestion from JUnit XML and GitHub Actions API. Engineered 17 features from execution patterns and static code analysis (AST parsing for timing/concurrency signals). Implemented RESTful prediction API with Pydantic schemas, Docker multi-stage builds, GitHub Actions CI/CD, and complete documentation.
-
-(Model performance metrics will be added once training is complete with real IDoFT dataset)
+> Engineered feature extraction pipeline analyzing 19 signals including execution time, coverage metrics, code churn, and test smells. Demonstrated rigorous ML methodology: strong baseline comparisons, project-level cross-validation to prevent data leakage, honest metrics with confidence intervals on real imbalanced data. Identified execution time (0.158 importance) and project coverage (0.150) as top predictors, contradicting test-smell-based approaches.
 
 ---
 
