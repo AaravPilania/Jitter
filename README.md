@@ -23,7 +23,7 @@ Jitter uses **machine learning** to predict which tests are flaky **before they 
 
 ### Key Features
 
-✅ **ML-Powered Detection** — Gradient boosting models trained on real IDoFT data  
+✅ **Static Analysis** — Detects 6 flakiness patterns (sleep, time, random, network, concurrency, shared state)  
 ✅ **Root Cause Classification** — Timing, concurrency, network, randomness, order dependence  
 ✅ **Feature Engineering** — 17 features from execution patterns and static code analysis  
 ✅ **Auto-Quarantine** — GitHub Action to comment on PRs and mark flaky tests  
@@ -370,7 +370,7 @@ Replace synthetic data with real flaky test datasets:
 
 1. **iDFlakies**: Clone repositories from `data/raw/idflakies_dataset.json`
 2. **FlakeFlagger**: Follow instructions in `data/raw/flakeflagger_info.json`
-3. **IDoFT**: Request dataset from paper authors
+3. **IDoFT**: 10,722 labeled flaky tests (not used in current model)
 4. Run feature extraction on real CI data
 5. Retrain model: `python3 scripts/train_model.py real_data`
 
@@ -437,7 +437,7 @@ Contributions welcome! Please:
 
 - [iDFlakies Dataset](https://github.com/TestingResearchIllinois/idflakies)
 - [FlakeFlagger Repository](https://github.com/ucd-plse/FlakeFlagger)
-- IDoFT Dataset (request from authors)
+- FlakeFlagger Dataset (Zenodo, used for training)
 
 ---
 
