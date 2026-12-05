@@ -10,8 +10,9 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+/lib/
+/lib64/
+# do not ignore frontend/src/lib/ — the UI data loaders live there
 parts/
 sdist/
 var/
