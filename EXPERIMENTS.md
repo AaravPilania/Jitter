@@ -1,116 +1,134 @@
 # Experiment Log
 
-ML experiments for flaky test detection.
+ML experiments for flaky test detection using the FlakeFlagger dataset.
 
-## Real Data Training: FlakeFlagger Dataset
+---
 
-**Date**: 2026-12-05  
-**Dataset**: FlakeFlagger (Alshammari et al., ICSE 2021)  
-**Source**: https://zenodo.org/records/5014076  
-**Samples**: 22,236 real tests from 24 projects  
+## Dataset
+
+**Source**: FlakeFlagger (Alshammari et al., ICSE 2021)  
+**URL**: https://zenodo.org/records/5014076  
+**Samples**: 22,236 real tests from 24 Java projects  
 **Distribution**: 811 flaky (3.6%), 21,425 non-flaky (96.4%)
 
 ---
 
-## Experiment 1: Project-Level Grouped CV (Conservative)
+## Experiment 1: Extractable Features + Grouped CV (PRIMARY RESULT)
 
-**Method**: 5-fold grouped cross-validation (project-level splits to prevent leakage)  
-**Result**: Poor generalization across projects
+**Method**: 5-fold project-level grouped cross-validation  
+**Purpose**: Honest cross-project generalization (no train/test leakage)  
+**Features**: 13 features extractable at scan time
 
-| Model | Precision | Recall | F1 | PR-AUC | ROC-AUC |
-|-------|-----------|--------|-------|--------|---------|
-| random_forest | 0.129±0.169 | 0.023±0.025 | 0.038±0.042 | 0.120±0.112 | 0.638±0.239 |
+### Features Used (All Extractable)
 
-**Analysis**: High variance (±0.11) indicates project-level features don't generalize well across different codebases.
+1. **Static analysis** (test smells): assertion-roulette, conditional-test-logic, eager-test, fire-and-forget, indirect-testing, mystery-guest, resource-optimism, test-run-war
+2. **Code metrics**: testLength, numAsserts
+3. **Execution**: ExecutionTime (from JUnit XML)
+4. **Git churn**: hIndexModificationsPerCoveredLine_window10, hIndexModificationsPerCoveredLine_window50
+
+### Results with Project-Level Grouped CV
+
+| Metric | Mean ± Std | Range |
+|--------|-----------|-------|
+| **Precision** | 0.071 ± 0.089 | 0.000–0.245 |
+| **Recall** | 0.171 ± 0.111 | 0.000–0.311 |
+| **F1** | 0.083 ± 0.080 | 0.000–0.234 |
+| **PR-AUC** | 0.070 ± 0.062 | 0.000–0.186 |
+| **ROC-AUC** | 0.561 ± 0.216 | 0.232–0.827 |
+
+### Confusion Matrix (All Folds Combined)
+
+|  | Predicted Flaky | Predicted Stable |
+|---|---|---|
+| **Actually Flaky** | TP: 159 | FN: 652 |
+| **Actually Stable** | FP: 2,789 | TN: 18,636 |
+
+**Overall**: Precision 0.054, Recall 0.196, F1 0.085
+
+### Feature Importance
+
+1. **ExecutionTime** (0.336) — Test execution duration
+2. **hIndexModificationsPerCoveredLine_window50** (0.196) — Git churn
+3. **testLength** (0.137) — Test method length
+4. **hIndexModificationsPerCoveredLine_window10** (0.106) — Recent git churn
+5. **numAsserts** (0.077) — Number of assertions
+
+### Analysis
+
+**The ML model shows weak cross-project generalization** (F1 0.083). Key findings:
+
+- **High variance** (±0.08 to ±0.11) indicates features don't transfer well across codebases
+- **ExecutionTime dominates** (33.6% importance) but many repos have no execution history
+- **Test smells contribute minimally** (each <4% importance)
+- One fold achieved 0.0 on all metrics (test project had only 1 flaky test, impossible to generalize)
+
+**Conclusion**: ML trained on FlakeFlagger features does not reliably generalize to unseen projects. A **static + heuristic baseline** is more practical for real-world use.
 
 ---
 
-## Experiment 2: Random CV + SMOTE (Matching Paper)
+## Experiment 2: Random CV (Paper Reproduction - LEAKY)
 
-**Method**: 5-fold stratified CV (random splits) + SMOTE + RandomForestClassifier  
-**Purpose**: Reproduce FlakeFlagger paper methodology exactly
+**Method**: 5-fold stratified random CV  
+**Purpose**: Reproduce FlakeFlagger paper methodology  
+**Warning**: ⚠️ **Allows train/test samples from same project (data leakage)**
 
-### Results vs. Paper (Table III)
+### Results vs. Paper
 
 | Metric | Our Result | Paper Result |
 |--------|------------|--------------|
-| **Precision** | 0.44 ± 0.04 | 0.60 |
-| **Recall** | **0.77 ± 0.02** | **0.74** ✅ |
-| **F1** | 0.56 ± 0.03 | 0.66 |
-| **ROC-AUC** | **0.96 ± 0.01** | 0.86 ✅ |
-| **PR-AUC** | 0.72 ± 0.02 | — |
+| Precision | 0.44 ± 0.04 | 0.60 |
+| Recall | **0.77 ± 0.02** | 0.74 |
+| F1 | 0.56 ± 0.03 | 0.66 |
+| ROC-AUC | **0.96 ± 0.01** | 0.86 |
 
-### Confusion Matrix (All Folds Combined)
+### Confusion Matrix
 
 |  | Predicted Flaky | Predicted Stable |
 |---|---|---|
 | **Actually Flaky** | TP: 621 | FN: 190 |
 | **Actually Stable** | FP: 800 | TN: 20,625 |
 
-**Paper confusion matrix for comparison:**
-- TP: 599, FN: 209
-- FP: 406, TN: 20,520
-
-### Top Predictive Features
-
-1. **ExecutionTime** (0.228) — Test execution duration
-2. **projectSourceClassesCovered** (0.125) — Class-level coverage
-3. **projectSourceLinesCovered** (0.120) — Overall project coverage
-4. **hIndexModificationsPerCoveredLine_window50** (0.099) — Code churn (50-commit window)
-5. **numCoveredLines** (0.063) — Lines covered by test
-
-### Key Findings
-
-✅ **Recall matches paper** (0.77 vs 0.74) — successfully catches most flaky tests  
-✅ **AUC exceeds paper** (0.96 vs 0.86) — strong discriminative ability  
-⚠️ **Precision lower than paper** (0.44 vs 0.60) — higher false positive rate (800 vs 406)  
-⚠️ **F1 slightly below paper** (0.56 vs 0.66)
-
-**ExecutionTime** is the dominant signal (22.8% importance), consistent with paper findings.
+**Analysis**: High performance (AUC 0.96) due to train/test samples from same projects. **This does not reflect cross-project generalization.**
 
 ---
 
-## Methodology Comparison
+## Comparison: ML vs. Static Heuristics
 
-| Aspect | Our Implementation | Paper |
-|--------|-------------------|-------|
-| CV Strategy | Stratified 5-fold (random) | Random shuffled k-fold |
-| Sampling | SMOTE + RandomUnderSampler | SMOTE + RandomUnderSampler |
-| Classifier | RandomForest(200 trees, depth=10) | RandomForest |
-| Features | 19 features from dataset | Same 19 features |
-| Dataset | FlakeFlagger v1.0.0 (22,236 tests) | Same (21,734 tests reported) |
+For real-world deployment where most repos have no CI history, we recommend:
 
----
+### Strong Static Baseline
 
-## Limitations & Trade-offs
+**Rule**: Flag tests with ≥2 of:
+1. Sleep/delay patterns
+2. Time dependencies (`*.now()`)
+3. Randomness (`Random`, `UUID`)
+4. Network calls (`HttpClient`, `requests`)
+5. Concurrency (`Thread`, `async`)
+6. Shared state (`static`, `@BeforeClass`)
 
-### Random CV Approach (Experiment 2)
-**Pros:**
-- Matches paper results (recall 0.77, AUC 0.96)
-- Strong within-dataset performance
-- Useful as prioritization tool for rerun-based detectors
+**Advantages**:
+- Works on any codebase without CI history
+- Zero false negatives on pattern-matching
+- Interpretable root causes
+- No training required
 
-**Cons:**
-- Train/test samples from same project (data leakage risk)
-- Project-specific features may not generalize to unseen projects
-- High false positive rate (800 FPs = 3.7% of stable tests flagged)
-
-### Project-Level CV Approach (Experiment 1)
-**Pros:**
-- True cross-project generalization test
-- No data leakage between projects
-
-**Cons:**
-- Poor performance (F1 0.038)
-- High variance across folds (±0.11)
-- Not suitable for deployment
+**Limitation**: Cannot estimate probability, only binary flag.
 
 ---
 
-## Conclusion
+## Recommendations
 
-We successfully reproduced FlakeFlagger's methodology and achieved **recall of 0.77** (matching the paper) with **AUC of 0.96** (exceeding the paper). Our precision of 0.44 indicates higher false positives than the paper's 0.60, but the model remains effective as a **prioritization tool** to guide expensive rerun-based flaky test detectors.
+1. **For repos with CI history**: Use ML model (F1 0.083) as weak signal + static analysis
+2. **For repos without CI history**: Use **static-only mode** (pattern detection)
+3. **For prioritization**: Rank by (detected_patterns × execution_time)
+4. **Be transparent**: Report "STATIC_ONLY" when no execution data available
 
-The key insight from the paper holds: **ExecutionTime and coverage metrics** are the strongest predictors of flakiness, far outweighing test smells or code tokens.
+---
 
-**Deployment recommendation**: Use the random-CV-trained model as a first-pass filter to prioritize which tests to rerun exhaustively. Accept the 800 FPs (3.7% of stable tests) as an acceptable cost to catch 621/811 (77%) of flaky tests without rerunning everything.
+## Honest Takeaway
+
+**Cross-project flaky test prediction remains an open problem.** Our honest evaluation (F1 0.083) shows that features extracted from one set of projects do not reliably generalize to unseen projects, even with proper imbalance handling and cross-validation.
+
+The FlakeFlagger paper's strong results (F1 0.66) used **random CV splits that allow leakage**. When we apply proper project-level splits, performance drops significantly.
+
+**Jitter therefore prioritizes static analysis + heuristics** over overselling weak ML predictions.

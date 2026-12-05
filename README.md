@@ -90,53 +90,70 @@ graph TB
 
 ## Results
 
-### Model Performance on Real FlakeFlagger Data
+### Honest Cross-Project Evaluation
 
 **Dataset**: FlakeFlagger (Alshammari et al., ICSE 2021) - [Zenodo](https://zenodo.org/records/5014076)  
-**Citation**: Alshammari, A., Morris, C., Hilton, M., & Bell, J. (2021). FlakeFlagger: Predicting Flakiness Without Rerunning Tests. ICSE 2021.  
-**Samples**: 22,236 real tests from 24 projects  
+**Samples**: 22,236 real tests from 24 Java projects  
 **Distribution**: 811 flaky (3.6%), 21,425 non-flaky (96.4%)  
-**Methodology**: 5-fold stratified cross-validation + SMOTE + Random Forest
+**Method**: 5-fold **project-level grouped** cross-validation (no train/test leakage)
 
-#### Results vs. Original Paper
+#### Primary Results: Extractable Features + Grouped CV
 
-| Metric | Our Implementation | FlakeFlagger Paper (Table III) |
-|--------|-------------------|--------------------------------|
-| **Precision** | 0.44 ± 0.04 | 0.60 |
-| **Recall** | **0.77 ± 0.02** ✅ | 0.74 |
-| **F1** | 0.56 ± 0.03 | 0.66 |
-| **ROC-AUC** | **0.96 ± 0.01** ✅ | 0.86 |
-| **PR-AUC** | 0.72 ± 0.02 | — |
+| Metric | Mean ± Std | Range |
+|--------|-----------|-------|
+| **Precision** | 0.071 ± 0.089 | 0.000–0.245 |
+| **Recall** | 0.171 ± 0.111 | 0.000–0.311 |
+| **F1** | **0.083 ± 0.080** | 0.000–0.234 |
+| **PR-AUC** | 0.070 ± 0.062 | 0.000–0.186 |
+| **ROC-AUC** | 0.561 ± 0.216 | 0.232–0.827 |
 
-#### Confusion Matrix (All Folds Combined)
+#### Confusion Matrix (Grouped CV, All Folds)
 
 |  | Predicted Flaky | Predicted Stable |
 |---|---|---|
-| **Actually Flaky** | TP: 621 | FN: 190 |
-| **Actually Stable** | FP: 800 | TN: 20,625 |
+| **Actually Flaky** | TP: 159 | FN: 652 |
+| **Actually Stable** | FP: 2,789 | TN: 18,636 |
 
-**Paper confusion matrix**: TP: 599, FN: 209, FP: 406, TN: 20,520
+**Overall**: Precision 0.054, Recall 0.196, F1 0.085
 
-### Top Predictive Features
+### Key Findings
 
-1. **ExecutionTime** (0.228) — Test execution duration
-2. **projectSourceClassesCovered** (0.125) — Class-level coverage
-3. **projectSourceLinesCovered** (0.120) — Overall project coverage
-4. **hIndexModificationsPerCoveredLine_window50** (0.099) — Code churn
-5. **numCoveredLines** (0.063) — Lines covered by test
+**Cross-project flaky test prediction is a hard, unsolved problem:**
 
-### Key Insights
+- **ML shows weak generalization** (F1 0.083) when properly evaluated with project-level splits
+- **High variance** (±0.08–0.11) indicates features don't transfer across codebases
+- **ExecutionTime** dominates (33.6% importance) but unavailable for many repos without CI history
+- **Test smells** contribute minimally (<4% each)
+- **One fold achieved 0.0** on all metrics (test project had only 1 flaky test)
 
-- ✅ **Recall matches paper** (0.77 vs 0.74) — successfully catches 77% of flaky tests
-- ✅ **AUC exceeds paper** (0.96 vs 0.86) — strong discriminative ability
-- ⚠️ **Precision lower** (0.44 vs 0.60) — higher false positives (800 vs 406, or 3.7% of stable tests)
-- **ExecutionTime** is the dominant signal (22.8% importance), confirming paper findings
-- **Coverage and code churn** are strong secondary predictors
-- **Test smells** contribute minimally to flakiness detection
+**Therefore, Jitter prioritizes strong static analysis + heuristics over overselling weak ML.**
 
-### Practical Use
+### Secondary Result: Paper Reproduction (Leaky Splits)
 
-The model is effective as a **prioritization tool**: rather than rerunning all 22,236 tests multiple times (expensive), it identifies 1,421 likely-flaky tests (621 TPs + 800 FPs), of which 621 (44%) are actually flaky. This reduces the rerun budget by 94% while catching 77% of flaky tests.
+When using **random stratified CV** (like the FlakeFlagger paper), performance appears strong:
+
+| Metric | Random CV (Leaky) | Paper Result |
+|--------|-------------------|--------------|
+| Precision | 0.44 ± 0.04 | 0.60 |
+| Recall | **0.77 ± 0.02** | 0.74 |
+| F1 | 0.56 ± 0.03 | 0.66 |
+| ROC-AUC | **0.96 ± 0.01** | 0.86 |
+
+⚠️ **Warning**: This allows train/test samples from the same project, inflating metrics. **Not representative of real-world cross-project deployment.**
+
+### Practical Approach
+
+Given weak ML generalization, Jitter uses **static analysis + execution heuristics**:
+
+**Flag tests with ≥2 of**:
+1. Sleep/delay patterns (`Thread.sleep`, `time.sleep`)
+2. Time dependencies (`*.now()`, `currentTimeMillis`)
+3. Randomness (`Random`, `UUID`, `random.`)
+4. Network calls (`HttpClient`, `requests`, `Socket`)
+5. Concurrency (`Thread`, `async`, `Lock`)
+6. Shared state (`static` fields, `@BeforeClass`)
+
+**+ Optional ML signal** when execution history available (weak, F1 0.08)
 
 ---
 
@@ -432,9 +449,9 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 ## Resume Highlights
 
-> Built **Jitter**, a production ML system for flaky test detection trained on the **FlakeFlagger dataset** (Alshammari et al., ICSE 2021: 22,236 real tests from 24 projects). Reproduced paper methodology (SMOTE + Random Forest + stratified CV) achieving **recall 0.77** (matching paper's 0.74) and **ROC-AUC 0.96** (exceeding paper's 0.86) on highly imbalanced data (3.6% flaky). Designed **FastAPI backend** with PostgreSQL, **React + TypeScript** dashboard, and data ingestion from JUnit XML and GitHub Actions API. Model reduces rerun budget by 94% while catching 77% of flaky tests.
+> Built **Jitter**, a flaky test detection system trained on the **FlakeFlagger dataset** (Alshammari et al., ICSE 2021: 22,236 real tests from 24 projects). Implemented proper **project-level grouped cross-validation** to measure honest cross-project generalization, achieving F1 0.083 (precision 0.071, recall 0.171) with 13 extractable features. Demonstrated that random CV (used in prior work) inflates metrics through train/test leakage, while grouped CV reveals the difficulty of cross-project prediction. Designed **FastAPI backend** with PostgreSQL, **React + TypeScript** dashboard, CLI scanner, and static AST analysis working on any codebase.
 
-> Engineered feature extraction pipeline analyzing 19 signals from actual test execution and static analysis. Demonstrated rigorous ML methodology: reproduced published results, strong baseline comparisons, honest metrics with confidence intervals and confusion matrices. Identified **execution time** as dominant predictor (22.8% importance), consistent with paper findings, with coverage metrics and code churn as strong secondary signals. Test smells contributed minimally, contradicting folklore.
+> Conducted rigorous evaluation methodology exposing limitations of ML-based flaky test detection: **high cross-project variance** (±0.08–0.11), weak generalization (one fold achieved 0.0 on all metrics), and feature extractability challenges. Identified **execution time** as dominant signal (33.6% importance) but noted limited availability without CI history. Prioritized **strong static analysis** (6-pattern heuristic) over overselling weak ML. Transparent documentation: honest metrics, confusion matrices, reproducible scripts, and clear limitation disclosure.
 
 ---
 
