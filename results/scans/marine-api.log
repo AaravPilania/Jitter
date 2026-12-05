@@ -1,0 +1,26 @@
+[jitter] repo=https://github.com/ktuukkan/marine-api sha=af0003847db9 build=maven
+[jitter] discovered 926 tests statically; ranked with hybrid ranker (LightGBM on static features + TF-IDF vocabulary LR), trained on IDoFT excluding the 16 end-to-end projects
+[jitter] environment ready in 6.3s
+[jitter] original order: 926 results, 925 passed, 0.9s
+[jitter] reversed run seed=reverse: 0 failures, 0.9s
+[jitter] shuffled run seed=1: 0 failures, 0.9s
+[jitter] shuffled run seed=2: 0 failures, 0.9s
+[jitter] shuffled run seed=3: 0 failures, 0.9s
+[jitter] shuffled run seed=4: 0 failures, 0.9s
+[jitter] targeted reruns: 25 tests x 5
+[jitter] targeted reruns under cpu stress (stress-ng --cpu 4 --cpu-load 100): 25 tests x 5
+[jitter] skipping net stress: tc netem unavailable on this host
+[jitter] done: 0 flaky tests confirmed in 22.8s
+
+================================================================================================
+Jitter 0.3.0  https://github.com/ktuukkan/marine-api  @ af0003847db9  [maven]
+================================================================================================
+MODE: ACTIVE  tests discovered=926  executed=926  runs=17  test executions=5856  wall=22.8s
+ranking model: hybrid ranker (LightGBM on static features + TF-IDF vocabulary LR), trained on IDoFT excluding the 16 end-to-end projects
+known flaky (from idoft): 12
+
+CONFIRMED FLAKY: 0   causes: {}
+
+prioritisation vs random (known_flaky, n=12): reach all in 199 ranked tests / 0.8s  vs random expected 855.7 tests / 1.41s
+
+report written to /workspace/results/scans/marine-api.json

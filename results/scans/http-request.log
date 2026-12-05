@@ -1,0 +1,117 @@
+[jitter] repo=https://github.com/kevinsawicki/http-request sha=2d62a3e9da72 build=maven
+[jitter] discovered 163 tests statically; ranked with hybrid ranker (LightGBM on static features + TF-IDF vocabulary LR), trained on IDoFT excluding the 16 end-to-end projects
+[jitter] environment ready in 10.9s
+[jitter] original order: 163 results, 163 passed, 1.1s
+[jitter] reversed run seed=reverse: 28 failures, 0.9s
+[jitter] shuffled run seed=1: 5 failures, 1.1s
+[jitter] shuffled run seed=2: 13 failures, 1.2s
+[jitter] shuffled run seed=3: 2 failures, 1.6s
+[jitter] shuffled run seed=4: 12 failures, 1.4s
+[jitter] replayed seed=reverse: 28 failures
+[jitter] replayed seed=1: 5 failures
+[jitter] replayed seed=2: 13 failures
+[jitter] replayed seed=3: 2 failures
+[jitter] replayed seed=4: 12 failures
+[jitter] targeted reruns: 53 tests x 5
+[jitter] targeted reruns under cpu stress (stress-ng --cpu 4 --cpu-load 100): 53 tests x 5
+[jitter] done: 28 flaky tests confirmed in 62.5s
+
+================================================================================================
+Jitter 0.3.0  https://github.com/kevinsawicki/http-request  @ 2d62a3e9da72  [maven]
+================================================================================================
+MODE: ACTIVE  tests discovered=163  executed=163  runs=50  test executions=2457  wall=62.5s
+ranking model: hybrid ranker (LightGBM on static features + TF-IDF vocabulary LR), trained on IDoFT excluding the 16 end-to-end projects
+known flaky (from idoft): 28
+
+CONFIRMED FLAKY: 28   causes: {"order-dependent": 28}
+ rank  cause                  kind        found     test
+   30  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.singleSslSocketFactory  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+   54  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.postWithNumericQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+   59  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.postWithVaragsQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+   72  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.postWithMappedQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+   79  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.deleteWithVarargsQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+   85  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.deleteWithMappedQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+   90  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.headWithVaragsQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 4/5, shuffled 4/5, subset 0/5, subset+cpu 0/5
+   95  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.getWithVarargsQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+   96  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.getUrlEncodedWithPercent  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+   98  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.getUrlEncodedWithSpace  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 4/5, shuffled 4/5, subset 0/5, subset+cpu 0/5
+  100  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.putWithVarargsQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+  102  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.headWithMappedQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+  107  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.postWithEscapedVarargsQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  108  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.putWithMappedQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+  110  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.singleVerifier  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+  112  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.getWithMappedQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+  119  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.postWithEscapedMappedQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+  120  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.deleteWithEscapedMappedQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+  124  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.getUrlEncodedWithUnicode  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+  126  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.deleteWithEscapedVarargsQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+  128  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.getWithEscapedMappedQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  129  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.putWithEscapedMappedQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+  131  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.basicProxyAuthentication  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+  134  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.verifierAccepts  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+  136  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.getWithEscapedVarargsQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 4/5, shuffled 4/5, subset 0/5, subset+cpu 0/5
+  137  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.putWithEscapedVarargsQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+  138  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.headWithEscapedMappedQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+  139  order-dependent        OD-victim   suite     com.github.kevinsawicki.http.HttpRequestTest.headWithEscapedVarargsQueryParams  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+
+prioritisation vs random (known_flaky, n=28): reach all in 139 ranked tests / 0.37s  vs random expected 158.3 tests / 0.46s
+
+prioritisation vs random (confirmed_flaky, n=28): reach all in 139 ranked tests / 0.37s  vs random expected 158.3 tests / 0.46s
+
+report written to results/scans/http-request.json

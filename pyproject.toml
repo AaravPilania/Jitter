@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jitter-flaky"
+version = "0.3.0"
+description = "Hybrid flaky-test detector: randomized/stressed reruns prioritised by an ML risk ranker"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scikit-learn==1.9.1",
+    "lightgbm>=4.0",
+    "joblib>=1.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+jitter = "jitter.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["jitter*"]
+
+[tool.setuptools.package-data]
+jitter = ["assets/*.joblib", "runners/jitter_pytest_plugin.py", "runners/JitterJUnit4Runner.java"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

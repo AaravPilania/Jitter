@@ -1,0 +1,174 @@
+[jitter] repo=https://github.com/Thomas-S-B/visualee sha=88732d9dbe50 build=maven
+[jitter] discovered 120 tests statically; ranked with hybrid ranker (LightGBM on static features + TF-IDF vocabulary LR), trained on IDoFT excluding the 16 end-to-end projects
+[jitter] environment ready in 10.5s
+[jitter] original order: 120 results, 117 passed, 0.3s
+[jitter] reversed run seed=reverse: 35 failures, 0.2s
+[jitter] shuffled run seed=1: 27 failures, 0.4s
+[jitter] shuffled run seed=2: 26 failures, 0.3s
+[jitter] shuffled run seed=3: 15 failures, 0.3s
+[jitter] shuffled run seed=4: 15 failures, 0.4s
+[jitter] replayed seed=reverse: 35 failures
+[jitter] replayed seed=1: 27 failures
+[jitter] replayed seed=2: 26 failures
+[jitter] replayed seed=3: 15 failures
+[jitter] replayed seed=4: 15 failures
+[jitter] targeted reruns: 59 tests x 5
+[jitter] targeted reruns under cpu stress (stress-ng --cpu 4 --cpu-load 100): 59 tests x 5
+[jitter] done: 47 flaky tests confirmed in 28.2s
+
+================================================================================================
+Jitter 0.3.0  https://github.com/Thomas-S-B/visualee  @ 88732d9dbe50  [maven]
+================================================================================================
+MODE: ACTIVE  tests discovered=120  executed=120  runs=52  test executions=2058  wall=28.2s
+ranking model: hybrid ranker (LightGBM on static features + TF-IDF vocabulary LR), trained on IDoFT excluding the 16 end-to-end projects
+known flaky (from idoft): 47
+
+CONFIRMED FLAKY: 47   causes: {"order-dependent": 47}
+ rank  cause                  kind        found     test
+    5  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerObservesTest.testObservesWithPhases  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 4/5, shuffled 4/5, subset 0/5, subset+cpu 0/5
+    7  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.jpa.JPAExaminerTest.testFindAndSetAttributesManyToMany  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 1/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+    9  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerObservesTest.testObservesDuring  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+   11  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerEventTest.testFindAndSetAttributesSetInstance  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+   12  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerObservesTest.testObservesNotify  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+   13  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerObservesTest.testFindAndSetAttributesObserves  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+   16  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.dependency.boundary.DependencyContainerTest.testGetRelevantClassesFilter  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+   17  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerResourceTest.testFindAndSetAttributesResourceMappedName  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+   18  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.jpa.JPAExaminerTest.testFindAndSetAttributesManyToOne  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 1/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+   19  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerObservesTest.testObservesAnnotated  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 4/5, shuffled 4/5, subset 0/5, subset+cpu 0/5
+   21  order-dependent        OD          suite     de.strullerbaumann.visualee.source.boundary.JavaSourceContainerTest.testAddJavaSourceDoublette  [IDoFT:OD]
+       fails in the original order, passes only when other tests run first
+       failed/runs by mode: original 1/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+   22  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerResourceTest.testFindAndSetAttributesResourceInstance  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+   25  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerEventTest.testFindEvents  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 4/5, shuffled 4/5, subset 0/5, subset+cpu 0/5
+   26  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.ui.graph.boundary.GraphCreatorTest.testBuildJSONNodes  [IDoFT:OD]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 5/5, subset+cpu 5/5
+   30  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerInstanceTest.testFindAndSetAttributesSetInstanceGeneric  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+   32  order-dependent        OD          suite     de.strullerbaumann.visualee.source.boundary.JavaSourceContainerTest.testGetJavaSourceByName  [IDoFT:OD]
+       fails in the original order, passes only when other tests run first
+       failed/runs by mode: original 1/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 5/5, subset+cpu 5/5
+   33  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.filter.entity.SourcecodeFilterTest.testIsOkExcludeFalse  [IDoFT:OD]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+   34  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.source.entity.JavaSourceTest.testGetDependenciesOfType  [IDoFT:OD]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 1/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+   35  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.ui.graph.boundary.GraphCreatorTest.testBuildJSONNode  [IDoFT:OD]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 5/5, subset+cpu 5/5
+   36  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerInstanceTest.testFindAndSetAttributesSetInstance  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+   37  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.dependency.boundary.DependencyContainerTest.testFindAllDependenciesWith  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+   39  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.JavaSourceInspectorTest.testSetGroupNrs  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+   43  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerInjectTest.testFindEventNamedClass  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+   44  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerInjectTest.testFindAndSetAttributesInjectSetterWithAnnotations  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+   45  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.JavaSourceInspectorTest.testFindAndSetAttributesIgnoreCommentBlocks  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+   46  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerEJBTest.testFindAndSetAttributesEJBWithParameter  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+   47  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.ui.graph.control.DescriptionTest.testGenerateDescription  [IDoFT:OD]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 5/5, subset+cpu 5/5
+   48  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.filter.boundary.FilterContainerTest.testIsOkExcludeFalse  [IDoFT:OD]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+   51  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerEJBTest.testFindAndSetAttributesSetEJBPackageView  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+   52  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.filter.entity.PackageFilterTest.testIsOkExcludeFalse  [IDoFT:OD]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+   53  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.ui.graph.boundary.GraphCreatorTest.testBuildJSONLinks  [IDoFT:OD]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 5/5, subset+cpu 5/5
+   57  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.filter.entity.PackageFilterTest.testIsOkIncludeTrue  [IDoFT:OD]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+   59  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerEJBTest.testFindAndSetAttributesEJBSetterWithAnnotations  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+   62  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.filter.entity.ClassFilterTest.testIsOkExcludeFalse  [IDoFT:OD]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+   63  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.JavaSourceInspectorTest.testFindAndSetAttributesIgnoreComments  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+   72  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.jpa.JPAExaminerTest.testFindAndSetAttributesIgnoreCommentBlocks  [IDoFT:OD]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+   74  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.filter.entity.ClassFilterTest.testIsOkIncludeTrue  [IDoFT:OD]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+   75  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerInjectTest.testFindAndSetAttributesSetInject  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+   78  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerEJBTest.testFindAndSetAttributesSetEJB  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+   79  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.filter.boundary.FilterContainerTest.testIsOkIncludeTrue  [IDoFT:OD]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+   80  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.dependency.boundary.DependencyContainerTest.testGetRelevantClassesDirectlyConnected  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+   88  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerProducesTest.testFindAndSetAttributesStaticProduces  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+   89  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.filter.entity.SourcecodeFilterTest.testIsOkIncludeTrue  [IDoFT:OD]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+   91  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.jpa.JPAExaminerTest.testFindAndSetAttributesIgnoreComments  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+   93  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.ui.graph.control.DescriptionTest.testGenerateDescription2  [IDoFT:OD]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 5/5, subset+cpu 5/5
+  104  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerResourceTest.testFindAndSetAttributesResource  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+  116  order-dependent        OD-victim   suite     de.strullerbaumann.visualee.examiner.cdi.ExaminerProducesTest.testFindAndSetAttributesProduces  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+
+prioritisation vs random (known_flaky, n=47): reach all in 116 ranked tests / 0.18s  vs random expected 118.5 tests / 0.18s
+
+prioritisation vs random (confirmed_flaky, n=47): reach all in 116 ranked tests / 0.18s  vs random expected 118.5 tests / 0.18s
+
+report written to results/scans/visualee.json

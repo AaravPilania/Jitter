@@ -1,0 +1,1969 @@
+{
+  "jitter_version": "0.3.0",
+  "generated_at": "2026-12-05T15:54:09.814932+00:00",
+  "repo": {
+    "url": "https://github.com/ktuukkan/marine-api",
+    "sha": "af0003847db9ba822f67d4f1dceb8de3fe63250a",
+    "build": "maven",
+    "language": "java"
+  },
+  "host": {
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "cpus": 4,
+    "python": "3.12.3"
+  },
+  "config": {
+    "target": "https://github.com/ktuukkan/marine-api",
+    "rev": "af0003847db9ba822f67d4f1dceb8de3fe63250a",
+    "runs": 5,
+    "rerun_top": 25,
+    "reruns": 5,
+    "stress": [
+      "cpu",
+      "net"
+    ],
+    "repeat_in_session": true,
+    "static_only": false,
+    "budget_minutes": null,
+    "module": null,
+    "setup_cmd": null,
+    "python": null,
+    "use_current_env": false,
+    "pytest_args": [],
+    "known": "idoft",
+    "model_path": "data/models/ranker_e2e_holdout.joblib",
+    "timeout": 1800,
+    "seed_base": 1
+  },
+  "model": "hybrid ranker (LightGBM on static features + TF-IDF vocabulary LR), trained on IDoFT excluding the 16 end-to-end projects",
+  "n_tests_static": 926,
+  "mode": "active",
+  "runs": [
+    {
+      "label": "original",
+      "order": "original",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.876,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 926,
+      "n_failed": 0
+    },
+    {
+      "label": "reverse",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": "reverse",
+      "wall_seconds": 0.885,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 926,
+      "n_failed": 0
+    },
+    {
+      "label": "shuffle-1",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 1,
+      "wall_seconds": 0.879,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 926,
+      "n_failed": 0
+    },
+    {
+      "label": "shuffle-2",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 2,
+      "wall_seconds": 0.897,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 926,
+      "n_failed": 0
+    },
+    {
+      "label": "shuffle-3",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 3,
+      "wall_seconds": 0.884,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 926,
+      "n_failed": 0
+    },
+    {
+      "label": "shuffle-4",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 4,
+      "wall_seconds": 0.897,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 926,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted-1",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.726,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 25,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted-2",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.738,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 25,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted-3",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.727,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 25,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted-4",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.725,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 25,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted-5",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.734,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 25,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted+cpu-1",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 0.815,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 25,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted+cpu-2",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 0.926,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 25,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted+cpu-3",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 0.913,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 25,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted+cpu-4",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 0.909,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 25,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted+cpu-5",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 0.914,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 25,
+      "n_failed": 0
+    },
+    {
+      "label": "repeat-in-session",
+      "order": "repeat-in-session",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 1.334,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 50,
+      "n_failed": 0
+    }
+  ],
+  "known_flaky": {
+    "source": "idoft",
+    "n": 12
+  },
+  "setup": {
+    "summary": "mvn install -DskipTests ok in 2s; JUnit 4 method-level ordering via JitterJUnit4Runner (926 tests in 71 classes, listed by one surefire run)",
+    "seconds": 6.3
+  },
+  "targeted": {
+    "top_k": [
+      "net.sf.marineapi.nmea.io.SentenceReaderTest.testStartAndStop",
+      "net.sf.marineapi.ais.parser.AISMessageFactoryTest.testCreateWithTwo",
+      "net.sf.marineapi.nmea.io.SentenceReaderTest.testHandleException",
+      "net.sf.marineapi.nmea.parser.SentenceFactoryTest.testCreateParser",
+      "net.sf.marineapi.ais.parser.AISMessageFactoryTest.testCreate",
+      "net.sf.marineapi.nmea.parser.SentenceFactoryTest.testRegisterParserWithAlternativeBeginChar",
+      "net.sf.marineapi.ais.parser.AISMessageParserTest.testAppend",
+      "net.sf.marineapi.nmea.parser.SentenceFactoryTest.testHasParser",
+      "net.sf.marineapi.nmea.io.SentenceReaderTest.testDataListener",
+      "net.sf.marineapi.ais.parser.AISMessageParserTest.testAppendNull",
+      "net.sf.marineapi.nmea.parser.GLLTest.testSetStatus",
+      "net.sf.marineapi.ais.parser.AISMessageParserTest.testAppendEmptyString",
+      "net.sf.marineapi.nmea.sentence.SentenceValidatorTest.testIsSentenceWithChecksum",
+      "net.sf.marineapi.ais.parser.AISMessageParserTest.testAppendInvalidIndex",
+      "net.sf.marineapi.nmea.sentence.SentenceValidatorTest.testIsSentenceNoChecksumWithNewline",
+      "net.sf.marineapi.nmea.sentence.SentenceValidatorTest.testIsSentenceWithChecksumAndNewline",
+      "net.sf.marineapi.nmea.parser.SentenceFactoryTest.testCreateCustomParser",
+      "net.sf.marineapi.nmea.io.SentenceReaderTest.testFireReadingPaused",
+      "net.sf.marineapi.nmea.parser.XDRTest.testGetMeasurements",
+      "net.sf.marineapi.nmea.parser.SentenceFactoryTest.testGetInstance",
+      "net.sf.marineapi.nmea.parser.XDRTest.testConstructorWithThreeFields",
+      "net.sf.marineapi.ais.parser.AISMessageParserTest.testAppendInvalidTail",
+      "net.sf.marineapi.nmea.parser.RMBTest.testArrivalStatus",
+      "net.sf.marineapi.nmea.parser.GSVTest.testGetSatelliteInfo",
+      "net.sf.marineapi.nmea.parser.GSVTest.testGetSatelliteInfoWithEmptyFields"
+    ],
+    "suspects_from_suite_runs": []
+  },
+  "stress_skipped": [
+    "net: tc netem unavailable (needs tc, passwordless sudo and the sch_netem kernel module)"
+  ],
+  "n_tests_executed": 926,
+  "suite_seconds_original_order": 0.88,
+  "test_executions_total": 5856,
+  "flaky_tests": [],
+  "consistently_failing": [],
+  "cause_counts": {},
+  "ranking": [
+    {
+      "test_id": "net.sf.marineapi.nmea.io.SentenceReaderTest.testStartAndStop",
+      "file": "src/test/java/net/sf/marineapi/nmea/io/SentenceReaderTest.java",
+      "rank": 1,
+      "risk": 0.9865,
+      "static_signals": [
+        "sleep"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.parser.AISMessageFactoryTest.testCreateWithTwo",
+      "file": "src/test/java/net/sf/marineapi/ais/parser/AISMessageFactoryTest.java",
+      "rank": 2,
+      "risk": 0.9697,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.io.SentenceReaderTest.testHandleException",
+      "file": "src/test/java/net/sf/marineapi/nmea/io/SentenceReaderTest.java",
+      "rank": 3,
+      "risk": 0.9654,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.SentenceFactoryTest.testCreateParser",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/SentenceFactoryTest.java",
+      "rank": 4,
+      "risk": 0.9595,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.parser.AISMessageFactoryTest.testCreate",
+      "file": "src/test/java/net/sf/marineapi/ais/parser/AISMessageFactoryTest.java",
+      "rank": 5,
+      "risk": 0.9508,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.SentenceFactoryTest.testRegisterParserWithAlternativeBeginChar",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/SentenceFactoryTest.java",
+      "rank": 6,
+      "risk": 0.9476,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.parser.AISMessageParserTest.testAppend",
+      "file": "src/test/java/net/sf/marineapi/ais/parser/AISMessageParserTest.java",
+      "rank": 7,
+      "risk": 0.947,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.SentenceFactoryTest.testHasParser",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/SentenceFactoryTest.java",
+      "rank": 8,
+      "risk": 0.947,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.io.SentenceReaderTest.testDataListener",
+      "file": "src/test/java/net/sf/marineapi/nmea/io/SentenceReaderTest.java",
+      "rank": 9,
+      "risk": 0.9454,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.parser.AISMessageParserTest.testAppendNull",
+      "file": "src/test/java/net/sf/marineapi/ais/parser/AISMessageParserTest.java",
+      "rank": 10,
+      "risk": 0.9449,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GLLTest.testSetStatus",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GLLTest.java",
+      "rank": 11,
+      "risk": 0.9438,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.parser.AISMessageParserTest.testAppendEmptyString",
+      "file": "src/test/java/net/sf/marineapi/ais/parser/AISMessageParserTest.java",
+      "rank": 12,
+      "risk": 0.9395,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.sentence.SentenceValidatorTest.testIsSentenceWithChecksum",
+      "file": "src/test/java/net/sf/marineapi/nmea/sentence/SentenceValidatorTest.java",
+      "rank": 13,
+      "risk": 0.9346,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.parser.AISMessageParserTest.testAppendInvalidIndex",
+      "file": "src/test/java/net/sf/marineapi/ais/parser/AISMessageParserTest.java",
+      "rank": 14,
+      "risk": 0.9319,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.sentence.SentenceValidatorTest.testIsSentenceNoChecksumWithNewline",
+      "file": "src/test/java/net/sf/marineapi/nmea/sentence/SentenceValidatorTest.java",
+      "rank": 15,
+      "risk": 0.92,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.sentence.SentenceValidatorTest.testIsSentenceWithChecksumAndNewline",
+      "file": "src/test/java/net/sf/marineapi/nmea/sentence/SentenceValidatorTest.java",
+      "rank": 16,
+      "risk": 0.9189,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.SentenceFactoryTest.testCreateCustomParser",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/SentenceFactoryTest.java",
+      "rank": 17,
+      "risk": 0.9086,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.io.SentenceReaderTest.testFireReadingPaused",
+      "file": "src/test/java/net/sf/marineapi/nmea/io/SentenceReaderTest.java",
+      "rank": 18,
+      "risk": 0.9076,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.XDRTest.testGetMeasurements",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/XDRTest.java",
+      "rank": 19,
+      "risk": 0.9059,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.SentenceFactoryTest.testGetInstance",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/SentenceFactoryTest.java",
+      "rank": 20,
+      "risk": 0.9054,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.XDRTest.testConstructorWithThreeFields",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/XDRTest.java",
+      "rank": 21,
+      "risk": 0.9038,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.parser.AISMessageParserTest.testAppendInvalidTail",
+      "file": "src/test/java/net/sf/marineapi/ais/parser/AISMessageParserTest.java",
+      "rank": 22,
+      "risk": 0.9005,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.RMBTest.testArrivalStatus",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/RMBTest.java",
+      "rank": 23,
+      "risk": 0.8973,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GSVTest.testGetSatelliteInfo",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GSVTest.java",
+      "rank": 24,
+      "risk": 0.8962,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GSVTest.testGetSatelliteInfoWithEmptyFields",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GSVTest.java",
+      "rank": 25,
+      "risk": 0.8946,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.provider.HeadingProviderTest.testHDGSentenceRead",
+      "file": "src/test/java/net/sf/marineapi/provider/HeadingProviderTest.java",
+      "rank": 26,
+      "risk": 0.8914,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.parser.AISMessageParserTest.testAppendIncorrectOrder",
+      "file": "src/test/java/net/sf/marineapi/ais/parser/AISMessageParserTest.java",
+      "rank": 27,
+      "risk": 0.8908,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.provider.HeadingProviderTest.testHDMSentenceRead",
+      "file": "src/test/java/net/sf/marineapi/provider/HeadingProviderTest.java",
+      "rank": 28,
+      "risk": 0.8897,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.SentenceFactoryTest.testCreateEmptyCustomParser",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/SentenceFactoryTest.java",
+      "rank": 29,
+      "risk": 0.8886,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.SentenceFactoryTest.testCreateEmptyParserWithSentenceIdStr",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/SentenceFactoryTest.java",
+      "rank": 30,
+      "risk": 0.8811,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.event.AbstractAISMessageListenerTest.testSequenceListenerWithMixedOrder",
+      "file": "src/test/java/net/sf/marineapi/ais/event/AbstractAISMessageListenerTest.java",
+      "rank": 31,
+      "risk": 0.8789,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.XDRTest.testConstructorWithMultipleMeasurements",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/XDRTest.java",
+      "rank": 32,
+      "risk": 0.8789,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.XDRTest.testConstructor",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/XDRTest.java",
+      "rank": 33,
+      "risk": 0.8768,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.provider.PositionProviderTest.testSentenceReadWithLegacyRMC",
+      "file": "src/test/java/net/sf/marineapi/provider/PositionProviderTest.java",
+      "rank": 34,
+      "risk": 0.8757,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.SentenceFactoryTest.testCreateEmptyParserWithSentenceId",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/SentenceFactoryTest.java",
+      "rank": 35,
+      "risk": 0.8751,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.SentenceFactoryTest.testUnregisterParser",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/SentenceFactoryTest.java",
+      "rank": 36,
+      "risk": 0.8714,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.ChecksumTest.testCalculate",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/ChecksumTest.java",
+      "rank": 37,
+      "risk": 0.8714,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.ChecksumTest.testDelimiterIndex",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/ChecksumTest.java",
+      "rank": 38,
+      "risk": 0.8703,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.provider.PositionProviderTest.testSentenceReadWithGLL",
+      "file": "src/test/java/net/sf/marineapi/provider/PositionProviderTest.java",
+      "rank": 39,
+      "risk": 0.8676,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.ROTTest.testGetStatus",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/ROTTest.java",
+      "rank": 40,
+      "risk": 0.8676,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.provider.HeadingProviderTest.testHDTSentenceRead",
+      "file": "src/test/java/net/sf/marineapi/provider/HeadingProviderTest.java",
+      "rank": 41,
+      "risk": 0.8649,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.io.SentenceReaderTest.testSetDatagramSocket",
+      "file": "src/test/java/net/sf/marineapi/nmea/io/SentenceReaderTest.java",
+      "rank": 42,
+      "risk": 0.8638,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.provider.PositionProviderTest.testSentenceReadWithGGA",
+      "file": "src/test/java/net/sf/marineapi/provider/PositionProviderTest.java",
+      "rank": 43,
+      "risk": 0.8627,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GSVTest.testSetSatelliteInfo",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GSVTest.java",
+      "rank": 44,
+      "risk": 0.8589,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GSVTest.testGetSatelliteInfoWithShortSentence",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GSVTest.java",
+      "rank": 45,
+      "risk": 0.8578,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VDMTest.testIsFirstFragment",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VDMTest.java",
+      "rank": 46,
+      "risk": 0.8557,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GSATest.testSetSatelliteIds",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GSATest.java",
+      "rank": 47,
+      "risk": 0.8535,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.XDRTest.testSetMeasurementsList",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/XDRTest.java",
+      "rank": 48,
+      "risk": 0.8524,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.event.AbstractAISMessageListenerTest.testSequenceListener",
+      "file": "src/test/java/net/sf/marineapi/ais/event/AbstractAISMessageListenerTest.java",
+      "rank": 49,
+      "risk": 0.8497,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VDMTest.testToStringWithAIS",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VDMTest.java",
+      "rank": 50,
+      "risk": 0.8492,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.util.TimeTest.testEquals",
+      "file": "src/test/java/net/sf/marineapi/nmea/util/TimeTest.java",
+      "rank": 51,
+      "risk": 0.8481,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GLLTest.testGetDataStatus",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GLLTest.java",
+      "rank": 52,
+      "risk": 0.8459,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VDOTest.testIsFirstFragment",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VDOTest.java",
+      "rank": 53,
+      "risk": 0.8459,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VDMTest.testGetMessageId",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VDMTest.java",
+      "rank": 54,
+      "risk": 0.8449,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GSVTest.testSetSatelliteCount",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GSVTest.java",
+      "rank": 55,
+      "risk": 0.8405,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VDOTest.testGetMessageId",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VDOTest.java",
+      "rank": 56,
+      "risk": 0.8405,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.io.SentenceReaderTest.testSetPauseTimeout",
+      "file": "src/test/java/net/sf/marineapi/nmea/io/SentenceReaderTest.java",
+      "rank": 57,
+      "risk": 0.8395,
+      "static_signals": [
+        "async_wait"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VDMTest.testIsFragmented",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VDMTest.java",
+      "rank": 58,
+      "risk": 0.8362,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GSATest.testSetFixStatus",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GSATest.java",
+      "rank": 59,
+      "risk": 0.8362,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.HDMTest.testSetHeadingTooHigh",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/HDMTest.java",
+      "rank": 60,
+      "risk": 0.8341,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.RSATest.testGetStatus",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/RSATest.java",
+      "rank": 61,
+      "risk": 0.8341,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.sentence.SentenceValidatorTest.testIsValidWithValidInput",
+      "file": "src/test/java/net/sf/marineapi/nmea/sentence/SentenceValidatorTest.java",
+      "rank": 62,
+      "risk": 0.8286,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GSATest.testGetSatelliteIds",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GSATest.java",
+      "rank": 63,
+      "risk": 0.827,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VDOTest.testToStringWithAIS",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VDOTest.java",
+      "rank": 64,
+      "risk": 0.827,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VDOTest.testIsFragmented",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VDOTest.java",
+      "rank": 65,
+      "risk": 0.8265,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VDMTest.testIsLastFragment",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VDMTest.java",
+      "rank": 66,
+      "risk": 0.8259,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.HDTTest.testSetHeadingTooHigh",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/HDTTest.java",
+      "rank": 67,
+      "risk": 0.8254,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.XDRTest.testSetMeasurementAsList",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/XDRTest.java",
+      "rank": 68,
+      "risk": 0.8254,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VTGTest.testSetModeWhenOmitted",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VTGTest.java",
+      "rank": 69,
+      "risk": 0.8243,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.io.SentenceReaderTest.testRemoveSentenceListener",
+      "file": "src/test/java/net/sf/marineapi/nmea/io/SentenceReaderTest.java",
+      "rank": 70,
+      "risk": 0.8205,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.XDRTest.testAddAnotherMeasurement",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/XDRTest.java",
+      "rank": 71,
+      "risk": 0.82,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GSATest.testGetFixStatus",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GSATest.java",
+      "rank": 72,
+      "risk": 0.8168,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VHWTest.testGetMagneticHeading",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VHWTest.java",
+      "rank": 73,
+      "risk": 0.8168,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VDOTest.testIsLastFragment",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VDOTest.java",
+      "rank": 74,
+      "risk": 0.8162,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.RSATest.testGetRudderAngle",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/RSATest.java",
+      "rank": 75,
+      "risk": 0.8162,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.io.SentenceReaderTest.testFireSentenceEventWithExpectedType",
+      "file": "src/test/java/net/sf/marineapi/nmea/io/SentenceReaderTest.java",
+      "rank": 76,
+      "risk": 0.8157,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VHWTest.testGetHeading",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VHWTest.java",
+      "rank": 77,
+      "risk": 0.8157,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.BODTest.testGetOriginWaypointId",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/BODTest.java",
+      "rank": 78,
+      "risk": 0.8135,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.XDRTest.testSetMeasurement",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/XDRTest.java",
+      "rank": 79,
+      "risk": 0.813,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VHWTest.testIsTrue",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VHWTest.java",
+      "rank": 80,
+      "risk": 0.8124,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.STALKTest.testGetParameters",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/STALKTest.java",
+      "rank": 81,
+      "risk": 0.8108,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.XDRTest.testAddMeasurementToEmpty",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/XDRTest.java",
+      "rank": 82,
+      "risk": 0.8086,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.HDMTest.testSetHeading",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/HDMTest.java",
+      "rank": 83,
+      "risk": 0.807,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.MTATest.testGetTemperature",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/MTATest.java",
+      "rank": 84,
+      "risk": 0.807,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.io.SentenceReaderTest.testFireSentenceEventWithUnexpectedType",
+      "file": "src/test/java/net/sf/marineapi/nmea/io/SentenceReaderTest.java",
+      "rank": 85,
+      "risk": 0.8065,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VTGTest.testSetMode",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VTGTest.java",
+      "rank": 86,
+      "risk": 0.8065,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.event.AbstractAISMessageListenerTest.testBasicListenerWithUnexpectedMessage",
+      "file": "src/test/java/net/sf/marineapi/ais/event/AbstractAISMessageListenerTest.java",
+      "rank": 87,
+      "risk": 0.8059,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GLLTest.testSetTime",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GLLTest.java",
+      "rank": 88,
+      "risk": 0.8043,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.RSATest.testSetRudderAngle",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/RSATest.java",
+      "rank": 89,
+      "risk": 0.8043,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.BODTest.testSetOriginWaypointId",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/BODTest.java",
+      "rank": 90,
+      "risk": 0.8022,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VHWTest.testSetMagneticHeading",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VHWTest.java",
+      "rank": 91,
+      "risk": 0.8,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VHWTest.testSetHeading",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VHWTest.java",
+      "rank": 92,
+      "risk": 0.7989,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.SentenceFactoryTest.testRegisterInvalidParser",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/SentenceFactoryTest.java",
+      "rank": 93,
+      "risk": 0.7962,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.SentenceFactoryTest.testListParsers",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/SentenceFactoryTest.java",
+      "rank": 94,
+      "risk": 0.7924,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.io.SentenceReaderTest.testGetPauseTimeout",
+      "file": "src/test/java/net/sf/marineapi/nmea/io/SentenceReaderTest.java",
+      "rank": 95,
+      "risk": 0.7919,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.parser.AISMessageParserTest.testAppendNegativeFillBits",
+      "file": "src/test/java/net/sf/marineapi/ais/parser/AISMessageParserTest.java",
+      "rank": 96,
+      "risk": 0.7919,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.XTETest.testXTEParserString",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/XTETest.java",
+      "rank": 97,
+      "risk": 0.7881,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.XDRTest.testAddMultipleMeasurements",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/XDRTest.java",
+      "rank": 98,
+      "risk": 0.7876,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.util.SpeedOverGroundTest.conversionToKnotsWorks",
+      "file": "src/test/java/net/sf/marineapi/ais/util/SpeedOverGroundTest.java",
+      "rank": 99,
+      "risk": 0.787,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.MTATest.testSetTemperature",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/MTATest.java",
+      "rank": 100,
+      "risk": 0.787,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.parser.AISMessageParserTest.testGetWithoutMessage",
+      "file": "src/test/java/net/sf/marineapi/ais/parser/AISMessageParserTest.java",
+      "rank": 101,
+      "risk": 0.7865,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.RMBTest.testGetOriginId",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/RMBTest.java",
+      "rank": 102,
+      "risk": 0.7849,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GSVTest.testGetSatelliteCount",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GSVTest.java",
+      "rank": 103,
+      "risk": 0.7827,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.util.TimeTest.testDateRoundTrip",
+      "file": "src/test/java/net/sf/marineapi/nmea/util/TimeTest.java",
+      "rank": 104,
+      "risk": 0.7811,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.HDMTest.testGetHeading",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/HDMTest.java",
+      "rank": 105,
+      "risk": 0.7784,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.MTATest.testMTAParserString",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/MTATest.java",
+      "rank": 106,
+      "risk": 0.7784,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.XTETest.testSetStatus",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/XTETest.java",
+      "rank": 107,
+      "risk": 0.7773,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.HDGTest.testSetHeadingTooHigh",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/HDGTest.java",
+      "rank": 108,
+      "risk": 0.7773,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.HDMTest.testConstructor",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/HDMTest.java",
+      "rank": 109,
+      "risk": 0.7751,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.parser.AISMessageParserTest.testGetRepeatIndicator",
+      "file": "src/test/java/net/sf/marineapi/ais/parser/AISMessageParserTest.java",
+      "rank": 110,
+      "risk": 0.7719,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.MDATest.testGetAirTemperature",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/MDATest.java",
+      "rank": 111,
+      "risk": 0.7719,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GLLTest.testSetModeInLegacySentence",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GLLTest.java",
+      "rank": 112,
+      "risk": 0.7692,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VDMTest.testGetFragmentNumber",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VDMTest.java",
+      "rank": 113,
+      "risk": 0.767,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.BODTest.testSetDestinationWaypointIdWithNull",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/BODTest.java",
+      "rank": 114,
+      "risk": 0.7654,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VDOTest.testGetPayload",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VDOTest.java",
+      "rank": 115,
+      "risk": 0.7654,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.sentence.SentenceValidatorTest.testIsSentenceWithoutChecksum",
+      "file": "src/test/java/net/sf/marineapi/nmea/sentence/SentenceValidatorTest.java",
+      "rank": 116,
+      "risk": 0.7638,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.event.AbstractAISMessageListenerTest.testSequenceListenerWithIncorrectOrder",
+      "file": "src/test/java/net/sf/marineapi/ais/event/AbstractAISMessageListenerTest.java",
+      "rank": 117,
+      "risk": 0.7632,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VDMTest.testVDMParserTalkerId",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VDMTest.java",
+      "rank": 118,
+      "risk": 0.7584,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.HDTTest.testConstructor",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/HDTTest.java",
+      "rank": 119,
+      "risk": 0.7578,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VDOTest.testGetFragmentNumber",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VDOTest.java",
+      "rank": 120,
+      "risk": 0.7573,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.HDGTest.testConstructor",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/HDGTest.java",
+      "rank": 121,
+      "risk": 0.7568,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.HDTTest.testSetHeading",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/HDTTest.java",
+      "rank": 122,
+      "risk": 0.7562,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.MWVTest.testGetStatus",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/MWVTest.java",
+      "rank": 123,
+      "risk": 0.7557,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.MTWTest.testMTWParserString",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/MTWTest.java",
+      "rank": 124,
+      "risk": 0.7546,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.event.AbstractAISMessageListenerTest.testParametrizedConstructor",
+      "file": "src/test/java/net/sf/marineapi/ais/event/AbstractAISMessageListenerTest.java",
+      "rank": 125,
+      "risk": 0.7546,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.RMCTest.testSetFaaModeWhenOmitted",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/RMCTest.java",
+      "rank": 126,
+      "risk": 0.7519,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.event.AbstractAISMessageListenerTest.testGenericsListener",
+      "file": "src/test/java/net/sf/marineapi/ais/event/AbstractAISMessageListenerTest.java",
+      "rank": 127,
+      "risk": 0.7476,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.HDTTest.testGetHeading",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/HDTTest.java",
+      "rank": 128,
+      "risk": 0.7476,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GNSTest.getAdditionalModes",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GNSTest.java",
+      "rank": 129,
+      "risk": 0.747,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GSVTest.testSetSentenceCount",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GSVTest.java",
+      "rank": 130,
+      "risk": 0.7465,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.HDGTest.testSetHeadingTooLow",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/HDGTest.java",
+      "rank": 131,
+      "risk": 0.7459,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VLWTest.testGetTotal",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VLWTest.java",
+      "rank": 132,
+      "risk": 0.7411,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VDMTest.testIsPartOfMessage",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VDMTest.java",
+      "rank": 133,
+      "risk": 0.74,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.MWVTest.testSetStatus",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/MWVTest.java",
+      "rank": 134,
+      "risk": 0.74,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.util.SpeedOverGroundTest.conversionReturnsOnInvalidValues",
+      "file": "src/test/java/net/sf/marineapi/ais/util/SpeedOverGroundTest.java",
+      "rank": 135,
+      "risk": 0.7395,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.MTWTest.testSetTemperature",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/MTWTest.java",
+      "rank": 136,
+      "risk": 0.7319,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VDMTest.testGetPayload",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VDMTest.java",
+      "rank": 137,
+      "risk": 0.7319,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.BODTest.testSetDestinationWaypointIdWithEmptyStr",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/BODTest.java",
+      "rank": 138,
+      "risk": 0.7286,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.MWVTest.testGetAngle",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/MWVTest.java",
+      "rank": 139,
+      "risk": 0.7286,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.SentenceFactoryTest.testSupportedTypesRegistered",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/SentenceFactoryTest.java",
+      "rank": 140,
+      "risk": 0.7281,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.util.PositionTest.testSetLatitudeNorth",
+      "file": "src/test/java/net/sf/marineapi/nmea/util/PositionTest.java",
+      "rank": 141,
+      "risk": 0.727,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.HTDTest.testIsHeadingReferenceInUseTrue",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/HTDTest.java",
+      "rank": 142,
+      "risk": 0.7254,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.HTDTest.testGetRudderStatus",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/HTDTest.java",
+      "rank": 143,
+      "risk": 0.7249,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VLWTest.testSetTotal",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VLWTest.java",
+      "rank": 144,
+      "risk": 0.7249,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.XTETest.testGetStatus",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/XTETest.java",
+      "rank": 145,
+      "risk": 0.7243,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.MWDTest.testMWDParserTalkerId",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/MWDTest.java",
+      "rank": 146,
+      "risk": 0.7232,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VDOTest.testIsPartOfMessage",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VDOTest.java",
+      "rank": 147,
+      "risk": 0.7232,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.HDGTest.testHDGParserTalkerId",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/HDGTest.java",
+      "rank": 148,
+      "risk": 0.7211,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VLWTest.testVLWParserString",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VLWTest.java",
+      "rank": 149,
+      "risk": 0.72,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GSATest.testSetFaaMode",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GSATest.java",
+      "rank": 150,
+      "risk": 0.7168,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.sentence.TalkerIdTest.testParseAIS",
+      "file": "src/test/java/net/sf/marineapi/nmea/sentence/TalkerIdTest.java",
+      "rank": 151,
+      "risk": 0.7168,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.RTETest.testGetWaypointIds",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/RTETest.java",
+      "rank": 152,
+      "risk": 0.7162,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VHWTest.testConstructorString",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VHWTest.java",
+      "rank": 153,
+      "risk": 0.7151,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.sentence.SentenceValidatorTest.testIsValidWithInvalidInput",
+      "file": "src/test/java/net/sf/marineapi/nmea/sentence/SentenceValidatorTest.java",
+      "rank": 154,
+      "risk": 0.7124,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.HTDTest.testGetOffHeadinStatus",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/HTDTest.java",
+      "rank": 155,
+      "risk": 0.7097,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.io.SentenceReaderTest.testSetInputStream",
+      "file": "src/test/java/net/sf/marineapi/nmea/io/SentenceReaderTest.java",
+      "rank": 156,
+      "risk": 0.7092,
+      "static_signals": [
+        "file_io"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.event.AbstractAISMessageListenerTest.testGenericsListenerDefaultConstructorThrows",
+      "file": "src/test/java/net/sf/marineapi/ais/event/AbstractAISMessageListenerTest.java",
+      "rank": 157,
+      "risk": 0.7081,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.util.Longitude28Test.conversionToKnotsWorks",
+      "file": "src/test/java/net/sf/marineapi/ais/util/Longitude28Test.java",
+      "rank": 158,
+      "risk": 0.7049,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GNSTest.getGlonassMode",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GNSTest.java",
+      "rank": 159,
+      "risk": 0.7038,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.HTDTest.testGetOverride",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/HTDTest.java",
+      "rank": 160,
+      "risk": 0.7027,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GNSTest.getSatelliteCount",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GNSTest.java",
+      "rank": 161,
+      "risk": 0.7016,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.MTWTest.testGetTemperature",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/MTWTest.java",
+      "rank": 162,
+      "risk": 0.7011,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.io.SentenceReaderTest.testAddSentenceListenerSentenceListenerString",
+      "file": "src/test/java/net/sf/marineapi/nmea/io/SentenceReaderTest.java",
+      "rank": 163,
+      "risk": 0.7005,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.util.Latitude27Test.conversionToKnotsWorks",
+      "file": "src/test/java/net/sf/marineapi/ais/util/Latitude27Test.java",
+      "rank": 164,
+      "risk": 0.6989,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.RMCTest.testSetFaaMode",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/RMCTest.java",
+      "rank": 165,
+      "risk": 0.6989,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.RTETest.testSetRouteTypeActive",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/RTETest.java",
+      "rank": 166,
+      "risk": 0.6984,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.XTETest.testGetCycleLockStatus",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/XTETest.java",
+      "rank": 167,
+      "risk": 0.6978,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.ROTTest.testSetStatus",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/ROTTest.java",
+      "rank": 168,
+      "risk": 0.6973,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.event.AbstractAISMessageListenerTest.testOnMessageWithExpectedMessage",
+      "file": "src/test/java/net/sf/marineapi/ais/event/AbstractAISMessageListenerTest.java",
+      "rank": 169,
+      "risk": 0.6962,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GSVTest.testParserGlonassGSV",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GSVTest.java",
+      "rank": 170,
+      "risk": 0.6962,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.XTETest.testSetCycleLockStatus",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/XTETest.java",
+      "rank": 171,
+      "risk": 0.6951,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.MTATest.testMTAParserTalkerId",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/MTATest.java",
+      "rank": 172,
+      "risk": 0.6951,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.event.AbstractAISMessageListenerTest.testConstructor",
+      "file": "src/test/java/net/sf/marineapi/ais/event/AbstractAISMessageListenerTest.java",
+      "rank": 173,
+      "risk": 0.693,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.ZDATest.testSetTime",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/ZDATest.java",
+      "rank": 174,
+      "risk": 0.6919,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.DTMTest.testDTMParserString",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/DTMTest.java",
+      "rank": 175,
+      "risk": 0.6892,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.MWVTest.testMWVParserTalkerId",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/MWVTest.java",
+      "rank": 176,
+      "risk": 0.6892,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.STALKTest.testSetParameters",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/STALKTest.java",
+      "rank": 177,
+      "risk": 0.6886,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.parser.AISMessageParserTest.testGetMessageType",
+      "file": "src/test/java/net/sf/marineapi/ais/parser/AISMessageParserTest.java",
+      "rank": 178,
+      "risk": 0.6881,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.parser.AISMessageParserTest.testGetSixbit",
+      "file": "src/test/java/net/sf/marineapi/ais/parser/AISMessageParserTest.java",
+      "rank": 179,
+      "risk": 0.6843,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.HTDTest.testGetCommandedRudderAngle",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/HTDTest.java",
+      "rank": 180,
+      "risk": 0.6843,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.RMBTest.testSetOriginId",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/RMBTest.java",
+      "rank": 181,
+      "risk": 0.6843,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.HDMTest.testSetNegativeHeading",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/HDMTest.java",
+      "rank": 182,
+      "risk": 0.6843,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.MWVTest.testSetAngle",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/MWVTest.java",
+      "rank": 183,
+      "risk": 0.6805,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.HDTTest.testSetNegativeHeading",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/HDTTest.java",
+      "rank": 184,
+      "risk": 0.6789,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.XTETest.testSetMode",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/XTETest.java",
+      "rank": 185,
+      "risk": 0.6789,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.SentenceFactoryTest.testCreateParserWithNull",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/SentenceFactoryTest.java",
+      "rank": 186,
+      "risk": 0.6784,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.VLWTest.testGetTotalUnits",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/VLWTest.java",
+      "rank": 187,
+      "risk": 0.6773,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GSVTest.testGetSentenceCount",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GSVTest.java",
+      "rank": 188,
+      "risk": 0.6768,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GLLTest.testGetTime",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GLLTest.java",
+      "rank": 189,
+      "risk": 0.6751,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.SentenceFactoryTest.testCreateParserWithUnregistered",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/SentenceFactoryTest.java",
+      "rank": 190,
+      "risk": 0.6741,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.SentenceFactoryTest.testCreateParserWithRandom",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/SentenceFactoryTest.java",
+      "rank": 191,
+      "risk": 0.6719,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.TXTTest.testGetMessageCount",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/TXTTest.java",
+      "rank": 192,
+      "risk": 0.6719,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.RPMTest.testSetStatus",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/RPMTest.java",
+      "rank": 193,
+      "risk": 0.6719,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GSATest.testGetFaaMode",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GSATest.java",
+      "rank": 194,
+      "risk": 0.6714,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.MMBTest.testConstructors",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/MMBTest.java",
+      "rank": 195,
+      "risk": 0.6708,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.HTDTest.testGetHeading",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/HTDTest.java",
+      "rank": 196,
+      "risk": 0.6708,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GSTTest.testGSTParser",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GSTTest.java",
+      "rank": 197,
+      "risk": 0.6654,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.RPMTest.testGetStatus",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/RPMTest.java",
+      "rank": 198,
+      "risk": 0.6643,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "net.sf.marineapi.ais.parser.AISMessageFactoryTest.testCreateWithIncorrectOrder",
+      "file": "src/test/java/net/sf/marineapi/ais/parser/AISMessageFactoryTest.java",
+      "rank": 199,
+      "risk": 0.6632,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "net.sf.marineapi.nmea.parser.GSVTest.testGetSentenceIndex",
+      "file": "src/test/java/net/sf/marineapi/nmea/parser/GSVTest.java",
+      "rank": 200,
+      "risk": 0.6632,
+      "static_signals": [],
+      "known_flaky": null
+    }
+  ],
+  "prioritisation": {
+    "n_ranked_executed_tests": 926,
+    "suite_test_seconds": 1.53,
+    "known_flaky": {
+      "n": 12,
+      "reach_50pct": {
+        "ranked_tests": 117,
+        "random_expected_tests": 427.8,
+        "ranked_seconds": 0.72,
+        "random_expected_seconds": 0.71
+      },
+      "reach_80pct": {
+        "ranked_tests": 169,
+        "random_expected_tests": 713.1,
+        "ranked_seconds": 0.77,
+        "random_expected_seconds": 1.18
+      },
+      "reach_100pct": {
+        "ranked_tests": 199,
+        "random_expected_tests": 855.7,
+        "ranked_seconds": 0.8,
+        "random_expected_seconds": 1.41
+      }
+    }
+  },
+  "runtime_seconds": 22.8
+}

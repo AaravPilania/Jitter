@@ -1,0 +1,23 @@
+{
+  "idoft_pr_data.csv": {
+    "url": "https://raw.githubusercontent.com/TestingResearchIllinois/idoft/main/pr-data.csv",
+    "sha256": "4d9a8b9a0cbb597792efe328f4bf29300de585681b77d97fdaa98c90d96f93fb",
+    "bytes": 1993724
+  },
+  "idoft_py_data.csv": {
+    "url": "https://raw.githubusercontent.com/TestingResearchIllinois/idoft/main/py-data.csv",
+    "sha256": "a1cf7425cd23096ae653af275fbba6c82d7d72ce5e17bb3db754e46e0e4c3c32",
+    "bytes": 288095
+  },
+  "idoft_gr_data.csv": {
+    "url": "https://raw.githubusercontent.com/TestingResearchIllinois/idoft/main/gr-data.csv",
+    "sha256": "ad10192d4c691aad89fcbbf532aa5db1823f157f97720b036d55079875ed1ae9",
+    "bytes": 244381
+  },
+  "flakeflagger_test_features.csv": {
+    "url": "https://zenodo.org/records/5014076/files/test_features.csv?download=1",
+    "sha256": "8388f1b8b0610898e3acd50b07f9ed3cffa01ed5615fcc55bb9d386fea19949a",
+    "bytes": 5714986
+  },
+  "_generated": "2026-12-05T15:26:55.739188+00:00"
+}
