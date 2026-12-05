@@ -1,0 +1,194 @@
+{
+  "experiment_name": "idoft_real_data",
+  "timestamp": "2026-12-05T14:49:56.172613",
+  "dataset": "IDoFT (100 real flaky tests from 10,722 total)",
+  "sample_size": 400,
+  "n_flaky": 100,
+  "n_stable": 300,
+  "cv_folds": 5,
+  "baseline_results": {
+    "rerun_heuristic": {
+      "precision": {
+        "mean": 0.8,
+        "std": 0.4000000000000001
+      },
+      "recall": {
+        "mean": 0.8,
+        "std": 0.4000000000000001
+      },
+      "f1": {
+        "mean": 0.8,
+        "std": 0.4000000000000001
+      },
+      "pr_auc": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "roc_auc": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "keyword_vocabulary": {
+      "precision": {
+        "mean": 0.2,
+        "std": 0.4000000000000001
+      },
+      "recall": {
+        "mean": 0.016,
+        "std": 0.032
+      },
+      "f1": {
+        "mean": 0.029629629629629627,
+        "std": 0.059259259259259255
+      },
+      "pr_auc": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "roc_auc": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "flip_rate": {
+      "precision": {
+        "mean": 0.8,
+        "std": 0.4000000000000001
+      },
+      "recall": {
+        "mean": 0.5760000000000001,
+        "std": 0.2935029812455063
+      },
+      "f1": {
+        "mean": 0.6685073733854221,
+        "std": 0.3364433669374624
+      },
+      "pr_auc": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "roc_auc": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "combined_heuristic": {
+      "precision": {
+        "mean": 0.8,
+        "std": 0.4000000000000001
+      },
+      "recall": {
+        "mean": 0.064,
+        "std": 0.054258639865002144
+      },
+      "f1": {
+        "mean": 0.11557127419196385,
+        "std": 0.09284231506001799
+      },
+      "pr_auc": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "roc_auc": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  "advanced_results": {
+    "xgboost": {
+      "precision": {
+        "mean": NaN,
+        "std": NaN
+      },
+      "recall": {
+        "mean": NaN,
+        "std": NaN
+      },
+      "f1": {
+        "mean": NaN,
+        "std": NaN
+      },
+      "pr_auc": {
+        "mean": NaN,
+        "std": NaN
+      },
+      "roc_auc": {
+        "mean": NaN,
+        "std": NaN
+      }
+    },
+    "lightgbm": {
+      "precision": {
+        "mean": 0.8,
+        "std": 0.4000000000000001
+      },
+      "recall": {
+        "mean": 0.8,
+        "std": 0.4000000000000001
+      },
+      "f1": {
+        "mean": 0.8,
+        "std": 0.4000000000000001
+      },
+      "pr_auc": {
+        "mean": NaN,
+        "std": NaN
+      },
+      "roc_auc": {
+        "mean": NaN,
+        "std": NaN
+      }
+    },
+    "random_forest": {
+      "precision": {
+        "mean": 0.8,
+        "std": 0.4000000000000001
+      },
+      "recall": {
+        "mean": 0.8,
+        "std": 0.4000000000000001
+      },
+      "f1": {
+        "mean": 0.8,
+        "std": 0.4000000000000001
+      },
+      "pr_auc": {
+        "mean": NaN,
+        "std": NaN
+      },
+      "roc_auc": {
+        "mean": NaN,
+        "std": NaN
+      }
+    }
+  },
+  "best_model": "xgboost",
+  "feature_importance": {
+    "flip_rate": 1.0,
+    "consecutive_failures": 0.0,
+    "failure_rate": 0.0,
+    "duration_mean": 0.0,
+    "duration_std": 0.0,
+    "duration_cv": 0.0,
+    "first_run_failure_rate": 0.0,
+    "rerun_pass_rate": 0.0,
+    "has_sleep": 0.0,
+    "has_time_dependency": 0.0,
+    "has_random": 0.0,
+    "has_network_call": 0.0,
+    "has_async": 0.0,
+    "has_concurrency": 0.0,
+    "has_shared_state": 0.0,
+    "cyclomatic_complexity": 0.0,
+    "log_test_length": 0.0
+  },
+  "methodology": "Grouped K-Fold CV (project-level) to prevent data leakage",
+  "limitations": [
+    "Sample of 100 flaky tests from IDoFT due to resource constraints",
+    "Negative samples are synthetically generated stable tests",
+    "Feature values based on IDoFT metadata and category patterns",
+    "Production system would extract features from actual execution data"
+  ]
+}
