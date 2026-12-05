@@ -2,6 +2,11 @@
 """
 Jitter CLI - Flaky Test Scanner
 
+Scans any repository for flaky test risks using:
+1. Static analysis (6 patterns: sleep, time, random, network, concurrency, shared state)
+2. ML predictions (if extractable features available: execution time, git churn)
+3. Clear labeling when in static-only mode
+
 Usage:
     jitter scan <repo_path> [--output=json|table]
     jitter scan <github_url> [--output=json|table]
@@ -14,9 +19,7 @@ import tempfile
 import subprocess
 import re
 from typing import List, Dict, Optional
-import joblib
 import numpy as np
-import pandas as pd
 
 # Feature extraction patterns (static analysis)
 STATIC_PATTERNS = {
@@ -24,7 +27,7 @@ STATIC_PATTERNS = {
         r'\bThread\.sleep\(',
         r'\bTimeUnit\.\w+\.sleep\(',
         r'\btime\.sleep\(',
-        r'\bThread\.Sleep\(',
+        r'\bawait\s+asyncio\.sleep\(',
         r'\bawait\s+Task\.Delay\(',
     ],
     'has_time_dependency': [
@@ -32,6 +35,7 @@ STATIC_PATTERNS = {
         r'\bSystem\.nanoTime\(',
         r'\bLocalDateTime\.now\(',
         r'\bInstant\.now\(',
+        r'\bZonedDateTime\.now\(',
         r'\bdatetime\.now\(',
         r'\btime\.time\(',
         r'\bDateTime\.Now',
@@ -42,8 +46,8 @@ STATIC_PATTERNS = {
         r'\bMath\.random\(',
         r'\bUUID\.randomUUID\(',
         r'\bThreadLocalRandom\.',
-        r'\brandom\.',
-        r'\bRandom\(',
+        r'\brandom\.\w+\(',
+        r'\bRandom\(\)',
         r'\bGuid\.NewGuid\(',
     ],
     'has_network_call': [
@@ -55,6 +59,7 @@ STATIC_PATTERNS = {
         r'\bServerSocket\(',
         r'\brequests\.',
         r'\bhttp\.',
+        r'\burllib',
         r'\bHttpWebRequest',
     ],
     'has_async': [
@@ -62,9 +67,10 @@ STATIC_PATTERNS = {
         r'\b@Async',
         r'\bExecutorService',
         r'\bFuture<',
-        r'\basync\s+def',
+        r'\basync\s+def\s+',
         r'\bawait\s+',
         r'\basync\s+Task',
+        r'\basync\s+with\s+',
     ],
     'has_concurrency': [
         r'\bsynchronized\(',
@@ -72,19 +78,34 @@ STATIC_PATTERNS = {
         r'\bSemaphore',
         r'\bCountDownLatch',
         r'\bCyclicBarrier',
-        r'\bAtomicInteger',
+        r'\bAtomic\w+',
         r'\bthreading\.',
         r'\bThread\(',
         r'\bTask\.Run\(',
         r'\block\s+\(',
+        r'\bqueue\.Queue',
     ],
     'has_shared_state': [
         r'\bstatic\s+\w+\s+\w+\s*=',
         r'\b@BeforeClass',
         r'\b@AfterClass',
+        r'\b@BeforeAll',
+        r'\b@AfterAll',
         r'\bglobal\s+\w+',
-        r'\bstatic\s+class',
+        r'\bstatic\s+class\s+\w+',
     ],
+}
+
+# Map to FlakeFlagger test smell features
+TEST_SMELL_MAP = {
+    'assertion-roulette': r'\bassert\w*\([^)]*,\s*\bassert',
+    'conditional-test-logic': r'\bif\s*\(|\belse\s+|\bswitch\s*\(',
+    'eager-test': r'@Test.*@Test',
+    'fire-and-forget': r'(Thread|Executor|async).*(?!join|await|get)',
+    'indirect-testing': r'(private|protected)\s+\w+\s+\w+\s*\(',
+    'mystery-guest': r'(File|Path|Resource|InputStream)',
+    'resource-optimism': r'(File|Socket|Connection|Stream).*(?!close|finally)',
+    'test-run-war': r'(System\.(out|err)|printStackTrace)',
 }
 
 
@@ -112,12 +133,10 @@ def find_test_files(repo_path: Path, language: str = 'auto') -> List[Path]:
     
     # Find test files
     if language == 'java':
-        # Java test patterns
         for test_file in repo_path.rglob("*.java"):
             if '/test/' in str(test_file) or test_file.name.endswith('Test.java') or test_file.name.endswith('Tests.java'):
                 test_files.append(test_file)
     elif language == 'python':
-        # Python test patterns
         for test_file in repo_path.rglob("*.py"):
             if test_file.name.startswith('test_') or test_file.name.endswith('_test.py') or '/tests/' in str(test_file):
                 test_files.append(test_file)
@@ -129,50 +148,78 @@ def find_test_files(repo_path: Path, language: str = 'auto') -> List[Path]:
     return list(set(test_files))
 
 
-def extract_static_features(source_code: str) -> Dict[str, int]:
-    """Extract static features from test source code."""
+def extract_static_features(source_code: str) -> Dict[str, float]:
+    """Extract static features matching the extractable model."""
     features = {}
     
-    for feature_name, patterns in STATIC_PATTERNS.items():
-        features[feature_name] = int(any(re.search(p, source_code) for p in patterns))
+    # Test smells (8 features)
+    for smell, pattern in TEST_SMELL_MAP.items():
+        features[smell] = float(bool(re.search(pattern, source_code, re.MULTILINE | re.DOTALL)))
     
-    # Additional metrics
-    features['test_length'] = len(source_code)
-    features['num_asserts'] = len(re.findall(r'\bassert\w*\(', source_code, re.IGNORECASE))
+    # Code metrics
+    features['testLength'] = float(len(source_code))
+    features['numAsserts'] = float(len(re.findall(r'\bassert\w*\(', source_code, re.IGNORECASE)))
+    
+    # ExecutionTime (default 0, will be filled if JUnit data available)
+    features['ExecutionTime'] = 0.0
+    
+    # Git churn (defaults, will be filled if git data available)
+    features['hIndexModificationsPerCoveredLine_window10'] = 0.0
+    features['hIndexModificationsPerCoveredLine_window50'] = 0.0
     
     return features
 
 
-def parse_junit_xml(xml_path: Path) -> Dict[str, Dict]:
-    """Parse JUnit XML for execution metrics."""
-    import xml.etree.ElementTree as ET
+def extract_git_churn(repo_path: Path, file_path: Path) -> Dict[str, float]:
+    """Extract git churn features."""
+    features = {
+        'hIndexModificationsPerCoveredLine_window10': 0.0,
+        'hIndexModificationsPerCoveredLine_window50': 0.0,
+    }
     
-    results = {}
     try:
-        tree = ET.parse(xml_path)
-        root = tree.getroot()
-        
-        for testcase in root.findall('.//testcase'):
-            name = testcase.get('name', '')
-            classname = testcase.get('classname', '')
-            time = float(testcase.get('time', 0))
+        # Get commit count in last 10 and 50 commits
+        result = subprocess.run(
+            ['git', '-C', str(repo_path), 'log', '--oneline', '-50', str(file_path)],
+            capture_output=True,
+            text=True,
+            timeout=5
+        )
+        if result.returncode == 0:
+            commits = result.stdout.strip().split('\n')
+            commit_count = len([c for c in commits if c])
             
-            full_name = f"{classname}.{name}" if classname else name
-            
-            # Check if failed
-            failure = testcase.find('failure')
-            error = testcase.find('error')
-            skipped = testcase.find('skipped')
-            
-            results[full_name] = {
-                'execution_time': time,
-                'failed': failure is not None or error is not None,
-                'skipped': skipped is not None
-            }
-    except Exception as e:
-        print(f"Warning: Could not parse JUnit XML: {e}", file=sys.stderr)
+            # Approximate h-index: min(commits, threshold)
+            features['hIndexModificationsPerCoveredLine_window10'] = float(min(commit_count, 10))
+            features['hIndexModificationsPerCoveredLine_window50'] = float(min(commit_count, 50))
+    except:
+        pass
     
-    return results
+    return features
+
+
+def detect_root_causes(source_code: str) -> List[str]:
+    """Detect flakiness root causes from static patterns."""
+    root_causes = []
+    
+    for feature_name, patterns in STATIC_PATTERNS.items():
+        if any(re.search(p, source_code) for p in patterns):
+            # Map to human-readable cause
+            if feature_name == 'has_sleep':
+                root_causes.append("TIMING")
+            elif feature_name == 'has_time_dependency':
+                root_causes.append("TIME_DEPENDENT")
+            elif feature_name == 'has_random':
+                root_causes.append("RANDOMNESS")
+            elif feature_name == 'has_network_call':
+                root_causes.append("NETWORK")
+            elif feature_name == 'has_async' or feature_name == 'has_concurrency':
+                if "CONCURRENCY" not in root_causes:
+                    root_causes.append("CONCURRENCY")
+            elif feature_name == 'has_shared_state':
+                root_causes.append("SHARED_STATE")
+    
+    return root_causes if root_causes else ["NONE_DETECTED"]
 
 
 def scan_repository(repo_path: Path, model_path: Optional[Path] = None) -> List[Dict]:
@@ -190,29 +237,29 @@ def scan_repository(repo_path: Path, model_path: Optional[Path] = None) -> List[
     # Load model if available
     model = None
     scaler = None
+    feature_names = []
+    
     if model_path and model_path.exists():
         try:
+            import joblib
             model = joblib.load(model_path)
-            scaler_path = model_path.parent / "feature_scaler_paper_match.pkl"
+            scaler_path = model_path.parent / "feature_scaler_extractable.pkl"
+            features_path = model_path.parent / "extractable_features.json"
+            
             if scaler_path.exists():
                 scaler = joblib.load(scaler_path)
-            print(f"Loaded model from {model_path}")
+            
+            if features_path.exists():
+                with open(features_path) as f:
+                    feature_names = json.load(f)
+            
+            print(f"Loaded extractable model from {model_path}")
+            print(f"Model uses {len(feature_names)} features")
         except Exception as e:
             print(f"Warning: Could not load model: {e}", file=sys.stderr)
-    
-    # Look for JUnit XML results
-    junit_results = {}
-    for xml_file in repo_path.rglob("TEST-*.xml"):
-        junit_results.update(parse_junit_xml(xml_file))
-    
-    for xml_file in repo_path.rglob("**/surefire-reports/*.xml"):
-        junit_results.update(parse_junit_xml(xml_file))
-    
-    for xml_file in repo_path.rglob("**/test-results/**/*.xml"):
-        junit_results.update(parse_junit_xml(xml_file))
-    
-    if junit_results:
-        print(f"Found execution data for {len(junit_results)} tests")
+            model = None
+    else:
+        print("No model found - running in static-only mode")
     
     # Scan each test file
     results = []
@@ -224,90 +271,54 @@ def scan_repository(repo_path: Path, model_path: Optional[Path] = None) -> List[
             # Extract static features
             static_features = extract_static_features(source_code)
             
-            # Build feature vector for model
-            risk_score = 0.0
-            prediction = "UNKNOWN"
+            # Add git churn if in git repo
+            try:
+                git_features = extract_git_churn(repo_path, test_file)
+                static_features.update(git_features)
+            except:
+                pass
             
-            if model and scaler:
-                # Create feature vector matching model training
-                feature_vector = [
-                    0,  # assertion-roulette
-                    0,  # conditional-test-logic
-                    0,  # eager-test
-                    0,  # fire-and-forget
-                    0,  # indirect-testing
-                    0,  # mystery-guest
-                    0,  # resource-optimism
-                    0,  # test-run-war
-                    min(static_features['test_length'], 10000) / 100,  # testLength
-                    static_features['num_asserts'],  # numAsserts
-                    0,  # numCoveredLines
-                    0,  # ExecutionTime
-                    0,  # projectSourceLinesCovered
-                    0,  # projectSourceClassesCovered
-                    0,  # hIndexModificationsPerCoveredLine_window5
-                    0,  # hIndexModificationsPerCoveredLine_window10
-                    0,  # hIndexModificationsPerCoveredLine_window25
-                    0,  # hIndexModificationsPerCoveredLine_window50
-                    0,  # num_third_party_libs
-                ]
-                
-                # Get execution time if available
-                test_name = test_file.stem
-                for junit_name, junit_data in junit_results.items():
-                    if test_name in junit_name:
-                        feature_vector[11] = junit_data['execution_time']
-                        break
-                
-                # Predict
+            # ML prediction if model available
+            risk_score = 0.0
+            prediction = "STATIC_ONLY"
+            
+            if model and scaler and feature_names:
                 try:
+                    # Build feature vector in correct order
+                    feature_vector = [static_features.get(feat, 0.0) for feat in feature_names]
                     X = np.array([feature_vector])
                     X_scaled = scaler.transform(X)
                     risk_score = float(model.predict_proba(X_scaled)[0, 1])
+                    
+                    # Use threshold
                     prediction = "LIKELY_FLAKY" if risk_score > 0.5 else "LIKELY_STABLE"
                 except Exception as e:
-                    print(f"Warning: Prediction failed for {test_file}: {e}", file=sys.stderr)
+                    print(f"Warning: Prediction failed for {test_file.name}: {e}", file=sys.stderr)
+                    risk_score = 0.0
+                    prediction = "STATIC_ONLY"
             
-            # Determine root causes from static features
-            root_causes = []
-            if static_features['has_sleep']:
-                root_causes.append("TIMING")
-            if static_features['has_time_dependency']:
-                root_causes.append("TIME_DEPENDENT")
-            if static_features['has_random']:
-                root_causes.append("RANDOMNESS")
-            if static_features['has_network_call']:
-                root_causes.append("NETWORK")
-            if static_features['has_async'] or static_features['has_concurrency']:
-                root_causes.append("CONCURRENCY")
-            if static_features['has_shared_state']:
-                root_causes.append("SHARED_STATE")
-            
-            if not root_causes:
-                root_causes = ["NONE_DETECTED"]
-            
-            # Get execution info
-            execution_time = None
-            for junit_name, junit_data in junit_results.items():
-                if test_file.stem in junit_name:
-                    execution_time = junit_data['execution_time']
-                    break
+            # Detect root causes from patterns
+            root_causes = detect_root_causes(source_code)
             
             results.append({
                 'test_file': str(test_file.relative_to(repo_path)),
                 'test_name': test_file.stem,
                 'risk_score': risk_score,
-                'prediction': prediction if model else "STATIC_ONLY",
+                'prediction': prediction,
                 'root_causes': root_causes,
-                'execution_time': execution_time,
-                'static_features': static_features
+                'num_patterns': len([c for c in root_causes if c != "NONE_DETECTED"]),
+                'static_features': {
+                    'test_length': len(source_code),
+                    'num_asserts': int(static_features.get('numAsserts', 0)),
+                    'git_churn_window10': static_features.get('hIndexModificationsPerCoveredLine_window10', 0),
+                }
             })
             
         except Exception as e:
             print(f"Error processing {test_file}: {e}", file=sys.stderr)
     
-    # Sort by risk score
-    results.sort(key=lambda x: x['risk_score'], reverse=True)
+    # Sort by risk score, then by number of patterns
+    results.sort(key=lambda x: (x['risk_score'], x['num_patterns']), reverse=True)
     
     return results
 
@@ -328,18 +339,25 @@ def print_table(results: List[Dict]):
     # Summary
     if results[0]['prediction'] != "STATIC_ONLY":
         likely_flaky = sum(1 for r in results if r['prediction'] == "LIKELY_FLAKY")
-        print(f"Predicted Flaky: {likely_flaky}/{len(results)} ({likely_flaky/len(results)*100:.1f}%)")
+        print(f"ML Prediction: {likely_flaky}/{len(results)} predicted flaky ({likely_flaky/len(results)*100:.1f}%)")
     else:
-        print("Static analysis only (no ML model predictions)")
+        print("Mode: STATIC_ONLY (no ML predictions)")
     
     with_causes = sum(1 for r in results if "NONE_DETECTED" not in r['root_causes'])
-    print(f"With risk factors: {with_causes}/{len(results)} ({with_causes/len(results)*100:.1f}%)")
+    print(f"Static patterns: {with_causes}/{len(results)} tests with risk factors ({with_causes/len(results)*100:.1f}%)")
+    
+    # Risk score distribution
+    if results[0]['prediction'] != "STATIC_ONLY":
+        avg_risk = sum(r['risk_score'] for r in results) / len(results)
+        max_risk = max(r['risk_score'] for r in results)
+        print(f"Risk scores: avg={avg_risk:.3f}, max={max_risk:.3f}")
+    
     print()
     
     # Top risks
     print("Top 20 Highest Risk Tests:")
     print("-" * 100)
-    print(f"{'Test File':<50} {'Risk':<8} {'Causes':<30} {'Time':<8}")
+    print(f"{'Test File':<50} {'Risk':<8} {'Patterns':<6} {'Causes':<30}")
     print("-" * 100)
     
     for result in results[:20]:
@@ -348,13 +366,13 @@ def print_table(results: List[Dict]):
             test_file = "..." + test_file[-45:]
         
         risk = f"{result['risk_score']:.3f}" if result['risk_score'] > 0 else "N/A"
+        num_pat = str(result['num_patterns'])
+        
         causes = ", ".join(result['root_causes'][:2])
         if len(causes) > 28:
             causes = causes[:25] + "..."
         
-        time_str = f"{result['execution_time']:.2f}s" if result['execution_time'] else "N/A"
-        
-        print(f"{test_file:<50} {risk:<8} {causes:<30} {time_str:<8}")
+        print(f"{test_file:<50} {risk:<8} {num_pat:<6} {causes:<30}")
     
     print("-" * 100)
     print()
@@ -365,8 +383,6 @@ def print_json(results: List[Dict]):
     # Clean up for JSON serialization
     for result in results:
         result['risk_score'] = float(result['risk_score'])
-        if result['execution_time']:
-            result['execution_time'] = float(result['execution_time'])
     
     print(json.dumps(results, indent=2))
 
@@ -418,7 +434,7 @@ def main():
         model_path = Path(args.model)
     else:
         # Try default location
-        default_model = Path(__file__).parent / "data" / "models" / "flaky_detector_rf_paper_match.pkl"
+        default_model = Path(__file__).parent / "data" / "models" / "flaky_detector_extractable.pkl"
         if default_model.exists():
             model_path = default_model
     

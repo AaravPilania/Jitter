@@ -169,18 +169,27 @@ $ python3 jitter_cli.py scan https://github.com/mockito/mockito
 
 ```
 Found 498 test files
-Predicted Flaky: 0/498 (0.0%)
-With risk factors: 178/498 (35.7%)
+Loaded extractable model from data/models/flaky_detector_extractable.pkl
+Model uses 13 features
 
-Top 5 Highest Risk Tests:
-  mockito-core/.../FieldReaderTest.java          Risk: 0.180   NONE_DETECTED
-  mockito-junit-jupiter/.../RuleTest.java        Risk: 0.179   SHARED_STATE
-  mockito-core/.../InOrderImplTest.java          Risk: 0.179   NONE_DETECTED
-  mockito-core/.../ThrowsExceptionTest.java      Risk: 0.175   NONE_DETECTED
-  mockito-core/.../InstantiatorProviderTest.java Risk: 0.174   NONE_DETECTED
+ML Prediction: 0/498 predicted flaky (0.0%)
+Static patterns: 179/498 tests with risk factors (35.9%)
+Risk scores: avg=0.073, max=0.137
+
+Top 10 Highest Risk Tests:
+  mockito-core/.../MocksTest.java                Risk: 0.137  Patterns: 0  NONE_DETECTED
+  .../MockitoSessionTest.java                    Risk: 0.136  Patterns: 1  SHARED_STATE
+  .../ClinitSuppressionTransformerTest.java      Risk: 0.136  Patterns: 1  SHARED_STATE
+  .../InlineDelegateByteBuddyMockMakerTest.java  Risk: 0.132  Patterns: 1  SHARED_STATE
+  .../SubclassByteBuddyMockMakerTest.java        Risk: 0.131  Patterns: 1  SHARED_STATE
+  .../MockClassWithMissingStaticDepTest.java     Risk: 0.131  Patterns: 1  SHARED_STATE
+  .../StrictnessTest.java                        Risk: 0.130  Patterns: 1  SHARED_STATE
+  .../MockInjectionUsingConstructorTest.java     Risk: 0.130  Patterns: 1  SHARED_STATE
+  .../ThrowsExceptionTest.java                   Risk: 0.130  Patterns: 0  NONE_DETECTED
+  .../MemberAccessorTest.java                    Risk: 0.129  Patterns: 1  SHARED_STATE
 ```
 
-**Analysis**: 178/498 tests (35.7%) contain flakiness risk factors. 36 tests show SHARED_STATE patterns (`@BeforeClass`, `static` state), which can cause order-dependent failures.
+**Analysis**: 179/498 tests (35.9%) contain static risk patterns. ML risk scores range 0.073–0.137 (all below 0.5 threshold). Top risks show SHARED_STATE patterns (`@BeforeClass`, `static` fields).
 
 ### pytest (Python) — 125 test files
 
@@ -190,18 +199,27 @@ $ python3 jitter_cli.py scan https://github.com/pytest-dev/pytest
 
 ```
 Found 125 test files
-Predicted Flaky: 0/125 (0.0%)
-With risk factors: 21/125 (16.8%)
+Loaded extractable model from data/models/flaky_detector_extractable.pkl
+Model uses 13 features
 
-Top 5 Highest Risk Tests:
-  testing/examples/test_issue519.py              Risk: 0.277   NONE_DETECTED
-  .../test_unittest_asyncio.py                   Risk: 0.173   CONCURRENCY
-  .../test_funcarg_basic.py                      Risk: 0.150   NONE_DETECTED
-  .../tests/test_first.py                        Risk: 0.148   NONE_DETECTED
-  .../test_unittest_plain_async.py               Risk: 0.148   CONCURRENCY
+ML Prediction: 0/125 predicted flaky (0.0%)
+Static patterns: 23/125 tests with risk factors (18.4%)
+Risk scores: avg=0.063, max=0.151
+
+Top 10 Highest Risk Tests:
+  testing/test_skipping.py                       Risk: 0.151  Patterns: 0  NONE_DETECTED
+  testing/test_warnings.py                       Risk: 0.124  Patterns: 0  NONE_DETECTED
+  testing/test_assertrewrite_coverage.py         Risk: 0.124  Patterns: 0  NONE_DETECTED
+  testing/test_doctest.py                        Risk: 0.113  Patterns: 1  SHARED_STATE
+  testing/test_junitxml.py                       Risk: 0.113  Patterns: 1  TIME_DEPENDENT
+  testing/test_assertion.py                      Risk: 0.111  Patterns: 1  NETWORK
+  testing/test_runner.py                         Risk: 0.107  Patterns: 0  NONE_DETECTED
+  testing/test_compat.py                         Risk: 0.105  Patterns: 0  NONE_DETECTED
+  testing/test_python_path.py                    Risk: 0.105  Patterns: 0  NONE_DETECTED
+  testing/test_recwarn.py                        Risk: 0.105  Patterns: 0  NONE_DETECTED
 ```
 
-**Analysis**: 21/125 tests (16.8%) have risk factors. 2 async/unittest integration tests flagged for CONCURRENCY risks.
+**Analysis**: 23/125 tests (18.4%) have risk patterns. ML scores 0.063–0.151 (all below threshold). Detected: SHARED_STATE, TIME_DEPENDENT, NETWORK, TIMING patterns.
 
 ### FastAPI (Python) — 676 test files
 
@@ -210,19 +228,28 @@ $ python3 jitter_cli.py scan https://github.com/tiangolo/fastapi
 ```
 
 ```
-Found 676 test files  
-Predicted Flaky: 0/676 (0.0%)
-With risk factors: 151/676 (22.3%)
+Found 676 test files
+Loaded extractable model from data/models/flaky_detector_extractable.pkl
+Model uses 13 features
 
-Top 5 Highest Risk Tests:
-  .../test_tutorial008b.py                       Risk: 0.165   NONE_DETECTED
-  .../test_tutorial007.py                        Risk: 0.165   CONCURRENCY
-  tests/test_dump_json_fast_path.py              Risk: 0.164   NONE_DETECTED
-  .../test_main.py                               Risk: 0.150   NONE_DETECTED
-  .../test_optional_list.py                      Risk: 0.150   NONE_DETECTED
+ML Prediction: 0/676 predicted flaky (0.0%)
+Static patterns: 151/676 tests with risk factors (22.3%)
+Risk scores: avg=0.045, max=0.116
+
+Top 10 Highest Risk Tests:
+  .../test_nullable_and_defaults.py              Risk: 0.116  Patterns: 0  NONE_DETECTED
+  .../test_form/test_nullable_and_defaults.py    Risk: 0.108  Patterns: 0  NONE_DETECTED
+  .../test_path/test_optional_str.py             Risk: 0.097  Patterns: 0  NONE_DETECTED
+  .../test_path/test_optional_list.py            Risk: 0.097  Patterns: 0  NONE_DETECTED
+  .../test_path/test_list.py                     Risk: 0.095  Patterns: 0  NONE_DETECTED
+  .../test_path/test_required_str.py             Risk: 0.094  Patterns: 1  CONCURRENCY
+  .../test_include_router_defaults_overrides.py  Risk: 0.094  Patterns: 1  CONCURRENCY
+  .../test_param_include_in_schema.py            Risk: 0.094  Patterns: 1  CONCURRENCY
+  .../test_ambiguous_params.py                   Risk: 0.094  Patterns: 1  CONCURRENCY
+  tests/main.py                                  Risk: 0.090  Patterns: 1  NETWORK
 ```
 
-**Analysis**: 151/676 tests (22.3%) contain risk factors. CONCURRENCY flags on async test patterns.
+**Analysis**: 151/676 tests (22.3%) with risk patterns. ML scores 0.045–0.116. CONCURRENCY patterns detected in async tests.
 
 ---
 
