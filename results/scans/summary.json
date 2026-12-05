@@ -1,0 +1,583 @@
+{
+  "projects": {
+    "freezegun": {
+      "name": "freezegun",
+      "url": "https://github.com/spulec/freezegun",
+      "sha": "b46da782a7a051081fd51577749cfc0074db0cc6",
+      "module": null,
+      "build": "pytest",
+      "mode": "active",
+      "setup": {
+        "summary": "requirements.txt rc=0; pip install -e .[test] ok",
+        "seconds": 4.2
+      },
+      "toolchain": "python 3.8",
+      "n_tests_static": 108,
+      "n_tests_executed": 111,
+      "test_executions": 1533,
+      "suite_runs": 34,
+      "suite_seconds": 0.98,
+      "known_flaky": 14,
+      "confirmed_flaky": 13,
+      "confirmed_and_known": 12,
+      "confirmed_not_in_idoft": 1,
+      "cause_counts": {
+        "order-dependent": 13
+      },
+      "consistently_failing": 0,
+      "prioritisation": {
+        "n_ranked_executed_tests": 108,
+        "suite_test_seconds": 0.39,
+        "known_flaky": {
+          "n": 14,
+          "reach_50pct": {
+            "ranked_tests": 47,
+            "random_expected_tests": 50.9,
+            "ranked_seconds": 0.17,
+            "random_expected_seconds": 0.18
+          },
+          "reach_80pct": {
+            "ranked_tests": 93,
+            "random_expected_tests": 87.2,
+            "ranked_seconds": 0.35,
+            "random_expected_seconds": 0.31
+          },
+          "reach_100pct": {
+            "ranked_tests": 97,
+            "random_expected_tests": 101.7,
+            "ranked_seconds": 0.36,
+            "random_expected_seconds": 0.37
+          }
+        },
+        "confirmed_flaky": {
+          "n": 13,
+          "reach_50pct": {
+            "ranked_tests": 48,
+            "random_expected_tests": 54.5,
+            "ranked_seconds": 0.17,
+            "random_expected_seconds": 0.2
+          },
+          "reach_80pct": {
+            "ranked_tests": 86,
+            "random_expected_tests": 85.6,
+            "ranked_seconds": 0.33,
+            "random_expected_seconds": 0.31
+          },
+          "reach_100pct": {
+            "ranked_tests": 97,
+            "random_expected_tests": 101.2,
+            "ranked_seconds": 0.36,
+            "random_expected_seconds": 0.37
+          }
+        }
+      },
+      "scan_seconds": 32.9,
+      "stress_skipped": []
+    },
+    "crom": {
+      "name": "crom",
+      "url": "https://github.com/thegetty/crom",
+      "sha": "98bb6be4e32b4c81eb7e0b5e841a915b015abaf0",
+      "module": null,
+      "build": "pytest",
+      "mode": "active",
+      "setup": {
+        "summary": "requirements.txt rc=0; pip install -e .[test] ok",
+        "seconds": 1.4
+      },
+      "toolchain": "python 3.8",
+      "n_tests_static": 84,
+      "n_tests_executed": 84,
+      "test_executions": 1395,
+      "suite_runs": 37,
+      "suite_seconds": 0.29,
+      "known_flaky": 38,
+      "confirmed_flaky": 19,
+      "confirmed_and_known": 16,
+      "confirmed_not_in_idoft": 3,
+      "cause_counts": {
+        "order-dependent": 15,
+        "non-idempotent": 4
+      },
+      "consistently_failing": 0,
+      "prioritisation": {
+        "n_ranked_executed_tests": 84,
+        "suite_test_seconds": 0.09,
+        "known_flaky": {
+          "n": 38,
+          "reach_50pct": {
+            "ranked_tests": 37,
+            "random_expected_tests": 41.4,
+            "ranked_seconds": 0.04,
+            "random_expected_seconds": 0.04
+          },
+          "reach_80pct": {
+            "ranked_tests": 65,
+            "random_expected_tests": 67.6,
+            "ranked_seconds": 0.07,
+            "random_expected_seconds": 0.07
+          },
+          "reach_100pct": {
+            "ranked_tests": 81,
+            "random_expected_tests": 82.8,
+            "ranked_seconds": 0.08,
+            "random_expected_seconds": 0.09
+          }
+        },
+        "confirmed_flaky": {
+          "n": 19,
+          "reach_50pct": {
+            "ranked_tests": 40,
+            "random_expected_tests": 42.5,
+            "ranked_seconds": 0.04,
+            "random_expected_seconds": 0.04
+          },
+          "reach_80pct": {
+            "ranked_tests": 70,
+            "random_expected_tests": 68.0,
+            "ranked_seconds": 0.07,
+            "random_expected_seconds": 0.07
+          },
+          "reach_100pct": {
+            "ranked_tests": 79,
+            "random_expected_tests": 80.8,
+            "ranked_seconds": 0.08,
+            "random_expected_seconds": 0.08
+          }
+        }
+      },
+      "scan_seconds": 12.3,
+      "stress_skipped": [
+        "net: tc netem unavailable (needs tc, passwordless sudo and the sch_netem kernel module)"
+      ]
+    },
+    "pykicad": {
+      "name": "pykicad",
+      "url": "https://github.com/dvc94ch/pykicad",
+      "sha": "cdebcaeb4ab6c8903ebecfd0748f826ea406923f",
+      "module": null,
+      "build": "pytest",
+      "mode": "active",
+      "setup": {
+        "summary": "pip install -e .[test] ok",
+        "seconds": 1.4
+      },
+      "toolchain": "python 3.8",
+      "n_tests_static": 48,
+      "n_tests_executed": 48,
+      "test_executions": 1012,
+      "suite_runs": 50,
+      "suite_seconds": 1.04,
+      "known_flaky": 28,
+      "confirmed_flaky": 28,
+      "confirmed_and_known": 28,
+      "confirmed_not_in_idoft": 0,
+      "cause_counts": {
+        "order-dependent": 28
+      },
+      "consistently_failing": 0,
+      "prioritisation": {
+        "n_ranked_executed_tests": 48,
+        "suite_test_seconds": 0.39,
+        "known_flaky": {
+          "n": 28,
+          "reach_50pct": {
+            "ranked_tests": 21,
+            "random_expected_tests": 23.7,
+            "ranked_seconds": 0.27,
+            "random_expected_seconds": 0.19
+          },
+          "reach_80pct": {
+            "ranked_tests": 38,
+            "random_expected_tests": 38.9,
+            "ranked_seconds": 0.36,
+            "random_expected_seconds": 0.32
+          },
+          "reach_100pct": {
+            "ranked_tests": 48,
+            "random_expected_tests": 47.3,
+            "ranked_seconds": 0.39,
+            "random_expected_seconds": 0.39
+          }
+        },
+        "confirmed_flaky": {
+          "n": 28,
+          "reach_50pct": {
+            "ranked_tests": 21,
+            "random_expected_tests": 23.7,
+            "ranked_seconds": 0.27,
+            "random_expected_seconds": 0.19
+          },
+          "reach_80pct": {
+            "ranked_tests": 38,
+            "random_expected_tests": 38.9,
+            "ranked_seconds": 0.36,
+            "random_expected_seconds": 0.32
+          },
+          "reach_100pct": {
+            "ranked_tests": 48,
+            "random_expected_tests": 47.3,
+            "ranked_seconds": 0.39,
+            "random_expected_seconds": 0.39
+          }
+        }
+      },
+      "scan_seconds": 57.9,
+      "stress_skipped": []
+    },
+    "http-request": {
+      "name": "http-request",
+      "url": "https://github.com/kevinsawicki/http-request",
+      "sha": "2d62a3e9da726942a93cf16b6e91c0187e6c0136",
+      "module": "lib",
+      "build": "maven",
+      "mode": "active",
+      "setup": {
+        "summary": "mvn install -DskipTests ok in 4s; JUnit 4 method-level ordering via JitterJUnit4Runner (163 tests in 2 classes, listed by one surefire run)",
+        "seconds": 10.9
+      },
+      "toolchain": "JDK 8",
+      "n_tests_static": 163,
+      "n_tests_executed": 163,
+      "test_executions": 2457,
+      "suite_runs": 50,
+      "suite_seconds": 1.14,
+      "known_flaky": 28,
+      "confirmed_flaky": 28,
+      "confirmed_and_known": 28,
+      "confirmed_not_in_idoft": 0,
+      "cause_counts": {
+        "order-dependent": 28
+      },
+      "consistently_failing": 0,
+      "prioritisation": {
+        "n_ranked_executed_tests": 163,
+        "suite_test_seconds": 0.47,
+        "known_flaky": {
+          "n": 28,
+          "reach_50pct": {
+            "ranked_tests": 108,
+            "random_expected_tests": 79.2,
+            "ranked_seconds": 0.24,
+            "random_expected_seconds": 0.23
+          },
+          "reach_80pct": {
+            "ranked_tests": 131,
+            "random_expected_tests": 130.1,
+            "ranked_seconds": 0.36,
+            "random_expected_seconds": 0.38
+          },
+          "reach_100pct": {
+            "ranked_tests": 139,
+            "random_expected_tests": 158.3,
+            "ranked_seconds": 0.37,
+            "random_expected_seconds": 0.46
+          }
+        },
+        "confirmed_flaky": {
+          "n": 28,
+          "reach_50pct": {
+            "ranked_tests": 108,
+            "random_expected_tests": 79.2,
+            "ranked_seconds": 0.24,
+            "random_expected_seconds": 0.23
+          },
+          "reach_80pct": {
+            "ranked_tests": 131,
+            "random_expected_tests": 130.1,
+            "ranked_seconds": 0.36,
+            "random_expected_seconds": 0.38
+          },
+          "reach_100pct": {
+            "ranked_tests": 139,
+            "random_expected_tests": 158.3,
+            "ranked_seconds": 0.37,
+            "random_expected_seconds": 0.46
+          }
+        }
+      },
+      "scan_seconds": 62.5,
+      "stress_skipped": []
+    },
+    "json-iterator": {
+      "name": "json-iterator",
+      "url": "https://github.com/json-iterator/java",
+      "sha": "6925cf4c19d313504b416f58a349a36bf563e0e1",
+      "module": null,
+      "build": "maven",
+      "mode": "active",
+      "setup": {
+        "summary": "mvn install -DskipTests ok in 2s; JUnit 4 method-level ordering via JitterJUnit4Runner (346 tests in 53 classes, listed by one surefire run)",
+        "seconds": 8.4
+      },
+      "toolchain": "JDK 8",
+      "n_tests_static": 385,
+      "n_tests_executed": 346,
+      "test_executions": 4353,
+      "suite_runs": 41,
+      "suite_seconds": 0.52,
+      "known_flaky": 27,
+      "confirmed_flaky": 20,
+      "confirmed_and_known": 18,
+      "confirmed_not_in_idoft": 2,
+      "cause_counts": {
+        "non-idempotent": 1,
+        "order-dependent": 19
+      },
+      "consistently_failing": 0,
+      "prioritisation": {
+        "n_ranked_executed_tests": 346,
+        "suite_test_seconds": 0.59,
+        "known_flaky": {
+          "n": 26,
+          "reach_50pct": {
+            "ranked_tests": 135,
+            "random_expected_tests": 167.1,
+            "ranked_seconds": 0.26,
+            "random_expected_seconds": 0.29
+          },
+          "reach_80pct": {
+            "ranked_tests": 252,
+            "random_expected_tests": 269.9,
+            "ranked_seconds": 0.49,
+            "random_expected_seconds": 0.46
+          },
+          "reach_100pct": {
+            "ranked_tests": 341,
+            "random_expected_tests": 334.1,
+            "ranked_seconds": 0.59,
+            "random_expected_seconds": 0.57
+          }
+        },
+        "confirmed_flaky": {
+          "n": 20,
+          "reach_50pct": {
+            "ranked_tests": 178,
+            "random_expected_tests": 165.2,
+            "ranked_seconds": 0.32,
+            "random_expected_seconds": 0.28
+          },
+          "reach_80pct": {
+            "ranked_tests": 257,
+            "random_expected_tests": 264.4,
+            "ranked_seconds": 0.49,
+            "random_expected_seconds": 0.45
+          },
+          "reach_100pct": {
+            "ranked_tests": 341,
+            "random_expected_tests": 330.5,
+            "ranked_seconds": 0.59,
+            "random_expected_seconds": 0.57
+          }
+        }
+      },
+      "scan_seconds": 24.2,
+      "stress_skipped": [
+        "net: tc netem unavailable (needs tc, passwordless sudo and the sch_netem kernel module)"
+      ]
+    },
+    "visualee": {
+      "name": "visualee",
+      "url": "https://github.com/Thomas-S-B/visualee",
+      "sha": "88732d9dbe5031dad9c9f85a4c4b35e5f1551f95",
+      "module": null,
+      "build": "maven",
+      "mode": "active",
+      "setup": {
+        "summary": "mvn install -DskipTests ok in 4s; JUnit 4 method-level ordering via JitterJUnit4Runner (120 tests in 25 classes, listed by one surefire run)",
+        "seconds": 10.5
+      },
+      "toolchain": "JDK 8",
+      "n_tests_static": 120,
+      "n_tests_executed": 120,
+      "test_executions": 2058,
+      "suite_runs": 52,
+      "suite_seconds": 0.33,
+      "known_flaky": 47,
+      "confirmed_flaky": 47,
+      "confirmed_and_known": 47,
+      "confirmed_not_in_idoft": 0,
+      "cause_counts": {
+        "order-dependent": 47
+      },
+      "consistently_failing": 0,
+      "prioritisation": {
+        "n_ranked_executed_tests": 120,
+        "suite_test_seconds": 0.18,
+        "known_flaky": {
+          "n": 47,
+          "reach_50pct": {
+            "ranked_tests": 44,
+            "random_expected_tests": 60.5,
+            "ranked_seconds": 0.06,
+            "random_expected_seconds": 0.09
+          },
+          "reach_80pct": {
+            "ranked_tests": 75,
+            "random_expected_tests": 95.8,
+            "ranked_seconds": 0.11,
+            "random_expected_seconds": 0.14
+          },
+          "reach_100pct": {
+            "ranked_tests": 116,
+            "random_expected_tests": 118.5,
+            "ranked_seconds": 0.18,
+            "random_expected_seconds": 0.18
+          }
+        },
+        "confirmed_flaky": {
+          "n": 47,
+          "reach_50pct": {
+            "ranked_tests": 44,
+            "random_expected_tests": 60.5,
+            "ranked_seconds": 0.06,
+            "random_expected_seconds": 0.09
+          },
+          "reach_80pct": {
+            "ranked_tests": 75,
+            "random_expected_tests": 95.8,
+            "ranked_seconds": 0.11,
+            "random_expected_seconds": 0.14
+          },
+          "reach_100pct": {
+            "ranked_tests": 116,
+            "random_expected_tests": 118.5,
+            "ranked_seconds": 0.18,
+            "random_expected_seconds": 0.18
+          }
+        }
+      },
+      "scan_seconds": 28.2,
+      "stress_skipped": []
+    },
+    "ormlite-core": {
+      "name": "ormlite-core",
+      "url": "https://github.com/j256/ormlite-core",
+      "sha": "632b87c2a455b8eab4a6c09324e1f166273588d8",
+      "module": null,
+      "build": "maven",
+      "mode": "active",
+      "setup": {
+        "summary": "mvn install -DskipTests ok in 3s; JUnit 4 method-level ordering via JitterJUnit4Runner (1220 tests in 119 classes, listed by one surefire run)",
+        "seconds": 7.7
+      },
+      "toolchain": "JDK 8",
+      "n_tests_static": 1112,
+      "n_tests_executed": 1220,
+      "test_executions": 9554,
+      "suite_runs": 48,
+      "suite_seconds": 1.85,
+      "known_flaky": 87,
+      "confirmed_flaky": 57,
+      "confirmed_and_known": 57,
+      "confirmed_not_in_idoft": 0,
+      "cause_counts": {
+        "order-dependent": 57
+      },
+      "consistently_failing": 0,
+      "prioritisation": {
+        "n_ranked_executed_tests": 1088,
+        "suite_test_seconds": 1.9,
+        "known_flaky": {
+          "n": 87,
+          "reach_50pct": {
+            "ranked_tests": 721,
+            "random_expected_tests": 544.5,
+            "ranked_seconds": 1.22,
+            "random_expected_seconds": 0.95
+          },
+          "reach_80pct": {
+            "ranked_tests": 899,
+            "random_expected_tests": 866.2,
+            "ranked_seconds": 1.66,
+            "random_expected_seconds": 1.51
+          },
+          "reach_100pct": {
+            "ranked_tests": 1021,
+            "random_expected_tests": 1076.6,
+            "ranked_seconds": 1.82,
+            "random_expected_seconds": 1.88
+          }
+        },
+        "confirmed_flaky": {
+          "n": 57,
+          "reach_50pct": {
+            "ranked_tests": 805,
+            "random_expected_tests": 544.5,
+            "ranked_seconds": 1.33,
+            "random_expected_seconds": 0.95
+          },
+          "reach_80pct": {
+            "ranked_tests": 910,
+            "random_expected_tests": 863.7,
+            "ranked_seconds": 1.68,
+            "random_expected_seconds": 1.51
+          },
+          "reach_100pct": {
+            "ranked_tests": 1021,
+            "random_expected_tests": 1070.2,
+            "ranked_seconds": 1.82,
+            "random_expected_seconds": 1.87
+          }
+        }
+      },
+      "scan_seconds": 38.4,
+      "stress_skipped": [
+        "net: tc netem unavailable (needs tc, passwordless sudo and the sch_netem kernel module)"
+      ]
+    },
+    "marine-api": {
+      "name": "marine-api",
+      "url": "https://github.com/ktuukkan/marine-api",
+      "sha": "af0003847db9ba822f67d4f1dceb8de3fe63250a",
+      "module": null,
+      "build": "maven",
+      "mode": "active",
+      "setup": {
+        "summary": "mvn install -DskipTests ok in 2s; JUnit 4 method-level ordering via JitterJUnit4Runner (926 tests in 71 classes, listed by one surefire run)",
+        "seconds": 6.3
+      },
+      "toolchain": "JDK 8",
+      "n_tests_static": 926,
+      "n_tests_executed": 926,
+      "test_executions": 5856,
+      "suite_runs": 17,
+      "suite_seconds": 0.88,
+      "known_flaky": 12,
+      "confirmed_flaky": 0,
+      "confirmed_and_known": 0,
+      "confirmed_not_in_idoft": 0,
+      "cause_counts": {},
+      "consistently_failing": 0,
+      "prioritisation": {
+        "n_ranked_executed_tests": 926,
+        "suite_test_seconds": 1.53,
+        "known_flaky": {
+          "n": 12,
+          "reach_50pct": {
+            "ranked_tests": 117,
+            "random_expected_tests": 427.8,
+            "ranked_seconds": 0.72,
+            "random_expected_seconds": 0.71
+          },
+          "reach_80pct": {
+            "ranked_tests": 169,
+            "random_expected_tests": 713.1,
+            "ranked_seconds": 0.77,
+            "random_expected_seconds": 1.18
+          },
+          "reach_100pct": {
+            "ranked_tests": 199,
+            "random_expected_tests": 855.7,
+            "ranked_seconds": 0.8,
+            "random_expected_seconds": 1.41
+          }
+        }
+      },
+      "scan_seconds": 22.8,
+      "stress_skipped": [
+        "net: tc netem unavailable (needs tc, passwordless sudo and the sch_netem kernel module)"
+      ]
+    }
+  }
+}

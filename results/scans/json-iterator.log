@@ -1,0 +1,94 @@
+[jitter] repo=https://github.com/json-iterator/java sha=6925cf4c19d3 build=maven
+[jitter] discovered 385 tests statically; ranked with hybrid ranker (LightGBM on static features + TF-IDF vocabulary LR), trained on IDoFT excluding the 16 end-to-end projects
+[jitter] environment ready in 8.4s
+[jitter] original order: 346 results, 341 passed, 0.5s
+[jitter] reversed run seed=reverse: 15 failures, 0.5s
+[jitter] shuffled run seed=1: 18 failures, 0.6s
+[jitter] shuffled run seed=2: 5 failures, 0.6s
+[jitter] shuffled run seed=3: 17 failures, 0.6s
+[jitter] shuffled run seed=4: 18 failures, 0.5s
+[jitter] replayed seed=reverse: 15 failures
+[jitter] replayed seed=1: 18 failures
+[jitter] replayed seed=2: 5 failures
+[jitter] replayed seed=3: 17 failures
+[jitter] replayed seed=4: 18 failures
+[jitter] targeted reruns: 44 tests x 5
+[jitter] targeted reruns under cpu stress (stress-ng --cpu 4 --cpu-load 100): 44 tests x 5
+[jitter] skipping net stress: tc netem unavailable on this host
+[jitter] done: 20 flaky tests confirmed in 24.2s
+
+================================================================================================
+Jitter 0.3.0  https://github.com/json-iterator/java  @ 6925cf4c19d3  [maven]
+================================================================================================
+MODE: ACTIVE  tests discovered=385  executed=346  runs=41  test executions=4353  wall=24.2s
+ranking model: hybrid ranker (LightGBM on static features + TF-IDF vocabulary LR), trained on IDoFT excluding the 16 end-to-end projects
+known flaky (from idoft): 27
+
+CONFIRMED FLAKY: 20   causes: {"non-idempotent": 1, "order-dependent": 19}
+ rank  cause                  kind        found     test
+   12  non-idempotent         NIO         targeted  com.jsoniter.extra.TestNamingStrategy.test
+       passes on first execution, fails when re-executed in the same session
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 1/1, replay 0/5, shuffled 0/5, subset 0/5, subset+cpu 0/5
+   35  order-dependent        OD-victim   suite     com.jsoniter.TestBoolean.test_streaming  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+   54  order-dependent        OD-victim   suite     com.jsoniter.TestIO.test_unread_byte  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+   68  order-dependent        OD-victim   suite     com.jsoniter.TestIO.test_read_bytes  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+   77  order-dependent        OD-victim   suite     com.jsoniter.TestIO.test_read_byte  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+   80  order-dependent        OD-victim   suite     com.jsoniter.output.TestObject.test_omit_selft_defined  [IDoFT:OD]
+       fails in the original order, passes in isolation and in other orders
+       failed/runs by mode: isolated 0/1, original 1/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+  109  order-dependent        OD-victim   suite     com.jsoniter.IterImplForStreamingTest.testLoadMore  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+  118  order-dependent        OD-victim   suite     com.jsoniter.output.TestObject.test_omit_default  [IDoFT:ID]
+       fails in the original order, passes in isolation and in other orders
+       failed/runs by mode: isolated 0/1, original 1/1, repeat-1st 0/1, repeat-2nd 0/1, replay 4/5, shuffled 4/5, subset 0/5, subset+cpu 0/5
+  140  order-dependent        OD-victim   suite     com.jsoniter.TestSkip.test_skip_string_streaming  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+  186  order-dependent        OD-victim   suite     com.jsoniter.TestString.test_string_across_buffer  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+  228  order-dependent        OD-victim   suite     com.jsoniter.TestReadAny.test_read_any_in_streaming  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+  246  order-dependent        OD-victim   suite     com.jsoniter.TestObject.test_inheritance  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 3/5, shuffled 3/5, subset 5/5, subset+cpu 5/5
+  253  order-dependent        OD-victim   suite     com.jsoniter.TestMap.test_MapKeyCodec  [IDoFT:OD]
+       fails in the original order, passes in isolation and in other orders
+       failed/runs by mode: isolated 0/1, original 1/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+  258  order-dependent        OD-victim   suite     com.jsoniter.output.TestObject.test_transient_field_getter  [IDoFT:OD]
+       fails in the original order, passes in isolation and in other orders
+       failed/runs by mode: isolated 0/1, original 1/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+  260  order-dependent        OD-victim   suite     com.jsoniter.TestString.test_long_string_in_streaming  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+  269  order-dependent        OD-victim   suite     com.jsoniter.TestString.test_utf8  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+  286  order-dependent        OD-victim   suite     com.jsoniter.TestString.test_unicode_escape  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+  299  order-dependent        OD-victim   suite     com.jsoniter.TestString.test_normal_escape  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+  302  order-dependent        OD-victim   suite     com.jsoniter.output.TestFloat.test_infinity
+       fails in the original order, passes in isolation and in other orders
+       failed/runs by mode: isolated 0/1, original 1/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+  375  order-dependent        OD-victim   suite     com.jsoniter.TestFloat.test_streaming  [IDoFT:OD]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+
+prioritisation vs random (known_flaky, n=26): reach all in 341 ranked tests / 0.59s  vs random expected 334.1 tests / 0.57s
+
+prioritisation vs random (confirmed_flaky, n=20): reach all in 341 ranked tests / 0.59s  vs random expected 330.5 tests / 0.57s
+
+report written to /workspace/results/scans/json-iterator.json

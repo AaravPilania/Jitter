@@ -1,0 +1,5389 @@
+{
+  "jitter_version": "0.3.0",
+  "generated_at": "2026-12-05T15:55:15.681757+00:00",
+  "repo": {
+    "url": "https://github.com/dvc94ch/pykicad",
+    "sha": "cdebcaeb4ab6c8903ebecfd0748f826ea406923f",
+    "build": "pytest",
+    "language": "python"
+  },
+  "host": {
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "cpus": 4,
+    "python": "3.12.3"
+  },
+  "config": {
+    "target": "https://github.com/dvc94ch/pykicad",
+    "rev": "cdebcaeb4ab6c8903ebecfd0748f826ea406923f",
+    "runs": 5,
+    "rerun_top": 25,
+    "reruns": 5,
+    "stress": [
+      "cpu"
+    ],
+    "repeat_in_session": true,
+    "static_only": false,
+    "budget_minutes": null,
+    "module": null,
+    "setup_cmd": null,
+    "python": "/home/ubuntu/.local/share/uv/python/cpython-3.8-linux-x86_64-gnu/bin/python3.8",
+    "use_current_env": false,
+    "pytest_args": [],
+    "known": "idoft",
+    "model_path": "data/models/ranker_e2e_holdout.joblib",
+    "timeout": 1800,
+    "seed_base": 1
+  },
+  "model": "hybrid ranker (LightGBM on static features + TF-IDF vocabulary LR), trained on IDoFT excluding the 16 end-to-end projects",
+  "n_tests_static": 48,
+  "mode": "active",
+  "runs": [
+    {
+      "label": "original",
+      "order": "original",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 1.044,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 48,
+      "n_failed": 0
+    },
+    {
+      "label": "reverse",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": "reverse",
+      "wall_seconds": 2.603,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 48,
+      "n_failed": 27
+    },
+    {
+      "label": "shuffle-1",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 1,
+      "wall_seconds": 2.286,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 48,
+      "n_failed": 27
+    },
+    {
+      "label": "shuffle-2",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 2,
+      "wall_seconds": 1.732,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 48,
+      "n_failed": 22
+    },
+    {
+      "label": "shuffle-3",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 3,
+      "wall_seconds": 2.214,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 48,
+      "n_failed": 22
+    },
+    {
+      "label": "shuffle-4",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 4,
+      "wall_seconds": 1.626,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 48,
+      "n_failed": 26
+    },
+    {
+      "label": "replay-reverse",
+      "order": "replay",
+      "stress": "none",
+      "seed": "reverse",
+      "wall_seconds": 1.747,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 48,
+      "n_failed": 27
+    },
+    {
+      "label": "replay-1",
+      "order": "replay",
+      "stress": "none",
+      "seed": 1,
+      "wall_seconds": 2.209,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 48,
+      "n_failed": 27
+    },
+    {
+      "label": "replay-2",
+      "order": "replay",
+      "stress": "none",
+      "seed": 2,
+      "wall_seconds": 2.775,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 48,
+      "n_failed": 22
+    },
+    {
+      "label": "replay-3",
+      "order": "replay",
+      "stress": "none",
+      "seed": 3,
+      "wall_seconds": 4.338,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 48,
+      "n_failed": 22
+    },
+    {
+      "label": "replay-4",
+      "order": "replay",
+      "stress": "none",
+      "seed": 4,
+      "wall_seconds": 2.716,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 48,
+      "n_failed": 26
+    },
+    {
+      "label": "targeted-1",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 1.284,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 38,
+      "n_failed": 18
+    },
+    {
+      "label": "targeted-2",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 1.226,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 38,
+      "n_failed": 18
+    },
+    {
+      "label": "targeted-3",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 1.242,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 38,
+      "n_failed": 18
+    },
+    {
+      "label": "targeted-4",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 2.298,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 38,
+      "n_failed": 18
+    },
+    {
+      "label": "targeted-5",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 1.957,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 38,
+      "n_failed": 18
+    },
+    {
+      "label": "targeted+cpu-1",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 3.108,
+      "returncode": 1,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 38,
+      "n_failed": 18
+    },
+    {
+      "label": "targeted+cpu-2",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 2.596,
+      "returncode": 1,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 38,
+      "n_failed": 18
+    },
+    {
+      "label": "targeted+cpu-3",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 2.491,
+      "returncode": 1,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 38,
+      "n_failed": 18
+    },
+    {
+      "label": "targeted+cpu-4",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 2.661,
+      "returncode": 1,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 38,
+      "n_failed": 18
+    },
+    {
+      "label": "targeted+cpu-5",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 2.57,
+      "returncode": 1,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 38,
+      "n_failed": 18
+    },
+    {
+      "label": "isolated-tests/test_module.py::DrillTests::test_drill",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.205,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_module.py::DrillTests::test_drill_offset",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.197,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_module.py::DrillTests::test_drill_oval",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.205,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_module.py::PadTests::test_pad",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.207,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_module.py::PadTests::test_pad_with_drill",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.208,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_module.py::PadTests::test_pad_with_multiple_layers",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.206,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_module.py::TextTests::test_text",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.21,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_module.py::TextTests::test_text_with_hide",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.205,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_module.py::TextTests::test_text_with_justify",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.207,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_module.py::TextTests::test_text_with_rotation",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.209,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_module.py::TextTests::test_text_with_thickness",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.224,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_module.py::LineTests::test_line",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.219,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_module.py::PolygonTests::test_polygon",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.213,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_module.py::CurveTests::test_curve",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.211,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_module.py::ModelTests::test_model",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.208,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_module.py::ModuleTests::test_module",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.236,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_module.py::NetTests::test_net_auto_numbering",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.204,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_pcb.py::NetClassTests::test_parse",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.215,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_pcb.py::NetClassTests::test_with_multiple_nets",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.204,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_pcb.py::NetClassTests::test_with_net",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.202,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_pcb.py::NetClassTests::test_without_net",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.204,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_pcb.py::ZoneTests::test_parse",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.202,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_pcb.py::PcbTests::test_comment",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.269,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_pcb.py::PcbTests::test_layers",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.291,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_pcb.py::PcbTests::test_minimal_pcb",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.345,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_pcb.py::PcbTests::test_num_nets",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.276,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_pcb.py::PcbTests::test_page",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.344,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_pcb.py::PcbTests::test_single_module",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.265,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "repeat-in-session",
+      "order": "repeat-in-session",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 2.135,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 76,
+      "n_failed": 36
+    }
+  ],
+  "known_flaky": {
+    "source": "idoft",
+    "n": 28
+  },
+  "setup": {
+    "summary": "pip install -e .[test] ok",
+    "seconds": 1.4
+  },
+  "targeted": {
+    "top_k": [
+      "tests/test_pcb.py::PcbTests::test_minimal_pcb",
+      "tests/test_pcb.py::PcbTests::test_num_nets",
+      "tests/test_pcb.py::NetClassTests::test_with_net",
+      "tests/test_pcb.py::NetClassTests::test_without_net",
+      "tests/test_pcb.py::PcbTests::test_layers",
+      "tests/test_sexpr.py::ASTTests::test_tag_with_multiple_named_positional",
+      "tests/test_pcb.py::PcbTests::test_single_module",
+      "tests/test_pcb.py::PcbTests::test_comment",
+      "tests/test_sexpr.py::ASTTests::test_positional_ast",
+      "tests/test_sexpr.py::ASTTests::test_ast",
+      "tests/test_module.py::PadTests::test_pad",
+      "tests/test_module.py::PolygonTests::test_polygon",
+      "tests/test_pcb.py::NetClassTests::test_with_multiple_nets",
+      "tests/test_module.py::DrillTests::test_drill_offset",
+      "tests/test_module.py::PadTests::test_pad_with_drill",
+      "tests/test_sexpr.py::ASTTests::test_tag_with_named_positional",
+      "tests/test_sexpr.py::ASTTests::test_nested_with_same_name",
+      "tests/test_pcb.py::ZoneTests::test_parse",
+      "tests/test_sexpr.py::ASTTests::test_positional_multiple_ast",
+      "tests/test_sexpr.py::ASTTests::test_tag_with_explicit_parser_attr",
+      "tests/test_pcb.py::PcbTests::test_page",
+      "tests/test_sexpr.py::ASTTests::test_optional_tag",
+      "tests/test_sexpr.py::ASTTests::test_tag_and_attr_schema",
+      "tests/test_pcb.py::NetClassTests::test_parse",
+      "tests/test_sexpr.py::ASTTests::test_positional_nested"
+    ],
+    "suspects_from_suite_runs": [
+      "tests/test_module.py::DrillTests::test_drill",
+      "tests/test_module.py::DrillTests::test_drill_offset",
+      "tests/test_module.py::DrillTests::test_drill_oval",
+      "tests/test_module.py::PadTests::test_pad",
+      "tests/test_module.py::PadTests::test_pad_with_drill",
+      "tests/test_module.py::PadTests::test_pad_with_multiple_layers",
+      "tests/test_module.py::TextTests::test_text",
+      "tests/test_module.py::TextTests::test_text_with_hide",
+      "tests/test_module.py::TextTests::test_text_with_justify",
+      "tests/test_module.py::TextTests::test_text_with_rotation",
+      "tests/test_module.py::TextTests::test_text_with_thickness",
+      "tests/test_module.py::LineTests::test_line",
+      "tests/test_module.py::PolygonTests::test_polygon",
+      "tests/test_module.py::CurveTests::test_curve",
+      "tests/test_module.py::ModelTests::test_model",
+      "tests/test_module.py::ModuleTests::test_module",
+      "tests/test_module.py::NetTests::test_net_auto_numbering",
+      "tests/test_pcb.py::NetClassTests::test_parse",
+      "tests/test_pcb.py::NetClassTests::test_with_multiple_nets",
+      "tests/test_pcb.py::NetClassTests::test_with_net",
+      "tests/test_pcb.py::NetClassTests::test_without_net",
+      "tests/test_pcb.py::ZoneTests::test_parse",
+      "tests/test_pcb.py::PcbTests::test_comment",
+      "tests/test_pcb.py::PcbTests::test_layers",
+      "tests/test_pcb.py::PcbTests::test_minimal_pcb",
+      "tests/test_pcb.py::PcbTests::test_num_nets",
+      "tests/test_pcb.py::PcbTests::test_page",
+      "tests/test_pcb.py::PcbTests::test_single_module"
+    ]
+  },
+  "n_tests_executed": 48,
+  "suite_seconds_original_order": 1.04,
+  "test_executions_total": 1012,
+  "flaky_tests": [
+    {
+      "test_id": "tests/test_pcb.py::PcbTests::test_minimal_pcb",
+      "rank": 1,
+      "risk": 1.0,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "file_io"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          45,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_pcb.py::PcbTests::test_num_nets",
+      "rank": 2,
+      "risk": 0.9574,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          46,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_pcb.py::NetClassTests::test_with_net",
+      "rank": 3,
+      "risk": 0.8617,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 5 failed / 5 runs",
+        "shuffled: 5 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 5
+        },
+        "shuffled": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          40,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_pcb.py::NetClassTests::test_without_net",
+      "rank": 4,
+      "risk": 0.8298,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 5 failed / 5 runs",
+        "shuffled: 5 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 5
+        },
+        "shuffled": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          41,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_pcb.py::PcbTests::test_layers",
+      "rank": 5,
+      "risk": 0.766,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          44,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_pcb.py::PcbTests::test_single_module",
+      "rank": 7,
+      "risk": 0.7553,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          48,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_pcb.py::PcbTests::test_comment",
+      "rank": 8,
+      "risk": 0.7234,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          43,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_module.py::PadTests::test_pad",
+      "rank": 11,
+      "risk": 0.6702,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 5 failed / 5 runs",
+        "shuffled: 5 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 5
+        },
+        "shuffled": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          24,
+          "p"
+        ],
+        [
+          49,
+          "f"
+        ],
+        [
+          49,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_module.py::PolygonTests::test_polygon",
+      "rank": 12,
+      "risk": 0.6702,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          33,
+          "p"
+        ],
+        [
+          49,
+          "f"
+        ],
+        [
+          49,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_pcb.py::NetClassTests::test_with_multiple_nets",
+      "rank": 13,
+      "risk": 0.6596,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 5 failed / 5 runs",
+        "shuffled: 5 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 5
+        },
+        "shuffled": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          39,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_module.py::DrillTests::test_drill_offset",
+      "rank": 14,
+      "risk": 0.6489,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 5 failed / 5 runs",
+        "shuffled: 5 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 5
+        },
+        "shuffled": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          22,
+          "p"
+        ],
+        [
+          49,
+          "f"
+        ],
+        [
+          49,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_module.py::PadTests::test_pad_with_drill",
+      "rank": 15,
+      "risk": 0.6383,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 5 failed / 5 runs",
+        "shuffled: 5 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 5
+        },
+        "shuffled": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          25,
+          "p"
+        ],
+        [
+          49,
+          "f"
+        ],
+        [
+          49,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_pcb.py::ZoneTests::test_parse",
+      "rank": 18,
+      "risk": 0.5957,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 5 failed / 5 runs",
+        "shuffled: 5 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 5
+        },
+        "shuffled": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          42,
+          "p"
+        ],
+        [
+          49,
+          "f"
+        ],
+        [
+          49,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_pcb.py::PcbTests::test_page",
+      "rank": 21,
+      "risk": 0.5426,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_pcb.py::NetClassTests::test_parse",
+      "rank": 24,
+      "risk": 0.5,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 5 failed / 5 runs",
+        "shuffled: 5 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 5
+        },
+        "shuffled": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          38,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_module.py::NetTests::test_net_auto_numbering",
+      "rank": 26,
+      "risk": 0.4894,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          37,
+          "p"
+        ],
+        [
+          49,
+          "f"
+        ],
+        [
+          49,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_module.py::TextTests::test_text_with_thickness",
+      "rank": 27,
+      "risk": 0.4787,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 5 failed / 5 runs",
+        "shuffled: 5 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 5
+        },
+        "shuffled": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          31,
+          "p"
+        ],
+        [
+          49,
+          "f"
+        ],
+        [
+          49,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_module.py::TextTests::test_text_with_justify",
+      "rank": 28,
+      "risk": 0.4787,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 5 failed / 5 runs",
+        "shuffled: 5 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 5
+        },
+        "shuffled": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          29,
+          "p"
+        ],
+        [
+          49,
+          "f"
+        ],
+        [
+          49,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_module.py::PadTests::test_pad_with_multiple_layers",
+      "rank": 31,
+      "risk": 0.4043,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 5 failed / 5 runs",
+        "shuffled: 5 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 5
+        },
+        "shuffled": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          26,
+          "p"
+        ],
+        [
+          49,
+          "f"
+        ],
+        [
+          49,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_module.py::DrillTests::test_drill",
+      "rank": 32,
+      "risk": 0.383,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 5 failed / 5 runs",
+        "shuffled: 5 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 5
+        },
+        "shuffled": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          21,
+          "p"
+        ],
+        [
+          49,
+          "f"
+        ],
+        [
+          49,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_module.py::DrillTests::test_drill_oval",
+      "rank": 33,
+      "risk": 0.383,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 5 failed / 5 runs",
+        "shuffled: 5 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 5
+        },
+        "shuffled": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          23,
+          "p"
+        ],
+        [
+          49,
+          "f"
+        ],
+        [
+          49,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_module.py::ModuleTests::test_module",
+      "rank": 34,
+      "risk": 0.3404,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 5 failed / 5 runs",
+        "shuffled: 5 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 5
+        },
+        "shuffled": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          36,
+          "p"
+        ],
+        [
+          49,
+          "f"
+        ],
+        [
+          49,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_module.py::CurveTests::test_curve",
+      "rank": 38,
+      "risk": 0.266,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 5 failed / 5 runs",
+        "shuffled: 5 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 5
+        },
+        "shuffled": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          34,
+          "p"
+        ],
+        [
+          49,
+          "f"
+        ],
+        [
+          49,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_module.py::TextTests::test_text",
+      "rank": 41,
+      "risk": 0.234,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 5 failed / 5 runs",
+        "shuffled: 5 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 5
+        },
+        "shuffled": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          27,
+          "p"
+        ],
+        [
+          49,
+          "f"
+        ],
+        [
+          49,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_module.py::TextTests::test_text_with_hide",
+      "rank": 42,
+      "risk": 0.234,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 5 failed / 5 runs",
+        "shuffled: 5 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 5
+        },
+        "shuffled": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          28,
+          "p"
+        ],
+        [
+          49,
+          "f"
+        ],
+        [
+          49,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_module.py::LineTests::test_line",
+      "rank": 43,
+      "risk": 0.234,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 5 failed / 5 runs",
+        "shuffled: 5 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 5
+        },
+        "shuffled": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          32,
+          "p"
+        ],
+        [
+          49,
+          "f"
+        ],
+        [
+          49,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_module.py::TextTests::test_text_with_rotation",
+      "rank": 47,
+      "risk": 0.117,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 5 failed / 5 runs",
+        "shuffled: 5 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 5
+        },
+        "shuffled": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          30,
+          "p"
+        ],
+        [
+          49,
+          "f"
+        ],
+        [
+          49,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_module.py::ModelTests::test_model",
+      "rank": 48,
+      "risk": 0.0851,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 5 failed / 5 runs",
+        "shuffled: 5 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 5
+        },
+        "shuffled": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          35,
+          "p"
+        ],
+        [
+          49,
+          "f"
+        ],
+        [
+          49,
+          "f"
+        ]
+      ]
+    }
+  ],
+  "consistently_failing": [],
+  "cause_counts": {
+    "order-dependent": 28
+  },
+  "ranking": [
+    {
+      "test_id": "tests/test_pcb.py::PcbTests::test_minimal_pcb",
+      "file": "tests/test_pcb.py",
+      "rank": 1,
+      "risk": 1.0,
+      "static_signals": [
+        "file_io"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_pcb.py::PcbTests::test_num_nets",
+      "file": "tests/test_pcb.py",
+      "rank": 2,
+      "risk": 0.9574,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_pcb.py::NetClassTests::test_with_net",
+      "file": "tests/test_pcb.py",
+      "rank": 3,
+      "risk": 0.8617,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_pcb.py::NetClassTests::test_without_net",
+      "file": "tests/test_pcb.py",
+      "rank": 4,
+      "risk": 0.8298,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_pcb.py::PcbTests::test_layers",
+      "file": "tests/test_pcb.py",
+      "rank": 5,
+      "risk": 0.766,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_sexpr.py::ASTTests::test_tag_with_multiple_named_positional",
+      "file": "tests/test_sexpr.py",
+      "rank": 6,
+      "risk": 0.766,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_pcb.py::PcbTests::test_single_module",
+      "file": "tests/test_pcb.py",
+      "rank": 7,
+      "risk": 0.7553,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_pcb.py::PcbTests::test_comment",
+      "file": "tests/test_pcb.py",
+      "rank": 8,
+      "risk": 0.7234,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_sexpr.py::ASTTests::test_positional_ast",
+      "file": "tests/test_sexpr.py",
+      "rank": 9,
+      "risk": 0.7128,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_sexpr.py::ASTTests::test_ast",
+      "file": "tests/test_sexpr.py",
+      "rank": 10,
+      "risk": 0.6915,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_module.py::PadTests::test_pad",
+      "file": "tests/test_module.py",
+      "rank": 11,
+      "risk": 0.6702,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_module.py::PolygonTests::test_polygon",
+      "file": "tests/test_module.py",
+      "rank": 12,
+      "risk": 0.6702,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_pcb.py::NetClassTests::test_with_multiple_nets",
+      "file": "tests/test_pcb.py",
+      "rank": 13,
+      "risk": 0.6596,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_module.py::DrillTests::test_drill_offset",
+      "file": "tests/test_module.py",
+      "rank": 14,
+      "risk": 0.6489,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_module.py::PadTests::test_pad_with_drill",
+      "file": "tests/test_module.py",
+      "rank": 15,
+      "risk": 0.6383,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_sexpr.py::ASTTests::test_tag_with_named_positional",
+      "file": "tests/test_sexpr.py",
+      "rank": 16,
+      "risk": 0.6277,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_sexpr.py::ASTTests::test_nested_with_same_name",
+      "file": "tests/test_sexpr.py",
+      "rank": 17,
+      "risk": 0.6277,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_pcb.py::ZoneTests::test_parse",
+      "file": "tests/test_pcb.py",
+      "rank": 18,
+      "risk": 0.5957,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_sexpr.py::ASTTests::test_positional_multiple_ast",
+      "file": "tests/test_sexpr.py",
+      "rank": 19,
+      "risk": 0.5851,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_sexpr.py::ASTTests::test_tag_with_explicit_parser_attr",
+      "file": "tests/test_sexpr.py",
+      "rank": 20,
+      "risk": 0.5638,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_pcb.py::PcbTests::test_page",
+      "file": "tests/test_pcb.py",
+      "rank": 21,
+      "risk": 0.5426,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_sexpr.py::ASTTests::test_optional_tag",
+      "file": "tests/test_sexpr.py",
+      "rank": 22,
+      "risk": 0.5426,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_sexpr.py::ASTTests::test_tag_and_attr_schema",
+      "file": "tests/test_sexpr.py",
+      "rank": 23,
+      "risk": 0.5213,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_pcb.py::NetClassTests::test_parse",
+      "file": "tests/test_pcb.py",
+      "rank": 24,
+      "risk": 0.5,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_sexpr.py::ASTTests::test_positional_nested",
+      "file": "tests/test_sexpr.py",
+      "rank": 25,
+      "risk": 0.4894,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_module.py::NetTests::test_net_auto_numbering",
+      "file": "tests/test_module.py",
+      "rank": 26,
+      "risk": 0.4894,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_module.py::TextTests::test_text_with_thickness",
+      "file": "tests/test_module.py",
+      "rank": 27,
+      "risk": 0.4787,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_module.py::TextTests::test_text_with_justify",
+      "file": "tests/test_module.py",
+      "rank": 28,
+      "risk": 0.4787,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_sexpr.py::ASTTests::test_multiple_multiple",
+      "file": "tests/test_sexpr.py",
+      "rank": 29,
+      "risk": 0.4681,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_sexpr.py::ASTTests::test_positional_sexpr",
+      "file": "tests/test_sexpr.py",
+      "rank": 30,
+      "risk": 0.4255,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_module.py::PadTests::test_pad_with_multiple_layers",
+      "file": "tests/test_module.py",
+      "rank": 31,
+      "risk": 0.4043,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_module.py::DrillTests::test_drill",
+      "file": "tests/test_module.py",
+      "rank": 32,
+      "risk": 0.383,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_module.py::DrillTests::test_drill_oval",
+      "file": "tests/test_module.py",
+      "rank": 33,
+      "risk": 0.383,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_module.py::ModuleTests::test_module",
+      "file": "tests/test_module.py",
+      "rank": 34,
+      "risk": 0.3404,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_sexpr.py::ASTTests::test_nested_with_attr",
+      "file": "tests/test_sexpr.py",
+      "rank": 35,
+      "risk": 0.3298,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_sexpr.py::ASTTests::test_nested_tags",
+      "file": "tests/test_sexpr.py",
+      "rank": 36,
+      "risk": 0.3191,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_sexpr.py::ASTTests::test_nested_tags_with_composite_leaf",
+      "file": "tests/test_sexpr.py",
+      "rank": 37,
+      "risk": 0.3085,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_module.py::CurveTests::test_curve",
+      "file": "tests/test_module.py",
+      "rank": 38,
+      "risk": 0.266,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_sexpr.py::ASTTests::test_composite_leaf_tag",
+      "file": "tests/test_sexpr.py",
+      "rank": 39,
+      "risk": 0.2447,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_sexpr.py::ASTTests::test_multiple_nested_tags",
+      "file": "tests/test_sexpr.py",
+      "rank": 40,
+      "risk": 0.234,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_module.py::TextTests::test_text",
+      "file": "tests/test_module.py",
+      "rank": 41,
+      "risk": 0.234,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_module.py::TextTests::test_text_with_hide",
+      "file": "tests/test_module.py",
+      "rank": 42,
+      "risk": 0.234,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_module.py::LineTests::test_line",
+      "file": "tests/test_module.py",
+      "rank": 43,
+      "risk": 0.234,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_sexpr.py::ASTTests::test_unicode",
+      "file": "tests/test_sexpr.py",
+      "rank": 44,
+      "risk": 0.2128,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_sexpr.py::ASTTests::test_simple_leaf_tag",
+      "file": "tests/test_sexpr.py",
+      "rank": 45,
+      "risk": 0.2021,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_sexpr.py::ASTTests::test_multiple",
+      "file": "tests/test_sexpr.py",
+      "rank": 46,
+      "risk": 0.1809,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_module.py::TextTests::test_text_with_rotation",
+      "file": "tests/test_module.py",
+      "rank": 47,
+      "risk": 0.117,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_module.py::ModelTests::test_model",
+      "file": "tests/test_module.py",
+      "rank": 48,
+      "risk": 0.0851,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    }
+  ],
+  "prioritisation": {
+    "n_ranked_executed_tests": 48,
+    "suite_test_seconds": 0.39,
+    "known_flaky": {
+      "n": 28,
+      "reach_50pct": {
+        "ranked_tests": 21,
+        "random_expected_tests": 23.7,
+        "ranked_seconds": 0.27,
+        "random_expected_seconds": 0.19
+      },
+      "reach_80pct": {
+        "ranked_tests": 38,
+        "random_expected_tests": 38.9,
+        "ranked_seconds": 0.36,
+        "random_expected_seconds": 0.32
+      },
+      "reach_100pct": {
+        "ranked_tests": 48,
+        "random_expected_tests": 47.3,
+        "ranked_seconds": 0.39,
+        "random_expected_seconds": 0.39
+      }
+    },
+    "confirmed_flaky": {
+      "n": 28,
+      "reach_50pct": {
+        "ranked_tests": 21,
+        "random_expected_tests": 23.7,
+        "ranked_seconds": 0.27,
+        "random_expected_seconds": 0.19
+      },
+      "reach_80pct": {
+        "ranked_tests": 38,
+        "random_expected_tests": 38.9,
+        "ranked_seconds": 0.36,
+        "random_expected_seconds": 0.32
+      },
+      "reach_100pct": {
+        "ranked_tests": 48,
+        "random_expected_tests": 47.3,
+        "ranked_seconds": 0.39,
+        "random_expected_seconds": 0.39
+      }
+    }
+  },
+  "runtime_seconds": 57.9
+}

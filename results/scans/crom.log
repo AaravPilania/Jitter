@@ -1,0 +1,91 @@
+[jitter] repo=https://github.com/thegetty/crom sha=98bb6be4e32b build=pytest
+[jitter] discovered 84 tests statically; ranked with hybrid ranker (LightGBM on static features + TF-IDF vocabulary LR), trained on IDoFT excluding the 16 end-to-end projects
+[jitter] environment ready in 1.4s
+[jitter] original order: 84 results, 82 passed, 0.3s
+[jitter] reversed run seed=reverse: 11 failures, 0.4s
+[jitter] shuffled run seed=1: 3 failures, 0.3s
+[jitter] shuffled run seed=2: 3 failures, 0.3s
+[jitter] shuffled run seed=3: 1 failures, 0.3s
+[jitter] shuffled run seed=4: 1 failures, 0.3s
+[jitter] replayed seed=reverse: 11 failures
+[jitter] replayed seed=1: 3 failures
+[jitter] replayed seed=2: 3 failures
+[jitter] replayed seed=3: 1 failures
+[jitter] replayed seed=4: 1 failures
+[jitter] targeted reruns: 38 tests x 5
+[jitter] targeted reruns under cpu stress (stress-ng --cpu 4 --cpu-load 100): 38 tests x 5
+[jitter] skipping net stress: tc netem unavailable on this host
+[jitter] done: 19 flaky tests confirmed in 12.3s
+
+================================================================================================
+Jitter 0.3.0  https://github.com/thegetty/crom  @ 98bb6be4e32b  [pytest]
+================================================================================================
+MODE: ACTIVE  tests discovered=84  executed=84  runs=37  test executions=1395  wall=12.3s
+ranking model: hybrid ranker (LightGBM on static features + TF-IDF vocabulary LR), trained on IDoFT excluding the 16 end-to-end projects
+known flaky (from idoft): 38
+
+CONFIRMED FLAKY: 19   causes: {"order-dependent": 15, "non-idempotent": 4}
+ rank  cause                  kind        found     test
+    7  order-dependent        OD-victim   suite     tests/test_model.py::TestFactorySerialization::test_toFile  [IDoFT:OD-Vic]
+       fails in the original order, passes in isolation and in other orders
+       failed/runs by mode: isolated 0/1, original 1/1, repeat-1st 0/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 0/5, subset+cpu 0/5
+   10  non-idempotent         NIO         targeted  tests/test_model.py::TestBuildClasses::test_build_classes
+       passes on first execution, fails when re-executed in the same session
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 1/1, replay 0/5, shuffled 0/5, subset 0/5, subset+cpu 0/5
+   11  order-dependent        OD-victim   suite     tests/test_vocab.py::TestClassBuilder::test_aa_check  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+   21  non-idempotent         NIO         targeted  tests/test_vocab.py::TestClassBuilder::test_conceptual_parts  [IDoFT:OD-Vic]
+       passes on first execution, fails when re-executed in the same session
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 1/1, replay 0/5, shuffled 0/5, subset 0/5, subset+cpu 0/5
+   23  non-idempotent         NIO         targeted  tests/test_model.py::TestBuildClass::test_build_class
+       passes on first execution, fails when re-executed in the same session
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 1/1, replay 0/5, shuffled 0/5, subset 0/5, subset+cpu 0/5
+   25  non-idempotent         NIO         targeted  tests/test_vocab.py::TestClassBuilder::test_art_setter
+       passes on first execution, fails when re-executed in the same session
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 1/1, replay 0/5, shuffled 0/5, subset 0/5, subset+cpu 0/5
+   30  order-dependent        OD-victim   suite     tests/test_model.py::TestFactorySerialization::test_toJSON  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+   31  order-dependent        OD-victim   suite     tests/test_model.py::TestFactorySerialization::test_toString_fast  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+   33  order-dependent        OD-victim   suite     tests/test_model.py::TestFactorySerialization::test_collapse_json  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+   40  order-dependent        OD-victim   suite     tests/test_model.py::TestFactorySerialization::test_breadth  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 2/5, shuffled 2/5, subset 0/5, subset+cpu 0/5
+   45  order-dependent        OD-victim   suite     tests/test_model.py::TestFactorySerialization::test_toString  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+   49  order-dependent        OD-victim   suite     tests/test_model.py::TestFactorySerialization::test_recursion  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+   60  order-dependent        OD-victim   suite     tests/test_model.py::TestFactorySerialization::test_toJSON_fast  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+   61  order-dependent        OD-victim   suite     tests/test_model.py::TestFactorySerialization::test_pipe_scoped  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+   65  order-dependent        OD-victim   suite     tests/test_model.py::TestFactorySerialization::test_ordering  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+   70  order-dependent        OD-victim   suite     tests/test_model.py::TestBaseResource::test_check_reference  [IDoFT:OD-Vic]
+       fails in the original order, passes in isolation and in other orders
+       failed/runs by mode: isolated 0/1, original 1/1, repeat-1st 0/1, repeat-2nd 0/1, replay 0/5, shuffled 0/5, subset 0/5, subset+cpu 0/5
+   72  order-dependent        OD-victim   suite     tests/test_model.py::TestAutoIdentifiers::test_no_ident  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 2/5, shuffled 2/5, subset 5/5, subset+cpu 5/5
+   74  order-dependent        OD-victim   suite     tests/test_model.py::TestFactorySerialization::test_production_mode  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+   79  order-dependent        OD-victim   suite     tests/test_model.py::TestFactorySerialization::test_string_list  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/5, shuffled 1/5, subset 0/5, subset+cpu 0/5
+
+prioritisation vs random (known_flaky, n=38): reach all in 81 ranked tests / 0.08s  vs random expected 82.8 tests / 0.09s
+
+prioritisation vs random (confirmed_flaky, n=19): reach all in 79 ranked tests / 0.08s  vs random expected 80.8 tests / 0.08s
+
+report written to /workspace/results/scans/crom.json

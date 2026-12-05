@@ -1,128 +1,180 @@
-import { motion } from 'framer-motion'
-import { Link } from 'react-router-dom'
-import { ArrowLeft, AlertTriangle, CheckCircle2, Clock } from 'lucide-react'
+import { useEffect, useMemo, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { FlipMatrix } from "../components/FlipMatrix";
+import {
+  FlakyTest,
+  IndexData,
+  ScanReport,
+  fmt,
+  loadScan,
+  shortSha,
+  shortTest,
+} from "../lib/data";
 
-export const DashboardPage = () => {
-  // Mock data
-  const tests = [
-    { name: 'test_user_authentication', probability: 0.87, category: 'network', status: 'flaky' },
-    { name: 'test_payment_processing', probability: 0.72, category: 'timing', status: 'flaky' },
-    { name: 'test_data_validation', probability: 0.15, category: 'unknown', status: 'stable' },
-    { name: 'test_api_integration', probability: 0.92, category: 'network', status: 'flaky' },
-    { name: 'test_user_registration', probability: 0.08, category: 'unknown', status: 'stable' },
-  ]
+export function DashboardPage({ index }: { index: IndexData | null }) {
+  const { name = "" } = useParams();
+  const [report, setReport] = useState<ScanReport | null>(null);
+  const [selected, setSelected] = useState<FlakyTest | null>(null);
+  const [err, setErr] = useState(false);
 
-  const stats = [
-    { label: 'Total Tests', value: '1,247', change: '+12%', icon: Clock },
-    { label: 'Flaky Detected', value: '43', change: '-8%', icon: AlertTriangle },
-    { label: 'Stable Tests', value: '1,204', change: '+15%', icon: CheckCircle2 },
-  ]
+  useEffect(() => {
+    setSelected(null);
+    setErr(false);
+    loadScan(name).then((r) => {
+      if (!r) setErr(true);
+      setReport(r);
+      if (r?.flaky_tests?.[0]) setSelected(r.flaky_tests[0]);
+    });
+  }, [name]);
+
+  const runLabels = useMemo(() => report?.runs?.map((r) => r.label) || [], [report]);
+  const causes: Array<[string, number]> = Object.entries(report?.cause_counts || {})
+    .map(([k, v]) => [k, Number(v)] as [string, number])
+    .sort((a, b) => b[1] - a[1]);
+  const known = report?.prioritisation?.known_flaky;
+  const summary = index?.projects.find((p) => p.name === name);
 
   return (
-    <div className="min-h-screen bg-bg-dark">
-      {/* Navigation */}
-      <nav className="border-b border-border-subtle px-6 py-4">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 text-text-secondary hover:text-text-primary transition-colors">
-            <ArrowLeft size={20} />
-            <span>Back to Home</span>
+    <div className="dash">
+      <aside className="dash-rail">
+        <div className="label" style={{ marginBottom: 16 }}>scans</div>
+        {(index?.projects || []).map((p) => (
+          <Link key={p.name} to={`/scan/${p.name}`} className={p.name === name ? "is-active" : ""} data-cursor="OPEN">
+            {p.name}
+            <div className="label" style={{ marginTop: 4 }}>
+              {p.mode} · {fmt(p.confirmed_flaky)} flaky
+            </div>
           </Link>
-          <h1 className="text-2xl font-bold">
-            <span className="text-accent-primary">Jitter</span> Dashboard
-          </h1>
-          <div />
-        </div>
-      </nav>
-
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-6 py-12">
-        {/* Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              className="card"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: i * 0.1 }}
-            >
-              <div className="flex items-start justify-between mb-4">
-                <div className="w-12 h-12 rounded-lg bg-accent-primary/10 border border-accent-primary/20 flex items-center justify-center">
-                  <stat.icon size={24} className="text-accent-primary" />
-                </div>
-                <span className="text-sm text-accent-primary">{stat.change}</span>
+        ))}
+      </aside>
+      <main className="dash-main">
+        {err && <div className="dash-banner">No report at /data/{name}.json — export frontend data first.</div>}
+        {!report && !err && <div className="mono" style={{ color: "var(--bone-dim)" }}>Loading…</div>}
+        {report && (
+          <>
+            {report.mode === "static-only" && (
+              <div className="dash-banner">
+                STATIC-ONLY — no tests were executed. {report.static_only_reason}
               </div>
-              <div className="text-3xl font-bold mb-1">{stat.value}</div>
-              <div className="text-text-secondary">{stat.label}</div>
-            </motion.div>
-          ))}
-        </div>
+            )}
+            <div className="label">dashboard · {report.repo.language} · {report.repo.build}</div>
+            <h1 className="display" style={{ fontSize: "clamp(42px, 7vw, 84px)", marginTop: 10 }}>
+              {name}
+            </h1>
+            <p className="mono" style={{ color: "var(--bone-dim)", marginTop: 10, fontSize: 13 }}>
+              {report.repo.url} @ {shortSha(report.repo.sha)} · model: {report.model}
+            </p>
+            <div className="dash-meta">
+              <div>
+                <div className="label">confirmed</div>
+                <strong>{fmt(report.flaky_tests.length)}</strong>
+              </div>
+              <div>
+                <div className="label">known (IDoFT)</div>
+                <strong>{fmt(report.known_flaky?.n)}</strong>
+              </div>
+              <div>
+                <div className="label">executions</div>
+                <strong>{fmt(report.test_executions_total)}</strong>
+              </div>
+              <div>
+                <div className="label">wall</div>
+                <strong>{report.runtime_seconds != null ? `${report.runtime_seconds}s` : "—"}</strong>
+              </div>
+            </div>
 
-        {/* Test List */}
-        <motion.div
-          className="card"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
-          <h2 className="text-2xl font-bold mb-6">Test Analysis</h2>
-          
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead>
-                <tr className="border-b border-border-subtle">
-                  <th className="text-left py-3 px-4 text-text-secondary font-medium">Test Name</th>
-                  <th className="text-left py-3 px-4 text-text-secondary font-medium">Probability</th>
-                  <th className="text-left py-3 px-4 text-text-secondary font-medium">Category</th>
-                  <th className="text-left py-3 px-4 text-text-secondary font-medium">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {tests.map((test, i) => (
-                  <motion.tr
-                    key={test.name}
-                    className="border-b border-border-subtle hover:bg-surface-elevated transition-colors"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.3, delay: 0.4 + i * 0.05 }}
-                  >
-                    <td className="py-4 px-4 font-mono text-sm">{test.name}</td>
-                    <td className="py-4 px-4">
-                      <div className="flex items-center gap-2">
-                        <div className="w-24 h-2 bg-surface-elevated rounded-full overflow-hidden">
-                          <div 
-                            className={`h-full rounded-full ${
-                              test.probability > 0.7 ? 'bg-accent-critical' :
-                              test.probability > 0.4 ? 'bg-accent-warning' :
-                              'bg-accent-primary'
-                            }`}
-                            style={{ width: `${test.probability * 100}%` }}
-                          />
-                        </div>
-                        <span className="text-sm font-medium">{(test.probability * 100).toFixed(0)}%</span>
+            <div style={{ display: "grid", gridTemplateColumns: "1.4fr 0.8fr", gap: 24 }}>
+              <FlipMatrix
+                tests={report.flaky_tests}
+                runLabels={runLabels}
+                title="confirmed flips"
+                onSelect={setSelected}
+                selectedId={selected?.test_id}
+                maxRows={24}
+              />
+              <div>
+                <div className="label" style={{ marginBottom: 14 }}>causes</div>
+                <div className="bars">
+                  {causes.map(([cause, n]) => (
+                    <div className="bar-row" key={cause}>
+                      <div style={{ display: "flex", justifyContent: "space-between" }}>
+                        <span className="label">{cause}</span>
+                        <span className="mono">{n}</span>
                       </div>
-                    </td>
-                    <td className="py-4 px-4">
-                      <span className="px-2 py-1 rounded text-xs font-mono bg-surface-elevated">
-                        {test.category}
-                      </span>
-                    </td>
-                    <td className="py-4 px-4">
-                      <span 
-                        className={`risk-badge ${
-                          test.status === 'flaky' ? 'risk-badge-high' : 'risk-badge-low'
-                        }`}
-                      >
-                        {test.status}
-                      </span>
-                    </td>
-                  </motion.tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </motion.div>
+                      <div className="bar-track">
+                        <div
+                          className="bar-fill"
+                          style={{
+                            width: `${(n / Math.max(1, report.flaky_tests.length)) * 100}%`,
+                          }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                  {causes.length === 0 && (
+                    <p className="mono" style={{ color: "var(--bone-dim)" }}>No causes — nothing flipped.</p>
+                  )}
+                </div>
+                {known && (
+                  <div className="detail" style={{ marginTop: 22 }}>
+                    <div className="label">prioritisation vs random</div>
+                    <h3 className="display" style={{ fontSize: 28 }}>known flaky</h3>
+                    <pre>{JSON.stringify(known, null, 2)}</pre>
+                    {summary?.prioritisation?.confirmed_flaky && (
+                      <>
+                        <div className="label" style={{ marginTop: 16 }}>confirmed flaky</div>
+                        <pre>{JSON.stringify(summary.prioritisation.confirmed_flaky, null, 2)}</pre>
+                      </>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {selected && (
+              <div className="detail">
+                <div className="label">{selected.kind} · rank {selected.rank}</div>
+                <h3 className="display">{shortTest(selected.test_id)}</h3>
+                <p className="mono" style={{ fontSize: 12, color: "var(--bone-dim)", marginBottom: 12 }}>
+                  {selected.test_id}
+                  {selected.known_flaky ? ` · IDoFT: ${selected.known_flaky}` : " · not in IDoFT"}
+                </p>
+                <pre>
+                  {[...(selected.evidence || [])].join("\n")}
+                  {"\n\n"}outcomes: {JSON.stringify(selected.outcomes, null, 2)}
+                  {"\n"}static: {(selected.static_signals || []).join(", ") || "—"}
+                </pre>
+              </div>
+            )}
+
+            <div className="section" style={{ borderTop: "1px solid var(--rule)", marginTop: 36, paddingTop: 36 }}>
+              <div className="label" style={{ marginBottom: 14 }}>risk ranking (static, top 80)</div>
+              <table className="field-table">
+                <thead>
+                  <tr>
+                    <th>rank</th>
+                    <th>risk</th>
+                    <th>known</th>
+                    <th>signals</th>
+                    <th>test</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(report.ranking || []).map((r) => (
+                    <tr key={r.test_id}>
+                      <td className="mono">{r.rank}</td>
+                      <td className="mono">{r.risk.toFixed(3)}</td>
+                      <td className="mono">{r.known_flaky ? String(r.known_flaky) : ""}</td>
+                      <td className="mono">{(r.static_signals || []).join(", ")}</td>
+                      <td className="mono">{r.test_id}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
       </main>
     </div>
-  )
+  );
 }

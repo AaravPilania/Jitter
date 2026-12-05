@@ -1,0 +1,201 @@
+[jitter] repo=https://github.com/j256/ormlite-core sha=632b87c2a455 build=maven
+[jitter] discovered 1112 tests statically; ranked with hybrid ranker (LightGBM on static features + TF-IDF vocabulary LR), trained on IDoFT excluding the 16 end-to-end projects
+[jitter] environment ready in 7.7s
+[jitter] original order: 1220 results, 1220 passed, 1.9s
+[jitter] reversed run seed=reverse: 57 failures, 1.7s
+[jitter] shuffled run seed=1: 0 failures, 1.7s
+[jitter] shuffled run seed=2: 0 failures, 1.6s
+[jitter] shuffled run seed=3: 0 failures, 2.0s
+[jitter] shuffled run seed=4: 0 failures, 1.9s
+[jitter] replayed seed=reverse: 57 failures
+[jitter] targeted reruns: 82 tests x 5
+[jitter] targeted reruns under cpu stress (stress-ng --cpu 4 --cpu-load 100): 82 tests x 5
+[jitter] skipping net stress: tc netem unavailable on this host
+[jitter] done: 57 flaky tests confirmed in 38.4s
+
+================================================================================================
+Jitter 0.3.0  https://github.com/j256/ormlite-core  @ 632b87c2a455  [maven]
+================================================================================================
+MODE: ACTIVE  tests discovered=1112  executed=1220  runs=48  test executions=9554  wall=38.4s
+ranking model: hybrid ranker (LightGBM on static features + TF-IDF vocabulary LR), trained on IDoFT excluding the 16 end-to-end projects
+known flaky (from idoft): 87
+
+CONFIRMED FLAKY: 57   causes: {"order-dependent": 57}
+ rank  cause                  kind        found     test
+  431  order-dependent        OD-victim   suite     com.j256.ormlite.db.BaseDatabaseTypeTest.testDriverNotFound  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  432  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testStartThreadConnectionThrows  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  544  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testIsTableExistsThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  573  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCreateObjectInstanceThrows  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  588  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testEndThreadConnectionThrows  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  590  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testIdExistsThrows  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  593  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testObjectsEqualThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  609  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testRefreshThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  629  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCreateCollectionThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  642  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCreateIfNotExistsThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  645  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCountOfThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  652  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testDeleteIdsThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  670  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testSetObjectCacheCacheThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  677  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testDeleteCollectionThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  687  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testSetObjectCacheThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  689  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testDeletePreparedThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  697  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testDeleteThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  713  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testDeleteByIdThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  720  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCreateOrUpdateThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  722  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCreateThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  729  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testUpdatePreparedThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  732  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testUpdateThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  742  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForMatchingArgsThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  745  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForMatchingThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  760  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testUpdateIdThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  776  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testExecuteRawNoArgsThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  779  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testExecuteRawThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  818  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCountOfPreparedThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  829  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCallBatchTasksThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  838  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testRollbackThrows  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  839  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testUpdateRawThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  849  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCloseLastIteratorThrows  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  853  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryRawDatatypesThrows  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  866  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCommitThrows  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  894  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testMapSelectStarRowThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  900  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCloseLastIteratorThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  903  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testGetEmptyForeignCollectionThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  908  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testIsAutoCommitThrows  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  911  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  912  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForFirstPreparedThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  915  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForEqThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  920  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForSameIdThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  923  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForFieldsValuesArgsThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  927  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForFieldsValuesThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  930  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForIdThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  934  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForAllThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  949  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryRawValueThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  955  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testIteratorThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  956  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testSetAutoCommitThrows  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  961  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryRawDateTypesThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  974  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testExtractIdThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  984  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testGetSelectStarRowMapperThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  991  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testAssignEmptyForeignCollectionThrow  [IDoFT:OD-Vic]
+       passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+  993  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryRawThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+ 1002  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testIteratorQueryFlags  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+ 1028  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryRawRowMapperThrow  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+ 1045  order-dependent        OD-victim   suite     com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryRawMapperThrows  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 1/1, shuffled 1/5, subset 0/5, subset+cpu 0/5
+
+prioritisation vs random (known_flaky, n=87): reach all in 1021 ranked tests / 1.82s  vs random expected 1076.6 tests / 1.88s
+
+prioritisation vs random (confirmed_flaky, n=57): reach all in 1021 ranked tests / 1.82s  vs random expected 1070.2 tests / 1.87s
+
+report written to /workspace/results/scans/ormlite-core.json

@@ -1,0 +1,8862 @@
+{
+  "jitter_version": "0.3.0",
+  "generated_at": "2026-12-05T15:53:32.219263+00:00",
+  "repo": {
+    "url": "https://github.com/j256/ormlite-core",
+    "sha": "632b87c2a455b8eab4a6c09324e1f166273588d8",
+    "build": "maven",
+    "language": "java"
+  },
+  "host": {
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "cpus": 4,
+    "python": "3.12.3"
+  },
+  "model": "hybrid ranker (LightGBM on static features + TF-IDF vocabulary LR), trained on IDoFT excluding the 16 end-to-end projects",
+  "n_tests_static": 1112,
+  "mode": "active",
+  "known_flaky": {
+    "source": "idoft",
+    "n": 87
+  },
+  "setup": {
+    "summary": "mvn install -DskipTests ok in 3s; JUnit 4 method-level ordering via JitterJUnit4Runner (1220 tests in 119 classes, listed by one surefire run)",
+    "seconds": 7.7
+  },
+  "n_tests_executed": 1220,
+  "suite_seconds_original_order": 1.85,
+  "test_executions_total": 9554,
+  "flaky_tests": [
+    {
+      "test_id": "com.j256.ormlite.db.BaseDatabaseTypeTest.testDriverNotFound",
+      "rank": 431,
+      "risk": 0.5531,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testStartThreadConnectionThrows",
+      "rank": 432,
+      "risk": 0.5527,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testIsTableExistsThrow",
+      "rank": 544,
+      "risk": 0.4955,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCreateObjectInstanceThrows",
+      "rank": 573,
+      "risk": 0.4811,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          25,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testEndThreadConnectionThrows",
+      "rank": 588,
+      "risk": 0.4721,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          32,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testIdExistsThrows",
+      "rank": 590,
+      "risk": 0.4716,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          23,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testObjectsEqualThrow",
+      "rank": 593,
+      "risk": 0.4698,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testRefreshThrow",
+      "rank": 609,
+      "risk": 0.4581,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCreateCollectionThrow",
+      "rank": 629,
+      "risk": 0.4446,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCreateIfNotExistsThrow",
+      "rank": 642,
+      "risk": 0.4365,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCountOfThrow",
+      "rank": 645,
+      "risk": 0.4352,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testDeleteIdsThrow",
+      "rank": 652,
+      "risk": 0.4329,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testSetObjectCacheCacheThrow",
+      "rank": 670,
+      "risk": 0.4248,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          30,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testDeleteCollectionThrow",
+      "rank": 677,
+      "risk": 0.4181,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testSetObjectCacheThrow",
+      "rank": 687,
+      "risk": 0.4136,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          24,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testDeletePreparedThrow",
+      "rank": 689,
+      "risk": 0.4118,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          42,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testDeleteThrow",
+      "rank": 697,
+      "risk": 0.4068,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          22,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testDeleteByIdThrow",
+      "rank": 713,
+      "risk": 0.3987,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          33,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCreateOrUpdateThrow",
+      "rank": 720,
+      "risk": 0.3942,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCreateThrow",
+      "rank": 722,
+      "risk": 0.3915,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          28,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testUpdatePreparedThrow",
+      "rank": 729,
+      "risk": 0.3848,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          44,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testUpdateThrow",
+      "rank": 732,
+      "risk": 0.3839,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          27,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForMatchingArgsThrow",
+      "rank": 742,
+      "risk": 0.3812,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          21,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForMatchingThrow",
+      "rank": 745,
+      "risk": 0.3803,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testUpdateIdThrow",
+      "rank": 760,
+      "risk": 0.3753,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testExecuteRawNoArgsThrow",
+      "rank": 776,
+      "risk": 0.3627,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          37,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testExecuteRawThrow",
+      "rank": 779,
+      "risk": 0.3614,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          29,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCountOfPreparedThrow",
+      "rank": 818,
+      "risk": 0.3407,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCallBatchTasksThrow",
+      "rank": 829,
+      "risk": 0.333,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          45,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testRollbackThrows",
+      "rank": 838,
+      "risk": 0.3285,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testUpdateRawThrow",
+      "rank": 839,
+      "risk": 0.3281,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          46,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCloseLastIteratorThrows",
+      "rank": 849,
+      "risk": 0.3236,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          36,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryRawDatatypesThrows",
+      "rank": 853,
+      "risk": 0.3218,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCommitThrows",
+      "rank": 866,
+      "risk": 0.3119,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testMapSelectStarRowThrow",
+      "rank": 894,
+      "risk": 0.2997,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCloseLastIteratorThrow",
+      "rank": 900,
+      "risk": 0.2961,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          39,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testGetEmptyForeignCollectionThrow",
+      "rank": 903,
+      "risk": 0.2934,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testIsAutoCommitThrows",
+      "rank": 908,
+      "risk": 0.2903,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryThrow",
+      "rank": 911,
+      "risk": 0.2876,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          34,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForFirstPreparedThrow",
+      "rank": 912,
+      "risk": 0.2871,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          40,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForEqThrow",
+      "rank": 915,
+      "risk": 0.2844,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForSameIdThrow",
+      "rank": 920,
+      "risk": 0.2826,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForFieldsValuesArgsThrow",
+      "rank": 923,
+      "risk": 0.2813,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForFieldsValuesThrow",
+      "rank": 927,
+      "risk": 0.2804,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForIdThrow",
+      "rank": 930,
+      "risk": 0.2772,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          41,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForAllThrow",
+      "rank": 934,
+      "risk": 0.2727,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryRawValueThrow",
+      "rank": 949,
+      "risk": 0.2624,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testIteratorThrow",
+      "rank": 955,
+      "risk": 0.2588,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testSetAutoCommitThrows",
+      "rank": 956,
+      "risk": 0.257,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryRawDateTypesThrow",
+      "rank": 961,
+      "risk": 0.2534,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testExtractIdThrow",
+      "rank": 974,
+      "risk": 0.2408,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testGetSelectStarRowMapperThrow",
+      "rank": 984,
+      "risk": 0.2295,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          38,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testAssignEmptyForeignCollectionThrow",
+      "rank": 991,
+      "risk": 0.2268,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryRawThrow",
+      "rank": 993,
+      "risk": 0.2264,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          43,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testIteratorQueryFlags",
+      "rank": 1002,
+      "risk": 0.2205,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryRawRowMapperThrow",
+      "rank": 1028,
+      "risk": 0.1976,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          31,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryRawMapperThrows",
+      "rank": 1045,
+      "risk": 0.1827,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 1 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          35,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ]
+      ]
+    }
+  ],
+  "consistently_failing": [],
+  "cause_counts": {
+    "order-dependent": 57
+  },
+  "prioritisation": {
+    "n_ranked_executed_tests": 1088,
+    "suite_test_seconds": 1.9,
+    "known_flaky": {
+      "n": 87,
+      "reach_50pct": {
+        "ranked_tests": 721,
+        "random_expected_tests": 544.5,
+        "ranked_seconds": 1.22,
+        "random_expected_seconds": 0.95
+      },
+      "reach_80pct": {
+        "ranked_tests": 899,
+        "random_expected_tests": 866.2,
+        "ranked_seconds": 1.66,
+        "random_expected_seconds": 1.51
+      },
+      "reach_100pct": {
+        "ranked_tests": 1021,
+        "random_expected_tests": 1076.6,
+        "ranked_seconds": 1.82,
+        "random_expected_seconds": 1.88
+      }
+    },
+    "confirmed_flaky": {
+      "n": 57,
+      "reach_50pct": {
+        "ranked_tests": 805,
+        "random_expected_tests": 544.5,
+        "ranked_seconds": 1.33,
+        "random_expected_seconds": 0.95
+      },
+      "reach_80pct": {
+        "ranked_tests": 910,
+        "random_expected_tests": 863.7,
+        "ranked_seconds": 1.68,
+        "random_expected_seconds": 1.51
+      },
+      "reach_100pct": {
+        "ranked_tests": 1021,
+        "random_expected_tests": 1070.2,
+        "ranked_seconds": 1.82,
+        "random_expected_seconds": 1.87
+      }
+    }
+  },
+  "runtime_seconds": 38.4,
+  "stress_skipped": [
+    "net: tc netem unavailable (needs tc, passwordless sudo and the sch_netem kernel module)"
+  ],
+  "runs": [
+    {
+      "label": "original",
+      "order": "original",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 1.851,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1220,
+      "n_failed": 0
+    },
+    {
+      "label": "reverse",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": "reverse",
+      "wall_seconds": 1.674,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1220,
+      "n_failed": 57
+    },
+    {
+      "label": "shuffle-1",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 1,
+      "wall_seconds": 1.655,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1220,
+      "n_failed": 0
+    },
+    {
+      "label": "shuffle-2",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 2,
+      "wall_seconds": 1.614,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1220,
+      "n_failed": 0
+    },
+    {
+      "label": "shuffle-3",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 3,
+      "wall_seconds": 2.005,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1220,
+      "n_failed": 0
+    },
+    {
+      "label": "shuffle-4",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 4,
+      "wall_seconds": 1.917,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1220,
+      "n_failed": 0
+    },
+    {
+      "label": "replay-reverse",
+      "order": "replay",
+      "stress": "none",
+      "seed": "reverse",
+      "wall_seconds": 1.679,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1220,
+      "n_failed": 57
+    },
+    {
+      "label": "targeted-1",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.59,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 82,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted-2",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.577,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 82,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted-3",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.568,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 82,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted-4",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.573,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 82,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted-5",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.589,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 82,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted+cpu-1",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 1.051,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 82,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted+cpu-2",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 1.299,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 82,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted+cpu-3",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 1.34,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 82,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted+cpu-4",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 1.437,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 82,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted+cpu-5",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 1.322,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 82,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testIteratorQueryFlags",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.16,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryRawDatatypesThrows",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.158,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testIsTableExistsThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.158,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCreateIfNotExistsThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.153,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForMatchingArgsThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.204,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testDeleteThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.184,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testIdExistsThrows",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.17,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testSetObjectCacheThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.17,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCreateObjectInstanceThrows",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.169,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForFieldsValuesThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.18,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testUpdateThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.159,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCreateThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.164,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testExecuteRawThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.176,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testSetObjectCacheCacheThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.187,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryRawRowMapperThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.187,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testEndThreadConnectionThrows",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.176,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testDeleteByIdThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.169,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.173,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryRawMapperThrows",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.167,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCloseLastIteratorThrows",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.173,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testExecuteRawNoArgsThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.167,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testGetSelectStarRowMapperThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.159,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCloseLastIteratorThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.165,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForFirstPreparedThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.158,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryForIdThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.172,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testDeletePreparedThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.17,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testQueryRawThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.171,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testUpdatePreparedThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.166,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testCallBatchTasksThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.169,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.j256.ormlite.dao.RuntimeExceptionDaoTest.testUpdateRawThrow",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.171,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "repeat-in-session",
+      "order": "repeat-in-session",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.787,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 164,
+      "n_failed": 0
+    }
+  ],
+  "ranking": [
+    {
+      "test_id": "com.j256.ormlite.table.TableInfoTest.testNoTableNameInAnnotation",
+      "file": "src/test/java/com/j256/ormlite/table/TableInfoTest.java",
+      "rank": 1,
+      "risk": 0.9725,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.ReferenceObjectCacheTest.testSoftGc",
+      "file": "src/test/java/com/j256/ormlite/dao/ReferenceObjectCacheTest.java",
+      "rank": 2,
+      "risk": 0.9667,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.stmt.mapped.MappedQueryForIdTest.testCreateReserverdTable",
+      "file": "src/test/java/com/j256/ormlite/stmt/mapped/MappedQueryForIdTest.java",
+      "rank": 3,
+      "risk": 0.9577,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.table.TableInfoTest.testHasColumnName",
+      "file": "src/test/java/com/j256/ormlite/table/TableInfoTest.java",
+      "rank": 4,
+      "risk": 0.9572,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.stmt.mapped.MappedRefreshTest.testRefreshDouble",
+      "file": "src/test/java/com/j256/ormlite/stmt/mapped/MappedRefreshTest.java",
+      "rank": 5,
+      "risk": 0.9451,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.DateStringTypeTest.testDateString",
+      "file": "src/test/java/com/j256/ormlite/field/types/DateStringTypeTest.java",
+      "rank": 6,
+      "risk": 0.9419,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.DateStringTypeTest.testThreads",
+      "file": "src/test/java/com/j256/ormlite/field/types/DateStringTypeTest.java",
+      "rank": 7,
+      "risk": 0.9383,
+      "static_signals": [
+        "randomness",
+        "concurrency",
+        "async_wait"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.table.DatabaseTableConfigLoaderTest.testConfigInvalidLine",
+      "file": "src/test/java/com/j256/ormlite/table/DatabaseTableConfigLoaderTest.java",
+      "rank": 8,
+      "risk": 0.9365,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.DateStringTypeTest.testDateStringBackwardsCompatibility",
+      "file": "src/test/java/com/j256/ormlite/field/types/DateStringTypeTest.java",
+      "rank": 9,
+      "risk": 0.9334,
+      "static_signals": [
+        "sleep",
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.support.BaseConnectionSourceTest.testBasicStuff",
+      "file": "src/test/java/com/j256/ormlite/support/BaseConnectionSourceTest.java",
+      "rank": 10,
+      "risk": 0.9325,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.BaseObjectCacheTest.testOneWithOneWithoutAutoRefresh",
+      "file": "src/test/java/com/j256/ormlite/dao/BaseObjectCacheTest.java",
+      "rank": 11,
+      "risk": 0.9311,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.logger.LoggerFactoryTest.testGetLoggerString",
+      "file": "src/test/java/com/j256/ormlite/logger/LoggerFactoryTest.java",
+      "rank": 12,
+      "risk": 0.9275,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.ReferenceObjectCacheTest.testWeakGcClean",
+      "file": "src/test/java/com/j256/ormlite/dao/ReferenceObjectCacheTest.java",
+      "rank": 13,
+      "risk": 0.9271,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.stmt.mapped.MappedQueryForIdTest.testTooManyFooId",
+      "file": "src/test/java/com/j256/ormlite/stmt/mapped/MappedQueryForIdTest.java",
+      "rank": 14,
+      "risk": 0.9262,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.TimeStampTypeTest.testTimeStamp",
+      "file": "src/test/java/com/j256/ormlite/field/types/TimeStampTypeTest.java",
+      "rank": 15,
+      "risk": 0.9244,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.ReferenceObjectCacheTest.testWeakGc",
+      "file": "src/test/java/com/j256/ormlite/dao/ReferenceObjectCacheTest.java",
+      "rank": 16,
+      "risk": 0.9221,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.ReferenceObjectCacheTest.testWeakCleanNullAll",
+      "file": "src/test/java/com/j256/ormlite/dao/ReferenceObjectCacheTest.java",
+      "rank": 17,
+      "risk": 0.9221,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.stmt.UpdateBuilderTest.testUpdateLimit",
+      "file": "src/test/java/com/j256/ormlite/stmt/UpdateBuilderTest.java",
+      "rank": 18,
+      "risk": 0.9199,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.stmt.query.SetValueTest.testSerializable",
+      "file": "src/test/java/com/j256/ormlite/stmt/query/SetValueTest.java",
+      "rank": 19,
+      "risk": 0.9158,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.stmt.RawResultsImplTest.testCustomColumnNames",
+      "file": "src/test/java/com/j256/ormlite/stmt/RawResultsImplTest.java",
+      "rank": 20,
+      "risk": 0.9127,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.DateStringTypeTest.testDateStringNull",
+      "file": "src/test/java/com/j256/ormlite/field/types/DateStringTypeTest.java",
+      "rank": 21,
+      "risk": 0.9091,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.SerializableTypeTest.testSerializableNull",
+      "file": "src/test/java/com/j256/ormlite/field/types/SerializableTypeTest.java",
+      "rank": 22,
+      "risk": 0.9055,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.CurrencyTypeTest.testCurrency",
+      "file": "src/test/java/com/j256/ormlite/field/types/CurrencyTypeTest.java",
+      "rank": 23,
+      "risk": 0.901,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.table.DatabaseTableConfigLoaderTest.testConfigFile",
+      "file": "src/test/java/com/j256/ormlite/table/DatabaseTableConfigLoaderTest.java",
+      "rank": 24,
+      "risk": 0.8992,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.table.TableInfoTest.testBasic",
+      "file": "src/test/java/com/j256/ormlite/table/TableInfoTest.java",
+      "rank": 25,
+      "risk": 0.8951,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.DatabaseFieldConfigReflectionTest.testAnnotationConfigLoadReflection",
+      "file": "src/test/java/com/j256/ormlite/field/DatabaseFieldConfigReflectionTest.java",
+      "rank": 26,
+      "risk": 0.892,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.logger.LoggerTest.testToManyArgs",
+      "file": "src/test/java/com/j256/ormlite/logger/LoggerTest.java",
+      "rank": 27,
+      "risk": 0.8911,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.table.DatabaseTableConfigLoaderTest.testQuickEndOfConfig",
+      "file": "src/test/java/com/j256/ormlite/table/DatabaseTableConfigLoaderTest.java",
+      "rank": 28,
+      "risk": 0.8906,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.DateTypeTest.testDateVersion",
+      "file": "src/test/java/com/j256/ormlite/field/types/DateTypeTest.java",
+      "rank": 29,
+      "risk": 0.8902,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.TimeStampTypeTest.testTimeStampVersion",
+      "file": "src/test/java/com/j256/ormlite/field/types/TimeStampTypeTest.java",
+      "rank": 30,
+      "risk": 0.8888,
+      "static_signals": [
+        "sleep",
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.ForeignObjectTest.testCreateOrUpdate",
+      "file": "src/test/java/com/j256/ormlite/dao/ForeignObjectTest.java",
+      "rank": 31,
+      "risk": 0.8861,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.DateStringTypeTest.testDateStringFormat",
+      "file": "src/test/java/com/j256/ormlite/field/types/DateStringTypeTest.java",
+      "rank": 32,
+      "risk": 0.8843,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.CreateOrUpdateTest.shouldStoreEntityWithCustomTypeIdAndLoadFromDbOnCreateOrUpdate",
+      "file": "src/test/java/com/j256/ormlite/dao/CreateOrUpdateTest.java",
+      "rank": 33,
+      "risk": 0.8839,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.stmt.UpdateBuilderTest.testUpdateDate",
+      "file": "src/test/java/com/j256/ormlite/stmt/UpdateBuilderTest.java",
+      "rank": 34,
+      "risk": 0.8834,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.DatabaseFieldConfigLoaderTest.testBadLine",
+      "file": "src/test/java/com/j256/ormlite/field/DatabaseFieldConfigLoaderTest.java",
+      "rank": 35,
+      "risk": 0.883,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.misc.JavaxPersistenceTest.testSerializableClass",
+      "file": "src/test/java/com/j256/ormlite/misc/JavaxPersistenceTest.java",
+      "rank": 36,
+      "risk": 0.8812,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.logger.LoggerFactoryTest.testConstructor",
+      "file": "src/test/java/com/j256/ormlite/logger/LoggerFactoryTest.java",
+      "rank": 37,
+      "risk": 0.8812,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.BaseObjectCacheTest.testBasic",
+      "file": "src/test/java/com/j256/ormlite/dao/BaseObjectCacheTest.java",
+      "rank": 38,
+      "risk": 0.8812,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.CreateOrUpdateTest.shouldStoreEntityWithStringIdAndLoadFromDbOnCreateOrUpdate",
+      "file": "src/test/java/com/j256/ormlite/dao/CreateOrUpdateTest.java",
+      "rank": 39,
+      "risk": 0.8807,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.table.TableInfoTest.testZeroFieldConfigsSpecified",
+      "file": "src/test/java/com/j256/ormlite/table/TableInfoTest.java",
+      "rank": 40,
+      "risk": 0.8789,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.support.BaseConnectionSourceTest.testNestedSave",
+      "file": "src/test/java/com/j256/ormlite/support/BaseConnectionSourceTest.java",
+      "rank": 41,
+      "risk": 0.8789,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.CreateOrUpdateTest.shouldStoreEntityWithStringIdAndLoadFromDbOnCreate",
+      "file": "src/test/java/com/j256/ormlite/dao/CreateOrUpdateTest.java",
+      "rank": 42,
+      "risk": 0.8789,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.ByteObjectTypeTest.testByteObj",
+      "file": "src/test/java/com/j256/ormlite/field/types/ByteObjectTypeTest.java",
+      "rank": 43,
+      "risk": 0.878,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.BaseObjectCacheTest.testUpdateIdNotInCache",
+      "file": "src/test/java/com/j256/ormlite/dao/BaseObjectCacheTest.java",
+      "rank": 44,
+      "risk": 0.8749,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.TimeStampTypeTest.testTimeStampNull",
+      "file": "src/test/java/com/j256/ormlite/field/types/TimeStampTypeTest.java",
+      "rank": 45,
+      "risk": 0.8749,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.StringTypeTest.testString",
+      "file": "src/test/java/com/j256/ormlite/field/types/StringTypeTest.java",
+      "rank": 46,
+      "risk": 0.874,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.CreateOrUpdateTest.shouldStoreEntityWithCustomTypeIdAndLoadFromDbOnCreate",
+      "file": "src/test/java/com/j256/ormlite/dao/CreateOrUpdateTest.java",
+      "rank": 47,
+      "risk": 0.8713,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.EnumIntegerTypeTest.testEnumInt",
+      "file": "src/test/java/com/j256/ormlite/field/types/EnumIntegerTypeTest.java",
+      "rank": 48,
+      "risk": 0.8708,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.ByteObjectTypeTest.testByteObjNull",
+      "file": "src/test/java/com/j256/ormlite/field/types/ByteObjectTypeTest.java",
+      "rank": 49,
+      "risk": 0.8681,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.BaseObjectCacheTest.testDelete",
+      "file": "src/test/java/com/j256/ormlite/dao/BaseObjectCacheTest.java",
+      "rank": 50,
+      "risk": 0.8672,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.stmt.RawResultsImplTest.testQueryRaw",
+      "file": "src/test/java/com/j256/ormlite/stmt/RawResultsImplTest.java",
+      "rank": 51,
+      "risk": 0.8645,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.DateLongTypeTest.testDateLong",
+      "file": "src/test/java/com/j256/ormlite/field/types/DateLongTypeTest.java",
+      "rank": 52,
+      "risk": 0.8632,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.LruObjectCacheTest.testQueryForId",
+      "file": "src/test/java/com/j256/ormlite/dao/LruObjectCacheTest.java",
+      "rank": 53,
+      "risk": 0.8618,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.support.ReflectionDatabaseConnectionProxyFactoryTest.testBasic",
+      "file": "src/test/java/com/j256/ormlite/support/ReflectionDatabaseConnectionProxyFactoryTest.java",
+      "rank": 54,
+      "risk": 0.8618,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.SqlDateTypeTest.testSqlDate",
+      "file": "src/test/java/com/j256/ormlite/field/types/SqlDateTypeTest.java",
+      "rank": 55,
+      "risk": 0.86,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.CurrencyTypeTest.testCurrencyDefault",
+      "file": "src/test/java/com/j256/ormlite/field/types/CurrencyTypeTest.java",
+      "rank": 56,
+      "risk": 0.8591,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.stmt.ThreadLocalSelectArgTest.testColumnNameTypeValueConst",
+      "file": "src/test/java/com/j256/ormlite/stmt/ThreadLocalSelectArgTest.java",
+      "rank": 57,
+      "risk": 0.8582,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.CurrencyTypeTest.testCurrencyInvalidDefault",
+      "file": "src/test/java/com/j256/ormlite/field/types/CurrencyTypeTest.java",
+      "rank": 58,
+      "risk": 0.8578,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.DatabaseFieldConfigLoaderTest.testConfigFile",
+      "file": "src/test/java/com/j256/ormlite/field/DatabaseFieldConfigLoaderTest.java",
+      "rank": 59,
+      "risk": 0.8564,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.DateStringTypeTest.testDateStringFormatNotDayAlign",
+      "file": "src/test/java/com/j256/ormlite/field/types/DateStringTypeTest.java",
+      "rank": 60,
+      "risk": 0.856,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.misc.BaseDaoEnabledTest.testObjectEquals",
+      "file": "src/test/java/com/j256/ormlite/misc/BaseDaoEnabledTest.java",
+      "rank": 61,
+      "risk": 0.856,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.EagerForeignCollectionTest.testBasic",
+      "file": "src/test/java/com/j256/ormlite/dao/EagerForeignCollectionTest.java",
+      "rank": 62,
+      "risk": 0.8551,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.DatabaseFieldTest.testBaseClassAnnotations",
+      "file": "src/test/java/com/j256/ormlite/field/DatabaseFieldTest.java",
+      "rank": 63,
+      "risk": 0.8546,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.IntegerObjectTypeTest.testIntObjNull",
+      "file": "src/test/java/com/j256/ormlite/field/types/IntegerObjectTypeTest.java",
+      "rank": 64,
+      "risk": 0.8546,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.stmt.ThreadLocalSelectArgTest.testValueConst",
+      "file": "src/test/java/com/j256/ormlite/stmt/ThreadLocalSelectArgTest.java",
+      "rank": 65,
+      "risk": 0.8537,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.UuidTypeTest.testUuid",
+      "file": "src/test/java/com/j256/ormlite/field/types/UuidTypeTest.java",
+      "rank": 66,
+      "risk": 0.8515,
+      "static_signals": [
+        "randomness",
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.BaseObjectCacheTest.testOneWithOneWithout",
+      "file": "src/test/java/com/j256/ormlite/dao/BaseObjectCacheTest.java",
+      "rank": 67,
+      "risk": 0.851,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.LruObjectCacheTest.testClear",
+      "file": "src/test/java/com/j256/ormlite/dao/LruObjectCacheTest.java",
+      "rank": 68,
+      "risk": 0.8501,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.logger.LoggerFactoryTest.testSetLogFactory",
+      "file": "src/test/java/com/j256/ormlite/logger/LoggerFactoryTest.java",
+      "rank": 69,
+      "risk": 0.8497,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.table.DatabaseTableConfigTest.testDatabaseTableWithEntity",
+      "file": "src/test/java/com/j256/ormlite/table/DatabaseTableConfigTest.java",
+      "rank": 70,
+      "risk": 0.8492,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.ReferenceObjectCacheTest.testDisableAlreadyDisabled",
+      "file": "src/test/java/com/j256/ormlite/dao/ReferenceObjectCacheTest.java",
+      "rank": 71,
+      "risk": 0.8483,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.TimeStampStringTypeTest.testTimeStampString",
+      "file": "src/test/java/com/j256/ormlite/field/types/TimeStampStringTypeTest.java",
+      "rank": 72,
+      "risk": 0.8447,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.BaseObjectCacheTest.testQueryAll",
+      "file": "src/test/java/com/j256/ormlite/dao/BaseObjectCacheTest.java",
+      "rank": 73,
+      "risk": 0.8429,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.BooleanObjectTypeTest.testBooleanObj",
+      "file": "src/test/java/com/j256/ormlite/field/types/BooleanObjectTypeTest.java",
+      "rank": 74,
+      "risk": 0.8425,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.VersionFieldTest.testVersionFieldDateString",
+      "file": "src/test/java/com/j256/ormlite/dao/VersionFieldTest.java",
+      "rank": 75,
+      "risk": 0.8416,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.dao.VersionFieldTest.testVersionFieldDate",
+      "file": "src/test/java/com/j256/ormlite/dao/VersionFieldTest.java",
+      "rank": 76,
+      "risk": 0.8402,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.CustomFieldNullTest.testCustomNullHandler",
+      "file": "src/test/java/com/j256/ormlite/field/CustomFieldNullTest.java",
+      "rank": 77,
+      "risk": 0.8402,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.field.types.SerializableTypeTest.testSerializable",
+      "file": "src/test/java/com/j256/ormlite/field/types/SerializableTypeTest.java",
+      "rank": 78,
+      "risk": 0.8384,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.logger.LoggerFactoryTest.testGetLoggerClass",
+      "file": "src/test/java/com/j256/ormlite/logger/LoggerFactoryTest.java",
+      "rank": 79,
+      "risk": 0.838,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.j256.ormlite.support.BaseConnectionSourceTest.testSaveDifferentConnection",
+      "file": "src/test/java/com/j256/ormlite/support/BaseConnectionSourceTest.java",
+      "rank": 80,
+      "risk": 0.8366,
+      "static_signals": [],
+      "known_flaky": null
+    }
+  ]
+}
