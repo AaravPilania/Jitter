@@ -103,14 +103,33 @@ class RiskModel:
         a = self.artifact
         feats = a.get("feature_names", FEATURE_NAMES)
         frame = _relative_block(frame, feats)
-        # ensure missing columns
         for f in feats:
             if f not in frame.columns:
                 frame[f] = 0.0
         X = frame[feats]
+        docs = sources if sources is not None else token_docs
+
+        # Calibrated stack path (owns the score when w_stack > 0).
+        if a.get("w_stack", 0) > 0 and a.get("stack_calibrator") is not None:
+            bx = a["xgb"].predict_proba(X)[:, 1] if a.get("xgb") is not None else np.zeros(len(frame))
+            bt = (
+                a["lr"].predict_proba(a["vectorizer"].transform(token_docs))[:, 1]
+                if a.get("lr") is not None and a.get("vectorizer") is not None
+                else np.zeros(len(frame))
+            )
+            bs = (
+                a["svd_lr"].predict_proba(a["code_svd"].transform(docs))[:, 1]
+                if a.get("svd_lr") is not None and a.get("code_svd") is not None
+                else np.zeros(len(frame))
+            )
+            meta = pd.DataFrame({"x": bx, "t": bt, "s": bs})
+            meta["x_r"] = _rank01(meta["x"].to_numpy())
+            meta["t_r"] = _rank01(meta["t"].to_numpy())
+            meta["s_r"] = _rank01(meta["s"].to_numpy())
+            return a["stack_calibrator"].predict_proba(meta[["x_r", "t_r", "s_r"]].to_numpy())[:, 1]
+
         parts, weights = [], []
         if a.get("gbm") is not None and a.get("w_gbm", 0) > 0:
-            # gbm may have been trained on FEATURE_NAMES only (hybrid_v1) or full feats
             gbm_feats = list(getattr(a["gbm"], "feature_name_", feats))
             use = X[gbm_feats] if set(gbm_feats) <= set(X.columns) else X
             parts.append(_rank01(a["gbm"].predict_proba(use)[:, 1]))
@@ -122,14 +141,15 @@ class RiskModel:
             parts.append(_rank01(a["lr"].predict_proba(a["vectorizer"].transform(token_docs))[:, 1]))
             weights.append(a.get("w_lr", 1.0))
         if a.get("ngram_vectorizer") is not None and a.get("w_ngram", 0) > 0:
-            docs = sources if sources is not None else token_docs
             parts.append(_rank01(a["ngram_lr"].predict_proba(a["ngram_vectorizer"].transform(docs))[:, 1]))
             weights.append(a.get("w_ngram", 1.0))
         if a.get("code_lr") is not None and a.get("w_code", 0) > 0:
-            src = sources if sources is not None else token_docs
-            emb = self._code_embed(src)
+            emb = self._code_embed(list(docs))
             parts.append(_rank01(a["code_lr"].predict_proba(emb)[:, 1]))
             weights.append(a.get("w_code", 1.0))
+        if a.get("svd_lr") is not None and a.get("code_svd") is not None and a.get("w_svd", 0) > 0:
+            parts.append(_rank01(a["svd_lr"].predict_proba(a["code_svd"].transform(docs))[:, 1]))
+            weights.append(a.get("w_svd", 1.0))
         if a.get("w_heuristic", 0) > 0:
             parts.append(_rank01(heuristic_score(frame)))
             weights.append(a["w_heuristic"])
@@ -142,7 +162,7 @@ class RiskModel:
     def score(self, tests: List[TestCase]) -> np.ndarray:
         if not tests:
             return np.zeros(0)
-        frame = pd.DataFrame([extract_features(t) for t in tests], columns=FEATURE_NAMES)
+        frame = pd.DataFrame([extract_features(t) for t in tests])
         docs = [tokens(t) for t in tests]
         sources = [(t.source or "")[:2000] or " ".join(docs[i].split()[:80]) for i, t in enumerate(tests)]
         return self.score_frame(frame, docs, sources)

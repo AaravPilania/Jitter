@@ -12,26 +12,24 @@ jitter scan https://github.com/spulec/freezegun --rev b46da782a7a051081fd5157774
 
 ## What it does
 
-1. **Discover + rank** — static features (37 smells / structure + within-project relative ranks) scored by a tuned XGBoost model trained on IDoFT (ablation vs hybrid / LightGBM / code n-grams in `EXPERIMENTS.md`).
+1. **Discover + rank** — richer static/source features + within-project relative ranks, scored by Optuna-tuned XGBoost on IDoFT (ablation vs v1 XGB / calibrated stack / code-SVD in `EXPERIMENTS.md`).
 2. **Active detection** — reverse order, seeded shuffles, replay of failing orders, CPU stress, isolation, and (Python / JUnit 4) in-session re-execution. Auto-detects pytest, Maven, or Gradle.
-3. **Classify** — order-dependent, non-idempotent, timing, concurrency, network, randomness, from the evidence of *which* perturbation flipped the test.
+3. **Classify** — order-dependent, non-idempotent, timing, concurrency, network, randomness, from the evidence of *which* perturbation flipped the test. The static category head is **experimental** and weak.
 
 Static-only mode is labelled as such when a suite cannot be executed.
 
 ## Honest headline numbers
 
-Produced by `scripts/train_ranker.py` and `scripts/run_idoft_e2e.py`. Full tables and caveats: [`EXPERIMENTS.md`](EXPERIMENTS.md).
+Produced by `scripts/train_ranker.py` / `scripts/eval_ranker.py`. Full tables: [`EXPERIMENTS.md`](EXPERIMENTS.md). Timestamped eval: `data/results/ranker_eval_2026-12-05T195754.289018+0000.json`.
 
-**Ranking (project-grouped CV, 423 IDoFT projects with ≥1 known flaky test):**
+**Old vs new (same project-grouped CV protocol, bootstrap CIs over projects):**
 
-| | Frac of suite to find 80% of known flaky | Total reruns vs random @80% |
-|---|---|---|
-| Random order | 0.668 [0.64, 0.69] | 0.98× |
-| Smell heuristic | 0.544 [0.52, 0.57] | 0.73× |
-| Previous hybrid | 0.527 [0.50, 0.55] | 0.75× [0.66, 0.83] |
-| **XGBoost tuned (selected)** | **0.500 [0.47, 0.53]** | **0.69× [0.60, 0.78]** |
+| | Frac suite @80% | Reruns vs random @80% | Pooled PR-AUC | Pooled ROC-AUC |
+|---|---|---|---|---|
+| Previous selected (`xgb_tuned`, PR #4) | 0.500 [0.473, 0.527] | 0.693 [0.601, 0.781] | 0.080 | 0.789 |
+| **New selected (`xgb_rich`)** | **0.498 [0.470, 0.526]** | **0.660 [0.557, 0.765]** | **0.079** | **0.787** |
 
-Pooled ROC-AUC for the selected model: 0.789; pooled PR-AUC: 0.080. Full ablation + category classifier: [`EXPERIMENTS.md`](EXPERIMENTS.md) / [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md).
+Honest read: richer features give a modest gain on the headline reruns ratio (0.693→0.660). Calibrated stack and code-SVD alone did **not** beat `xgb_rich` on frac@80%, so they are not shipped as the default scorer.
 
 **Active scans on real IDoFT commits (8 projects, Python + Java):** 212 flaky tests confirmed (206 also in IDoFT), 28,218 test executions, 279s wall. Example: `http-request` 28/28 known OD victims; `visualee` 47/47; `freezegun` 13 confirmed (12 overlap).
 
@@ -67,7 +65,7 @@ jitter scan <path-or-github-url>
 
 ## Resume bullets (from these numbers only)
 
-- Trained and shipped a project-grouped XGBoost flaky-test risk ranker on **253k IDoFT tests** (Optuna-tuned, ablated vs heuristic / hybrid / LightGBM / code n-grams / CodeBERT probe), cutting reruns to find 80% of known flaky tests to **0.69× random** (95% CI 0.60–0.78; suite scan 50.0%).
+- Improved a project-grouped XGBoost flaky-test risk ranker on **253k IDoFT tests** with richer static/code features (ablated vs v1 XGB / calibrated stack / SVD embeddings); cut reruns to find 80% of known flaky tests to **0.66× random** (95% CI 0.56–0.77; was 0.69×).
 - Built the hybrid active detector around that ranker on **8 real IDoFT projects** (pytest + Maven), confirming **212** flaky tests (206 overlapping IDoFT) across 28k executions with evidence-based OD/NIO classification.
 
 ## Layout

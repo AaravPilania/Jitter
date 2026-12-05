@@ -5,11 +5,9 @@ Every number below is produced by a script in this repository. Re-run the chain 
 ```bash
 python scripts/download_datasets.py          # data/raw/ + MANIFEST.json
 python scripts/build_idoft_dataset.py        # data/processed/idoft_*.csv*
-python scripts/enrich_idoft_sources.py       # optional: test source for n-grams / CodeBERT
-python scripts/embed_code.py --sample 8000 --model microsoft/codebert-base   # optional CodeBERT probe
-python scripts/train_ranker.py --optuna-trials 16
-python scripts/eval_ranker.py                # data/results/ranker_eval.json
-python scripts/eval_codebert_probe.py        # optional sample probe
+python scripts/enrich_idoft_sources.py       # test source for SVD / n-grams
+python scripts/train_ranker.py --optuna-trials 8
+python scripts/eval_ranker.py                # data/results/ranker_eval.json (+ timestamped copy)
 python scripts/run_idoft_e2e.py              # results/scans/*.json
 python scripts/export_frontend_data.py       # frontend/public/data/*
 ```
@@ -26,67 +24,64 @@ Source: [TestingResearchIllinois/idoft](https://github.com/TestingResearchIllino
 | Tests discovered | 253,391 |
 | IDoFT labels matched to source | 3,817 / 4,354 (87.7%) |
 | Matched flaky tests in the training table | 3,822 |
-| Features per test | 37 static (+ 36 within-project relative ranks) + tokens + source |
+| Features per test | 52 static/source (+ 51 within-project relative ranks) + tokens + source |
 
 By language (matched flaky / discovered): Python 1,226 / 28,618 · Java 2,596 / 224,773.
 
 Provenance digests: `data/raw/MANIFEST.json`. Per-project match status: `data/processed/idoft_projects.csv`.
 
-## Ranking model upgrade (grouped CV)
+## Ranking model v2 (grouped CV)
 
-Scripts: `scripts/train_ranker.py`, `scripts/eval_ranker.py`. Splitter: `StratifiedGroupKFold(groups=project, n_splits=5)`. Optuna tunes LightGBM and XGBoost on a 60k stratified subsample (16 trials, inner 3-fold grouped CV), then outer evaluation is on the full table. Selection criterion: lowest mean `frac_80`, then `reruns_ratio_80`.
+Scripts: `scripts/train_ranker.py`, `scripts/eval_ranker.py`. Splitter: `StratifiedGroupKFold(groups=project, n_splits=5, seed=0)` — same protocol as PR #4. Optuna (8 trials, warm-started from prior winners) on a 60k stratified subsample. Selection: lowest mean `frac_80`, then `reruns_ratio_80`.
 
-**Headline metric:** within each held-out project that has ≥1 known flaky test, the fraction of the suite that must be inspected in ranked order to reach 80% of that project's known flaky tests, versus the exact expectation for a random order. 95% CIs are bootstrap percentiles over projects (2,000 resamples). Source JSON: `data/results/ranker_cv.json` / `ranker_eval.json`.
+**Headline metric:** within each held-out project with ≥1 known flaky test, fraction of the suite inspected to reach 80% of known flaky tests vs random expectation. 95% CIs = bootstrap over projects (2,000). Sources: `data/results/ranker_cv.json`, `ranker_eval.json`, timestamped `ranker_eval_2026-12-05T195754.289018+0000.json`.
 
-### Ablation (423 projects with ≥1 known flaky)
+### Old vs new
+
+| | Frac suite @80% | Reruns vs random @80% | PR-AUC | ROC-AUC |
+|---|---|---|---|---|
+| Previous selected (`xgb_tuned`, PR #4 committed) | 0.500 [0.473, 0.527] | 0.693 [0.601, 0.781] | 0.080 | 0.789 |
+| **New selected (`xgb_rich`)** | **0.498 [0.470, 0.526]** | **0.660 [0.557, 0.765]** | **0.079** | **0.787** |
+
+### Ablation (this run, 423 projects)
 
 | Model | Frac suite @80% (95% CI) | Reruns vs random @80% | Per-project AP | Pooled PR-AUC | Pooled ROC-AUC |
 |---|---|---|---|---|---|
-| Random | 0.668 [0.643, 0.690] | 0.980 [0.910, 1.043] | 0.171 | 0.015 | 0.500 |
-| Smell heuristic | 0.544 [0.515, 0.570] | 0.732 [0.605, 0.876] | 0.224 | 0.021 | 0.593 |
-| Previous hybrid (`hybrid_v1`) | 0.527 [0.500, 0.553] | 0.747 [0.662, 0.833] | 0.221 | 0.021 | 0.554 |
-| TF-IDF + LR | 0.569 [0.542, 0.595] | 0.828 [0.722, 0.933] | 0.208 | 0.022 | 0.593 |
-| Code char-ngrams (3–5) + LR | 0.550 [0.522, 0.577] | 0.807 [0.690, 0.919] | 0.226 | 0.030 | 0.631 |
-| LightGBM tuned + relative feats | 0.516 [0.488, 0.545] | 0.738 [0.627, 0.841] | 0.225 | 0.080 | 0.754 |
-| Fusion (LGBM+text+ngrams) | 0.505 [0.478, 0.534] | 0.722 [0.609, 0.830] | 0.229 | 0.022 | 0.575 |
-| **XGBoost tuned + relative feats (selected)** | **0.500 [0.473, 0.527]** | **0.693 [0.601, 0.781]** | **0.244** | **0.080** | **0.789** |
+| Random | 0.668 [0.643, 0.690] | 0.980 [0.910, 1.043] | 0.171 | 0.015 | — |
+| Smell heuristic | 0.549 [0.520, 0.578] | 0.738 [0.613, 0.867] | 0.221 | 0.021 | 0.593 |
+| Previous hybrid (`hybrid_v1`) | 0.524 [0.496, 0.550] | 0.747 [0.661, 0.833] | 0.227 | 0.021 | 0.554 |
+| TF-IDF + LR | 0.569 [0.543, 0.596] | 0.828 [0.730, 0.940] | 0.208 | 0.022 | 0.593 |
+| Code SVD (char TF-IDF → 64-d) + LR | 0.584 [0.556, 0.612] | 0.847 [0.749, 0.938] | 0.207 | 0.025 | 0.597 |
+| XGBoost v1 feats (`xgb_tuned`) | 0.504 [0.475, 0.532] | 0.683 [0.587, 0.776] | 0.243 | 0.078 | 0.785 |
+| LightGBM rich | 0.508 [0.480, 0.535] | 0.725 [0.621, 0.811] | 0.232 | 0.080 | 0.759 |
+| Calibrated stack (XGB+text+SVD) | 0.508 [0.479, 0.536] | 0.661 [0.543, 0.768] | 0.233 | 0.022 | 0.585 |
+| **XGBoost rich (selected)** | **0.498 [0.470, 0.526]** | **0.660 [0.557, 0.765]** | **0.232** | **0.079** | **0.787** |
 
-Versus the previously shipped hybrid (0.747× / 52.5% suite): tuned XGBoost reaches **0.693×** random reruns and **50.0%** of the suite to find 80% of known flaky tests. Compute for this train run: **933s** on a 4-vCPU CPU host.
+Stack and code-SVD did **not** win the headline metric; shipped artifact is **`xgb_rich`**. Train+CV wall: **1203s**.
 
-### By language (`xgb_tuned`)
+### By language (`xgb_rich`)
 
 | Language | Projects | Frac to 80% | Random frac to 80% | Reruns ratio @80% (95% CI) |
 |---|---|---|---|---|
-| Python | 283 | 0.522 | 0.658 | 0.737 [0.642, 0.835] |
-| Java | 140 | 0.449 | 0.674 | 0.689 [0.594, 0.784] |
+| Python | 283 | 0.518 | 0.658 | 0.713 [0.609, 0.818] |
+| Java | 140 | 0.460 | 0.674 | 0.655 [0.538, 0.761] |
 
-### Root-cause classifier (static → coarse IDoFT category)
+### Category classifier (experimental)
 
-Grouped CV on the 3,821 flaky tests that carry an IDoFT category. Predicts `{order-dependent, non-deterministic, non-idempotent, timing, unordered, other}` from static features only.
+Grouped CV on 3,821 labelled flaky tests. Rare classes merged (`timing`+`unordered`+`other` → `other`); features = rich static + fold-fit code SVD (32-d); `class_weight=balanced`.
 
 | Metric | Value |
 |---|---|
-| Accuracy | 0.611 ± 0.060 |
-| Macro-F1 | 0.162 ± 0.032 |
+| Accuracy | 0.618 ± 0.071 |
+| Macro-F1 | 0.247 ± 0.035 |
 
-Macro-F1 is weak (classes are heavily skewed toward order-dependent). Active evidence in `jitter scan` remains the primary cause labeler; this classifier is an ablation on static cues alone.
+Still **weak** (order-dependent dominates). Marked `experimental` in JSON; active flip evidence remains the cause of record. Do not cite as a product metric.
 
-### CodeBERT / neural embeddings
+### Code embeddings
 
-Full CodeBERT over 253k tests is not CPU-feasible here (~4 seq/s ≈ 18h). We ship:
+Lean full-data path is **TruncatedSVD** of char TF-IDF (64-d), fit inside each CV fold (no leakage). Full CodeBERT over 253k tests remains CPU-infeasible; the earlier 8k CodeBERT probe stays in `codebert_probe.json` as a secondary note only.
 
-1. **Code char-ngrams** as the full-data code representation (table above). They did **not** beat tuned XGBoost on frac@80% / reruns ratio.
-2. **Flakify-style frozen CodeBERT probe** (`scripts/embed_code.py --model microsoft/codebert-base --sample 8000` → `scripts/eval_codebert_probe.py`):
-
-| | Mean PR-AUC | Mean ROC-AUC |
-|---|---|---|
-| Frozen CodeBERT + LR (8k stratified sample, grouped CV) | 0.615 | 0.651 |
-| Smell heuristic on the same rows | 0.558 | 0.595 |
-| Sample prevalence (balanced by construction) | 0.478 | — |
-
-Source: `data/results/codebert_probe.json`. This probe is **not** the headline suite-ranking metric; embeddings help vs heuristic on the sample, but the full-data ranking winner remains **xgb_tuned**.
-
-Artifact used by `jitter scan`: `jitter/assets/ranker.joblib` (**xgb_tuned**). Holdout for e2e targets: `data/models/ranker_e2e_holdout.joblib`. Model card: `docs/MODEL_CARD.md`.
+Artifact used by `jitter scan`: `jitter/assets/ranker.joblib` (**xgb_rich**). Holdout: `data/models/ranker_e2e_holdout.joblib`. Model card: `docs/MODEL_CARD.md`.
 
 ## Active detection on real IDoFT projects
 
@@ -136,9 +131,10 @@ Confirms three planted flakes with the right causes: `test_a_victim` (OD-victim)
 
 ## What is still weak / missing
 
-- Cross-project PR-AUC (0.080 for xgb_tuned) is better than prevalence (0.015) but still not a detection score — cite within-project frac/reruns.
-- Coarse category classifier macro-F1 (0.16) is weak; active evidence remains the cause of record.
-- Full-corpus CodeBERT ranking was not CPU-feasible; sample probe helps vs heuristic but did not displace xgb_tuned.
+- Cross-project PR-AUC (~0.08) is better than prevalence (~0.015) but still not a detection score — cite within-project frac/reruns.
+- Category classifier remains **experimental** (macro-F1 0.25); active evidence is the cause of record.
+- Calibrated stack / code-SVD did not beat `xgb_rich` on the headline metric.
+- Full-corpus CodeBERT ranking was not CPU-feasible.
 - `marine-api` ran clean under our seed budget — IDoFT still lists 12 known flakes there.
 - Gradle method-level ordering is not validated end-to-end.
 - Loopback `netem` stress needs the `sch_netem` kernel module.

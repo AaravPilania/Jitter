@@ -15,13 +15,16 @@ def per_project_rank(frame: pd.DataFrame, score_col: str) -> pd.Series:
     )
 
 
-def add_relative_features(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
+def add_relative_features(df: pd.DataFrame, base: list[str] | None = None) -> tuple[pd.DataFrame, list[str]]:
     """Within-project percentile ranks of dense features (no label leakage across projects)."""
-    rel = [f for f in FEATURE_NAMES if f != "is_java"]
+    cols = list(base) if base is not None else list(FEATURE_NAMES)
+    # only rank columns that exist
+    cols = [c for c in cols if c in df.columns]
+    rel = [f for f in cols if f != "is_java"]
     R = df.groupby("project")[rel].rank(pct=True)
     R.columns = [f"r_{c}" for c in rel]
     out = pd.concat([df.reset_index(drop=True), R.reset_index(drop=True)], axis=1)
-    return out, FEATURE_NAMES + list(R.columns)
+    return out, cols + list(R.columns)
 
 
 def project_metrics(df: pd.DataFrame, score_col: str, rng: np.random.Generator) -> pd.DataFrame:
@@ -122,3 +125,33 @@ def coarse_category(raw: str) -> str | None:
         return None
     # majority / first
     return max(set(labels), key=labels.count)
+
+
+# Merged rare classes for the experimental category classifier.
+CAT_MERGE = {
+    "order-dependent": "order-dependent",
+    "non-deterministic": "non-deterministic",
+    "non-idempotent": "non-idempotent",
+    "timing": "other",
+    "unordered": "other",
+    "other": "other",
+}
+
+
+def merged_category(raw: str) -> str | None:
+    c = coarse_category(raw)
+    return CAT_MERGE.get(c) if c else None
+
+
+def make_code_svd(seed: int, n_components: int = 64):
+    """CPU-cheap code embedding: char TF-IDF → TruncatedSVD (fit inside each CV fold)."""
+    from sklearn.decomposition import TruncatedSVD
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.pipeline import Pipeline
+
+    return Pipeline([
+        ("tfidf", TfidfVectorizer(
+            analyzer="char_wb", ngram_range=(3, 5), min_df=5, max_features=40000, sublinear_tf=True,
+        )),
+        ("svd", TruncatedSVD(n_components=n_components, random_state=seed)),
+    ])
