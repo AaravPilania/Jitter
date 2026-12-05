@@ -83,6 +83,34 @@ Lean full-data path is **TruncatedSVD** of char TF-IDF (64-d), fit inside each C
 
 Artifact used by `jitter scan`: `jitter/assets/ranker.joblib` (**xgb_rich**). Holdout: `data/models/ranker_e2e_holdout.joblib`. Model card: `docs/MODEL_CARD.md`.
 
+## Dual-seed verification + extended sweeps
+
+Script: `scripts/sweep_and_verify.py`. Sources: `data/results/dual_seed_eval.json`, `dual_seed_eval_2026-12-05T203018.870842+0000.json`, `sweep_log.json`.
+
+### Optuna until plateau
+Each family (`xgb_clf`, `xgb_ltr` with `rank:pairwise` / `rank:ndcg`): rounds of 12 trials on a 60k subsample (inner 3-fold grouped PR-AUC), then full-table 3-fold `frac_80`. Stop after **2 consecutive rounds** without improvement beyond CI noise.
+
+| Family | Trials | Plateau round | Best full-table frac@80% | Best ratio@80% |
+|---|---|---|---|---|
+| XGB classifier | 36 | 3 | 0.498 [0.471, 0.528] | 0.700 |
+| XGBRanker (LTR) | 36 | 3 | 0.552 [0.526, 0.578] | 0.779 |
+
+LTR plateaued **worse** than the classifier on the headline metric. Classifier sweep did not clearly beat the shipped `xgb_rich` under the dual-seed keep rule.
+
+### Dual-seed 5-fold verify (seeds 0 and 1)
+
+| Model | Seed 0 frac@80% / ratio@80% | Seed 1 frac@80% / ratio@80% | Keep? |
+|---|---|---|---|
+| **xgb_rich (baseline)** | 0.504 [0.477, 0.531] / 0.704 [0.601, 0.795] | 0.500 [0.473, 0.528] / 0.680 [0.574, 0.781] | shipped |
+| xgb_clf_swept | 0.494 / 0.676 | 0.489 / 0.673 | no — point-better but CIs overlap; not clear |
+| xgb_ltr | 0.540 / 0.770 | 0.547 / 0.784 | no — worse |
+| xgb_ltr_prior | 0.547 / 0.770 | 0.553 / 0.757 | no — worse |
+
+Seeds **agree** for `xgb_rich` (overlapping CIs; Δfrac≈0.003). No challenger kept. Sweep+verify wall: **1231s**.
+
+### Held-out e2e scan
+`jitter scan` freezegun @ `b46da782…` with `data/models/ranker_e2e_holdout.joblib` (freezegun excluded from training): known-flaky reach@80% = **67 ranked vs 87.2 random** (ratio 0.77); reach@50% = 22 vs 50.9. JSON: `data/results/e2e_holdout_freezegun.json`, report `results/scans/freezegun_holdout_v2.json`.
+
 ## Active detection on real IDoFT projects
 
 Script: `scripts/run_idoft_e2e.py`. Each row is one `jitter scan <url> --rev <sha> --known idoft` run. Confirmed = observed pass/fail flip under shuffle / reverse / replay / stress / isolation / repeat-in-session.

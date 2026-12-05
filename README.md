@@ -31,6 +31,15 @@ Produced by `scripts/train_ranker.py` / `scripts/eval_ranker.py`. Full tables: [
 
 Honest read: richer features give a modest gain on the headline reruns ratio (0.693→0.660). Calibrated stack and code-SVD alone did **not** beat `xgb_rich` on frac@80%, so they are not shipped as the default scorer.
 
+**Dual-seed verification** (`scripts/sweep_and_verify.py` → `data/results/dual_seed_eval.json`): Optuna clf + `rank:pairwise`/`rank:ndcg` sweeps until frac@80% plateaued (2 stagnant rounds). Then 5-fold grouped CV at seeds **0 and 1**:
+
+| Seed | `xgb_rich` frac@80% | `xgb_rich` ratio@80% |
+|---|---|---|
+| 0 | 0.504 [0.477, 0.531] | 0.704 [0.601, 0.795] |
+| 1 | 0.500 [0.473, 0.528] | 0.680 [0.574, 0.781] |
+
+Seeds agree (overlapping CIs; Δfrac≈0.003). Extended sweeps / LTR / train-only priors did **not** beat `xgb_rich` on both seeds with clear CI evidence — artifact unchanged. Held-out `jitter scan` freezegun (model never trained on it): 67 vs 87.2 tests to reach 80% of 14 known flaky (`data/results/e2e_holdout_freezegun.json`).
+
 **Active scans on real IDoFT commits (8 projects, Python + Java):** 212 flaky tests confirmed (206 also in IDoFT), 28,218 test executions, 279s wall. Example: `http-request` 28/28 known OD victims; `visualee` 47/47; `freezegun` 13 confirmed (12 overlap).
 
 ## Reproduce everything
@@ -38,7 +47,10 @@ Honest read: richer features give a modest gain on the headline reruns ratio (0.
 ```bash
 python scripts/download_datasets.py
 python scripts/build_idoft_dataset.py
-python scripts/train_ranker.py
+python scripts/enrich_idoft_sources.py
+python scripts/train_ranker.py --optuna-trials 8
+python scripts/eval_ranker.py
+python scripts/sweep_and_verify.py --trials-per-round 12 --max-rounds 5 --seeds 0,1
 python scripts/run_idoft_e2e.py          # or --only freezegun,http-request,visualee
 python scripts/export_frontend_data.py
 cd frontend && npm ci && npm run build
@@ -65,8 +77,9 @@ jitter scan <path-or-github-url>
 
 ## Resume bullets (from these numbers only)
 
-- Improved a project-grouped XGBoost flaky-test risk ranker on **253k IDoFT tests** with richer static/code features (ablated vs v1 XGB / calibrated stack / SVD embeddings); cut reruns to find 80% of known flaky tests to **0.66× random** (95% CI 0.56–0.77; was 0.69×).
-- Built the hybrid active detector around that ranker on **8 real IDoFT projects** (pytest + Maven), confirming **212** flaky tests (206 overlapping IDoFT) across 28k executions with evidence-based OD/NIO classification.
+- Built a project-grouped XGBoost flaky-test risk ranker on **253,391 IDoFT tests** (`xgb_rich`); dual-seed CV (seeds 0/1) needs **~50% of each suite** to surface 80% of known flaky tests and **~0.69×** the reruns of a random order (`dual_seed_eval.json`).
+- Versus the prior hybrid (0.75×), rich-feature XGB remains ahead on the same protocol; Optuna + learning-to-rank sweeps plateaued without a CI-clear win over `xgb_rich` (`dual_seed_eval.json` decisions).
+- Ran held-out active detection on freezegun with the e2e holdout model: **67 vs 87.2** tests to reach 80% of 14 known flaky (`e2e_holdout_freezegun.json`).
 
 ## Layout
 

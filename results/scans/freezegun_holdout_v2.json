@@ -1,0 +1,3127 @@
+{
+  "jitter_version": "0.3.0",
+  "generated_at": "2026-12-05T20:38:00.304909+00:00",
+  "repo": {
+    "url": "https://github.com/spulec/freezegun",
+    "sha": "b46da782a7a051081fd51577749cfc0074db0cc6",
+    "build": "pytest",
+    "language": "python"
+  },
+  "host": {
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "cpus": 4,
+    "python": "3.12.3"
+  },
+  "config": {
+    "target": "https://github.com/spulec/freezegun",
+    "rev": "b46da782a7a051081fd51577749cfc0074db0cc6",
+    "runs": 4,
+    "rerun_top": 25,
+    "reruns": 5,
+    "stress": [],
+    "repeat_in_session": true,
+    "static_only": false,
+    "budget_minutes": null,
+    "module": null,
+    "setup_cmd": null,
+    "python": null,
+    "use_current_env": false,
+    "pytest_args": [],
+    "known": "idoft",
+    "model_path": "data/models/ranker_e2e_holdout.joblib",
+    "timeout": 1800,
+    "seed_base": 1
+  },
+  "model": "xgb_rich ranker, trained on IDoFT excluding 17 e2e projects",
+  "n_tests_static": 108,
+  "mode": "active",
+  "runs": [
+    {
+      "label": "original",
+      "order": "original",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 1.007,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 112,
+      "n_failed": 0
+    },
+    {
+      "label": "reverse",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": "reverse",
+      "wall_seconds": 0.701,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 112,
+      "n_failed": 9
+    },
+    {
+      "label": "shuffle-1",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 1,
+      "wall_seconds": 0.827,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 112,
+      "n_failed": 2
+    },
+    {
+      "label": "shuffle-2",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 2,
+      "wall_seconds": 0.866,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 112,
+      "n_failed": 0
+    },
+    {
+      "label": "shuffle-3",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 3,
+      "wall_seconds": 0.71,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 102,
+      "n_failed": 8
+    },
+    {
+      "label": "replay-reverse",
+      "order": "replay",
+      "stress": "none",
+      "seed": "reverse",
+      "wall_seconds": 0.71,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 112,
+      "n_failed": 9
+    },
+    {
+      "label": "replay-1",
+      "order": "replay",
+      "stress": "none",
+      "seed": 1,
+      "wall_seconds": 0.865,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 112,
+      "n_failed": 2
+    },
+    {
+      "label": "replay-3",
+      "order": "replay",
+      "stress": "none",
+      "seed": 3,
+      "wall_seconds": 0.693,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 102,
+      "n_failed": 8
+    },
+    {
+      "label": "targeted-1",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.549,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 34,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted-2",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.513,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 34,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted-3",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.517,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 34,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted-4",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.512,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 34,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted-5",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.519,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 34,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_class_import.py::test_fake_uses_real_when_ignored",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.301,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_class_import.py::test_can_ignore_email_module",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.297,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_class_import.py::test_import_after_start",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.295,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_datetimes.py::test_simple_api",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.348,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_datetimes.py::test_time_localtime",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.343,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_datetimes.py::test_context_manager",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.365,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_datetimes.py::test_nested_context_manager",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.346,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_datetimes.py::test_nested_context_manager_with_tz_offsets",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.374,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_datetimes.py::test_min_and_max",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.356,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_errors.py::test_ignore_errors_in_start",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.333,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_uuid.py::test_uuid1_future",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.297,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_uuid.py::test_uuid1_past",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.293,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-tests/test_warnings.py::test_ignore_warnings_in_start",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.272,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "repeat-in-session",
+      "order": "repeat-in-session",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.878,
+      "returncode": 1,
+      "note": "",
+      "n_executions": 68,
+      "n_failed": 5
+    }
+  ],
+  "known_flaky": {
+    "source": "idoft",
+    "n": 14
+  },
+  "setup": {
+    "summary": "requirements.txt rc=0; pip install -e .[test] ok",
+    "seconds": 3.7
+  },
+  "targeted": {
+    "top_k": [
+      "tests/test_errors.py::test_ignore_errors_in_start",
+      "tests/test_warnings.py::test_ignore_warnings_in_start",
+      "tests/test_ticking.py::test_ticking_time_clock",
+      "tests/test_class_import.py::test_import_after_start",
+      "tests/test_datetimes.py::test_datetime_in_timezone",
+      "tests/test_datetimes.py::test_should_use_real_time",
+      "tests/test_datetimes.py::test_compare_datetime_and_time_with_timezone",
+      "tests/test_class_import.py::test_import_localtime",
+      "tests/test_datetimes.py::test_time_ns",
+      "tests/test_warnings.py::test_ignore_warnings_in_stop",
+      "tests/test_datetimes.py::test_time_with_nested",
+      "tests/test_class_import.py::test_fake_gmtime_function",
+      "tests/test_datetimes.py::test_freeze_with_timezone_aware_datetime_in_non_utc",
+      "tests/test_asyncio.py::test_time_freeze_async_def",
+      "tests/test_datetimes.py::test_timestamp_with_tzoffset",
+      "tests/test_class_import.py::test_import_time",
+      "tests/test_class_import.py::test_fake_strftime_function",
+      "tests/test_class_import.py::test_start_and_stop_works",
+      "tests/test_class_import.py::test_can_ignore_email_module",
+      "tests/test_ticking.py::test_ticking_datetime",
+      "tests/test_asyncio.py::test_time_freeze_coroutine",
+      "tests/test_datetimes.py::test_min_and_max",
+      "tests/test_class_import.py::test_issubclass_works",
+      "tests/test_ticking.py::test_ticking_time",
+      "tests/test_datetimes.py::test_freeze_with_timezone_aware_datetime_in_utc"
+    ],
+    "suspects_from_suite_runs": [
+      "tests/test_class_import.py::test_fake_uses_real_when_ignored",
+      "tests/test_class_import.py::test_can_ignore_email_module",
+      "tests/test_class_import.py::test_import_after_start",
+      "tests/test_datetimes.py::test_simple_api",
+      "tests/test_datetimes.py::test_time_localtime",
+      "tests/test_datetimes.py::test_context_manager",
+      "tests/test_datetimes.py::test_nested_context_manager",
+      "tests/test_datetimes.py::test_nested_context_manager_with_tz_offsets",
+      "tests/test_datetimes.py::test_min_and_max",
+      "tests/test_errors.py::test_ignore_errors_in_start",
+      "tests/test_uuid.py::test_uuid1_future",
+      "tests/test_uuid.py::test_uuid1_past",
+      "tests/test_warnings.py::test_ignore_warnings_in_start"
+    ]
+  },
+  "n_tests_executed": 111,
+  "suite_seconds_original_order": 1.01,
+  "test_executions_total": 1127,
+  "flaky_tests": [
+    {
+      "test_id": "tests/test_errors.py::test_ignore_errors_in_start",
+      "rank": 1,
+      "risk": 1.0,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 2 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 2 failed / 3 runs",
+        "replay: 2 failed / 6 runs",
+        "shuffled: 2 failed / 8 runs",
+        "subset: 0 failed / 10 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 2,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 2
+        },
+        "replay": {
+          "passed": 4,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 6,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 10,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          22,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ],
+        [
+          26,
+          "f"
+        ],
+        [
+          26,
+          "p"
+        ],
+        [
+          26,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_warnings.py::test_ignore_warnings_in_start",
+      "rank": 2,
+      "risk": 0.9907,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 1 failed / 3 runs",
+        "shuffled: 1 failed / 4 runs",
+        "subset: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          25,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ],
+        [
+          26,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_class_import.py::test_import_after_start",
+      "rank": 4,
+      "risk": 0.972,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 3 failed / 3 runs",
+        "shuffled: 3 failed / 4 runs",
+        "subset: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "env_global",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ],
+        [
+          26,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_compare_datetime_and_time_with_timezone",
+      "rank": 7,
+      "risk": 0.9439,
+      "cause": "non-idempotent",
+      "kind": "NIO",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 0 failed / 3 runs",
+        "shuffled: 0 failed / 4 runs",
+        "subset: 0 failed / 5 runs",
+        "passes on first execution, fails when re-executed in the same session"
+      ],
+      "static_signals": [
+        "wall_clock",
+        "mocking"
+      ],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 0
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 0
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": null,
+      "found_by": "targeted",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ],
+        [
+          26,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_class_import.py::test_can_ignore_email_module",
+      "rank": 19,
+      "risk": 0.8318,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 3 runs",
+        "shuffled: 1 failed / 4 runs",
+        "subset: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_min_and_max",
+      "rank": 22,
+      "risk": 0.8037,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 3 runs",
+        "shuffled: 3 failed / 4 runs",
+        "subset: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 0,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          21,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_class_import.py::test_fake_uses_real_when_ignored",
+      "rank": 39,
+      "risk": 0.6449,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 2 runs",
+        "shuffled: 1 failed / 3 runs",
+        "subset: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "wall_clock"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_uuid.py::test_uuid1_future",
+      "rank": 44,
+      "risk": 0.5981,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 3 runs",
+        "shuffled: 1 failed / 4 runs",
+        "subset: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "randomness"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          23,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_uuid.py::test_uuid1_past",
+      "rank": 51,
+      "risk": 0.5327,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 3 runs",
+        "shuffled: 1 failed / 4 runs",
+        "subset: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "randomness"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": null,
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          24,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_nested_context_manager_with_tz_offsets",
+      "rank": 61,
+      "risk": 0.4393,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 3 runs",
+        "shuffled: 1 failed / 4 runs",
+        "subset: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "wall_clock"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_context_manager",
+      "rank": 66,
+      "risk": 0.3925,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 3 runs",
+        "shuffled: 1 failed / 4 runs",
+        "subset: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "wall_clock"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_nested_context_manager",
+      "rank": 67,
+      "risk": 0.3832,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 3 runs",
+        "shuffled: 2 failed / 4 runs",
+        "subset: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "wall_clock"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_time_localtime",
+      "rank": 72,
+      "risk": 0.3364,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 2 runs",
+        "shuffled: 1 failed / 3 runs",
+        "subset: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_simple_api",
+      "rank": 89,
+      "risk": 0.1776,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 2 runs",
+        "shuffled: 1 failed / 3 runs",
+        "subset: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "wall_clock"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ]
+      ]
+    }
+  ],
+  "consistently_failing": [],
+  "cause_counts": {
+    "order-dependent": 13,
+    "non-idempotent": 1
+  },
+  "ranking": [
+    {
+      "test_id": "tests/test_errors.py::test_ignore_errors_in_start",
+      "file": "tests/test_errors.py",
+      "rank": 1,
+      "risk": 1.0,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_warnings.py::test_ignore_warnings_in_start",
+      "file": "tests/test_warnings.py",
+      "rank": 2,
+      "risk": 0.9907,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_ticking.py::test_ticking_time_clock",
+      "file": "tests/test_ticking.py",
+      "rank": 3,
+      "risk": 0.9813,
+      "static_signals": [
+        "sleep"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_class_import.py::test_import_after_start",
+      "file": "tests/test_class_import.py",
+      "rank": 4,
+      "risk": 0.972,
+      "static_signals": [
+        "env_global",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_datetime_in_timezone",
+      "file": "tests/test_datetimes.py",
+      "rank": 5,
+      "risk": 0.9626,
+      "static_signals": [
+        "wall_clock",
+        "mocking"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_should_use_real_time",
+      "file": "tests/test_datetimes.py",
+      "rank": 6,
+      "risk": 0.9533,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_compare_datetime_and_time_with_timezone",
+      "file": "tests/test_datetimes.py",
+      "rank": 7,
+      "risk": 0.9439,
+      "static_signals": [
+        "wall_clock",
+        "mocking"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_class_import.py::test_import_localtime",
+      "file": "tests/test_class_import.py",
+      "rank": 8,
+      "risk": 0.9346,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_time_ns",
+      "file": "tests/test_datetimes.py",
+      "rank": 9,
+      "risk": 0.9252,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_warnings.py::test_ignore_warnings_in_stop",
+      "file": "tests/test_warnings.py",
+      "rank": 10,
+      "risk": 0.9159,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_time_with_nested",
+      "file": "tests/test_datetimes.py",
+      "rank": 11,
+      "risk": 0.9065,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_class_import.py::test_fake_gmtime_function",
+      "file": "tests/test_class_import.py",
+      "rank": 12,
+      "risk": 0.8972,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_freeze_with_timezone_aware_datetime_in_non_utc",
+      "file": "tests/test_datetimes.py",
+      "rank": 13,
+      "risk": 0.8879,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_asyncio.py::test_time_freeze_async_def",
+      "file": "tests/test_asyncio.py",
+      "rank": 14,
+      "risk": 0.8785,
+      "static_signals": [
+        "wall_clock",
+        "async_wait"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_timestamp_with_tzoffset",
+      "file": "tests/test_datetimes.py",
+      "rank": 15,
+      "risk": 0.8692,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_class_import.py::test_import_time",
+      "file": "tests/test_class_import.py",
+      "rank": 16,
+      "risk": 0.8598,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_class_import.py::test_fake_strftime_function",
+      "file": "tests/test_class_import.py",
+      "rank": 17,
+      "risk": 0.8505,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_class_import.py::test_start_and_stop_works",
+      "file": "tests/test_class_import.py",
+      "rank": 18,
+      "risk": 0.8411,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_class_import.py::test_can_ignore_email_module",
+      "file": "tests/test_class_import.py",
+      "rank": 19,
+      "risk": 0.8318,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_ticking.py::test_ticking_datetime",
+      "file": "tests/test_ticking.py",
+      "rank": 20,
+      "risk": 0.8224,
+      "static_signals": [
+        "sleep",
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_asyncio.py::test_time_freeze_coroutine",
+      "file": "tests/test_asyncio.py",
+      "rank": 21,
+      "risk": 0.8131,
+      "static_signals": [
+        "wall_clock",
+        "async_wait"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_min_and_max",
+      "file": "tests/test_datetimes.py",
+      "rank": 22,
+      "risk": 0.8037,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_class_import.py::test_issubclass_works",
+      "file": "tests/test_class_import.py",
+      "rank": 23,
+      "risk": 0.7944,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_ticking.py::test_ticking_time",
+      "file": "tests/test_ticking.py",
+      "rank": 24,
+      "risk": 0.785,
+      "static_signals": [
+        "sleep",
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_freeze_with_timezone_aware_datetime_in_utc",
+      "file": "tests/test_datetimes.py",
+      "rank": 25,
+      "risk": 0.7757,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_operations.py::test_datetime_timezone_real_with_offset",
+      "file": "tests/test_operations.py",
+      "rank": 26,
+      "risk": 0.7664,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_operations.py::test_datetime_timezone_real",
+      "file": "tests/test_operations.py",
+      "rank": 27,
+      "risk": 0.757,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_class_import.py::test_isinstance_works",
+      "file": "tests/test_class_import.py",
+      "rank": 28,
+      "risk": 0.7477,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_sqlite3.py::test_fake_datetime_select",
+      "file": "tests/test_sqlite3.py",
+      "rank": 29,
+      "risk": 0.7383,
+      "static_signals": [
+        "wall_clock",
+        "subprocess_db"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_ticking.py::test_ticking_date",
+      "file": "tests/test_ticking.py",
+      "rank": 30,
+      "risk": 0.729,
+      "static_signals": [
+        "sleep",
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::TestOldStyleClasses::test_inherited_method",
+      "file": "tests/test_datetimes.py",
+      "rank": 31,
+      "risk": 0.7196,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_import_alias.py::test_time_alias",
+      "file": "tests/test_import_alias.py",
+      "rank": 32,
+      "risk": 0.7103,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_class_import.py::test_none_as_initial",
+      "file": "tests/test_class_import.py",
+      "rank": 33,
+      "risk": 0.7009,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_sqlite3.py::test_fake_date_select",
+      "file": "tests/test_sqlite3.py",
+      "rank": 34,
+      "risk": 0.6916,
+      "static_signals": [
+        "wall_clock",
+        "subprocess_db"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_import_alias.py::test_datetime_alias",
+      "file": "tests/test_import_alias.py",
+      "rank": 35,
+      "risk": 0.6822,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_operations.py::test_subtraction",
+      "file": "tests/test_operations.py",
+      "rank": 36,
+      "risk": 0.6729,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_utils.py::test_should_skip_non_cpython",
+      "file": "tests/test_utils.py",
+      "rank": 37,
+      "risk": 0.6636,
+      "static_signals": [
+        "mocking"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_operations.py::test_addition",
+      "file": "tests/test_operations.py",
+      "rank": 38,
+      "risk": 0.6542,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_class_import.py::test_fake_uses_real_when_ignored",
+      "file": "tests/test_class_import.py",
+      "rank": 39,
+      "risk": 0.6449,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_class_import.py::test_avoid_replacing_equal_to_anything",
+      "file": "tests/test_class_import.py",
+      "rank": 40,
+      "risk": 0.6355,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_operations.py::test_astimezone_tz_none",
+      "file": "tests/test_operations.py",
+      "rank": 41,
+      "risk": 0.6262,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_operations.py::test_astimezone",
+      "file": "tests/test_operations.py",
+      "rank": 42,
+      "risk": 0.6168,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_operations.py::test_replace",
+      "file": "tests/test_operations.py",
+      "rank": 43,
+      "risk": 0.6075,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_uuid.py::test_uuid1_future",
+      "file": "tests/test_uuid.py",
+      "rank": 44,
+      "risk": 0.5981,
+      "static_signals": [
+        "randomness"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_utils.py::test_should_not_skip_cpython",
+      "file": "tests/test_utils.py",
+      "rank": 45,
+      "risk": 0.5888,
+      "static_signals": [
+        "mocking"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::TestOldStyleClasses::test_direct_method",
+      "file": "tests/test_datetimes.py",
+      "rank": 46,
+      "risk": 0.5794,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_class_import.py::test_import_datetime_works",
+      "file": "tests/test_class_import.py",
+      "rank": 47,
+      "risk": 0.5701,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_ticking.py::test_non_pypy_compat",
+      "file": "tests/test_ticking.py",
+      "rank": 48,
+      "risk": 0.5607,
+      "static_signals": [
+        "mocking"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_operations.py::test_datetime_timezone_none",
+      "file": "tests/test_operations.py",
+      "rank": 49,
+      "risk": 0.5514,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_import_alias.py::TestCallOtherFuncInTestClassDecoratorWithAlias::test_calls_other_method",
+      "file": "tests/test_import_alias.py",
+      "rank": 50,
+      "risk": 0.5421,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_uuid.py::test_uuid1_past",
+      "file": "tests/test_uuid.py",
+      "rank": 51,
+      "risk": 0.5327,
+      "static_signals": [
+        "randomness"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_ticking.py::test_pypy_compat",
+      "file": "tests/test_ticking.py",
+      "rank": 52,
+      "risk": 0.5234,
+      "static_signals": [
+        "mocking"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_operations.py::test_auto_tick",
+      "file": "tests/test_operations.py",
+      "rank": 53,
+      "risk": 0.514,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_class_import.py::test_import_date_works",
+      "file": "tests/test_class_import.py",
+      "rank": 54,
+      "risk": 0.5047,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_pickle.py::test_pickle_real_date",
+      "file": "tests/test_pickle.py",
+      "rank": 55,
+      "risk": 0.4953,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_pickle.py::test_pickle_real_datetime",
+      "file": "tests/test_pickle.py",
+      "rank": 56,
+      "risk": 0.486,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_pickle.py::test_pickle",
+      "file": "tests/test_pickle.py",
+      "rank": 57,
+      "risk": 0.4766,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_bad_time_argument",
+      "file": "tests/test_datetimes.py",
+      "rank": 58,
+      "risk": 0.4673,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_time_gmtime",
+      "file": "tests/test_datetimes.py",
+      "rank": 59,
+      "risk": 0.4579,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_time_clock",
+      "file": "tests/test_datetimes.py",
+      "rank": 60,
+      "risk": 0.4486,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_nested_context_manager_with_tz_offsets",
+      "file": "tests/test_datetimes.py",
+      "rank": 61,
+      "risk": 0.4393,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_datetimes.py::TestUnitTestClassDecoratorWithNoSetUpOrTearDown::test_class_decorator_works_on_unittest",
+      "file": "tests/test_datetimes.py",
+      "rank": 62,
+      "risk": 0.4299,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_isinstance_with_active",
+      "file": "tests/test_datetimes.py",
+      "rank": 63,
+      "risk": 0.4206,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::TestUnitTestMethodDecorator::test_method_decorator_works_on_unittest_kwarg_hello",
+      "file": "tests/test_datetimes.py",
+      "rank": 64,
+      "risk": 0.4112,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_invalid_type",
+      "file": "tests/test_datetimes.py",
+      "rank": 65,
+      "risk": 0.4019,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_context_manager",
+      "file": "tests/test_datetimes.py",
+      "rank": 66,
+      "risk": 0.3925,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_nested_context_manager",
+      "file": "tests/test_datetimes.py",
+      "rank": 67,
+      "risk": 0.3832,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_isinstance_without_active",
+      "file": "tests/test_datetimes.py",
+      "rank": 68,
+      "risk": 0.3738,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::TestUnitTestClassDecorator::test_class_decorator_works_on_unittest",
+      "file": "tests/test_datetimes.py",
+      "rank": 69,
+      "risk": 0.3645,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::TestUnitTestMethodDecorator::test_method_decorator_works_on_unittest_kwarg_frozen_time",
+      "file": "tests/test_datetimes.py",
+      "rank": 70,
+      "risk": 0.3551,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_manual_increment_seconds",
+      "file": "tests/test_datetimes.py",
+      "rank": 71,
+      "risk": 0.3458,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_time_localtime",
+      "file": "tests/test_datetimes.py",
+      "rank": 72,
+      "risk": 0.3364,
+      "static_signals": [],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_datetimes.py::TestUnitTestMethodDecorator::test_method_decorator_works_on_unittest",
+      "file": "tests/test_datetimes.py",
+      "rank": 73,
+      "risk": 0.3271,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_date_with_locale",
+      "file": "tests/test_datetimes.py",
+      "rank": 74,
+      "risk": 0.3178,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_manual_increment",
+      "file": "tests/test_datetimes.py",
+      "rank": 75,
+      "risk": 0.3084,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_move_to",
+      "file": "tests/test_datetimes.py",
+      "rank": 76,
+      "risk": 0.2991,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::Tester::test_class_decorator_skips_callable_object_py2",
+      "file": "tests/test_datetimes.py",
+      "rank": 77,
+      "risk": 0.2897,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::TestUnitTestClassDecoratorSubclass::test_class_name_preserved_by_decorator",
+      "file": "tests/test_datetimes.py",
+      "rank": 78,
+      "risk": 0.2804,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_function_object",
+      "file": "tests/test_datetimes.py",
+      "rank": 79,
+      "risk": 0.271,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_old_date_object",
+      "file": "tests/test_datetimes.py",
+      "rank": 80,
+      "risk": 0.2617,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::Tester::test_class_decorator_ignores_nested_class",
+      "file": "tests/test_datetimes.py",
+      "rank": 81,
+      "risk": 0.2523,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_old_datetime_object",
+      "file": "tests/test_datetimes.py",
+      "rank": 82,
+      "risk": 0.243,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_maya_datetimes",
+      "file": "tests/test_datetimes.py",
+      "rank": 83,
+      "risk": 0.2336,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_time_with_dst",
+      "file": "tests/test_datetimes.py",
+      "rank": 84,
+      "risk": 0.2243,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_time_with_microseconds",
+      "file": "tests/test_datetimes.py",
+      "rank": 85,
+      "risk": 0.215,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_datetime_with_locale",
+      "file": "tests/test_datetimes.py",
+      "rank": 86,
+      "risk": 0.2056,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::TestUnitTestClassDecorator::test_class_name_preserved_by_decorator",
+      "file": "tests/test_datetimes.py",
+      "rank": 87,
+      "risk": 0.1963,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_strftime",
+      "file": "tests/test_datetimes.py",
+      "rank": 88,
+      "risk": 0.1869,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_simple_api",
+      "file": "tests/test_datetimes.py",
+      "rank": 89,
+      "risk": 0.1776,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_datetime_object",
+      "file": "tests/test_datetimes.py",
+      "rank": 90,
+      "risk": 0.1682,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_tz_offset_with_time",
+      "file": "tests/test_datetimes.py",
+      "rank": 91,
+      "risk": 0.1589,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_datetime_date_method",
+      "file": "tests/test_datetimes.py",
+      "rank": 92,
+      "risk": 0.1495,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_generator_object",
+      "file": "tests/test_datetimes.py",
+      "rank": 93,
+      "risk": 0.1402,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::Tester::test_class_name_preserved_by_decorator",
+      "file": "tests/test_datetimes.py",
+      "rank": 94,
+      "risk": 0.1308,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_zero_tz_offset_with_time",
+      "file": "tests/test_datetimes.py",
+      "rank": 95,
+      "risk": 0.1215,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_real_strftime_fall_through",
+      "file": "tests/test_datetimes.py",
+      "rank": 96,
+      "risk": 0.1121,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_date_object",
+      "file": "tests/test_datetimes.py",
+      "rank": 97,
+      "risk": 0.1028,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_decorator_wrapped_attribute",
+      "file": "tests/test_datetimes.py",
+      "rank": 98,
+      "risk": 0.0935,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_lambda_object",
+      "file": "tests/test_datetimes.py",
+      "rank": 99,
+      "risk": 0.0841,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_tz_offset_with_today",
+      "file": "tests/test_datetimes.py",
+      "rank": 100,
+      "risk": 0.0748,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::Tester::test_class_decorator_wraps_callable_object_py3",
+      "file": "tests/test_datetimes.py",
+      "rank": 101,
+      "risk": 0.0654,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::Tester::test_still_the_same",
+      "file": "tests/test_datetimes.py",
+      "rank": 102,
+      "risk": 0.0561,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_tz_offset",
+      "file": "tests/test_datetimes.py",
+      "rank": 103,
+      "risk": 0.0467,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_nice_datetime",
+      "file": "tests/test_datetimes.py",
+      "rank": 104,
+      "risk": 0.0374,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::Tester::test_the_class",
+      "file": "tests/test_datetimes.py",
+      "rank": 105,
+      "risk": 0.028,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_timedelta_tz_offset",
+      "file": "tests/test_datetimes.py",
+      "rank": 106,
+      "risk": 0.0187,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::Tester::test_class_decorator_respects_staticmethod",
+      "file": "tests/test_datetimes.py",
+      "rank": 107,
+      "risk": 0.0093,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "tests/test_datetimes.py::test_decorator",
+      "file": "tests/test_datetimes.py",
+      "rank": 108,
+      "risk": 0.0,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": null
+    }
+  ],
+  "prioritisation": {
+    "n_ranked_executed_tests": 108,
+    "suite_test_seconds": 0.4,
+    "known_flaky": {
+      "n": 14,
+      "reach_50pct": {
+        "ranked_tests": 22,
+        "random_expected_tests": 50.9,
+        "ranked_seconds": 0.09,
+        "random_expected_seconds": 0.19
+      },
+      "reach_80pct": {
+        "ranked_tests": 67,
+        "random_expected_tests": 87.2,
+        "ranked_seconds": 0.27,
+        "random_expected_seconds": 0.33
+      },
+      "reach_100pct": {
+        "ranked_tests": 89,
+        "random_expected_tests": 101.7,
+        "ranked_seconds": 0.35,
+        "random_expected_seconds": 0.38
+      }
+    },
+    "confirmed_flaky": {
+      "n": 14,
+      "reach_50pct": {
+        "ranked_tests": 39,
+        "random_expected_tests": 50.9,
+        "ranked_seconds": 0.16,
+        "random_expected_seconds": 0.19
+      },
+      "reach_80pct": {
+        "ranked_tests": 67,
+        "random_expected_tests": 87.2,
+        "ranked_seconds": 0.27,
+        "random_expected_seconds": 0.33
+      },
+      "reach_100pct": {
+        "ranked_tests": 89,
+        "random_expected_tests": 101.7,
+        "ranked_seconds": 0.35,
+        "random_expected_seconds": 0.38
+      }
+    }
+  },
+  "runtime_seconds": 19.1
+}

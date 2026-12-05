@@ -13,6 +13,7 @@ SRC = ROOT / "results" / "scans"
 RANK = ROOT / "data" / "results" / "ranker_cv.json"
 EVAL = ROOT / "data" / "results" / "ranker_eval.json"
 PROBE = ROOT / "data" / "results" / "codebert_probe.json"
+DUAL = ROOT / "data" / "results" / "dual_seed_eval.json"
 OUT = ROOT / "frontend" / "public" / "data"
 
 # Prefer these for the landing flip-matrix (active scans with confirmed flaky tests).
@@ -79,7 +80,7 @@ def main():
         },
     }
     (OUT / "index.json").write_text(json.dumps(index, indent=2))
-    for src in (RANK, EVAL, PROBE):
+    for src in (RANK, EVAL, PROBE, DUAL):
         if src.exists():
             shutil.copy2(src, OUT / src.name)
     print(f"exported {len(projects)} scans → {OUT}")
