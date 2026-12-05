@@ -1,0 +1,96 @@
+{
+  "dataset": "FlakeFlagger (Alshammari et al., ICSE 2021)",
+  "dataset_url": "https://zenodo.org/records/5014076",
+  "timestamp": "2026-12-05T15:02:40.840838",
+  "n_samples": 22236,
+  "n_flaky": 811,
+  "methodology": "SMOTE + RandomUnderSampler + Hyperparameter Tuning + Threshold Optimization",
+  "best_params": {
+    "n_estimators": 130,
+    "max_depth": 3,
+    "learning_rate": 0.19297916197131382,
+    "scale_pos_weight": 33.52612692169578
+  },
+  "optimal_threshold": 0.9632847552498147,
+  "metrics_default_threshold": {
+    "precision": {
+      "mean": 0.08213488168589915,
+      "std": 0.0691626677983965
+    },
+    "recall": {
+      "mean": 0.5459146102624363,
+      "std": 0.29169112161825084
+    },
+    "f1": {
+      "mean": 0.13434845716320357,
+      "std": 0.10139260498739484
+    },
+    "pr_auc": {
+      "mean": 0.14760504620781095,
+      "std": 0.11171988325900598
+    },
+    "roc_auc": {
+      "mean": 0.6345779347086697,
+      "std": 0.19953678651893525
+    }
+  },
+  "metrics_optimal_threshold": {
+    "precision": {
+      "mean": 0.23289243841393184,
+      "std": 0.1691885730967201
+    },
+    "recall": {
+      "mean": 0.4789319161058292,
+      "std": 0.29013109612341825
+    },
+    "f1": {
+      "mean": 0.22165498658974903,
+      "std": 0.15018079802126952
+    },
+    "pr_auc": {
+      "mean": 0.14760504620781095,
+      "std": 0.11171988325900598
+    },
+    "roc_auc": {
+      "mean": 0.6345779347086697,
+      "std": 0.19953678651893525
+    }
+  },
+  "paper_comparison": {
+    "paper": {
+      "precision": 0.6,
+      "recall": 0.74,
+      "f1": 0.66,
+      "auc": 0.86
+    },
+    "ours": {
+      "precision": 0.23289243841393184,
+      "recall": 0.4789319161058292,
+      "f1": 0.22165498658974903,
+      "roc_auc": 0.6345779347086697
+    }
+  },
+  "features_used": [
+    "assertion-roulette",
+    "conditional-test-logic",
+    "eager-test",
+    "fire-and-forget",
+    "indirect-testing",
+    "mystery-guest",
+    "resource-optimism",
+    "test-run-war",
+    "testLength",
+    "numAsserts",
+    "numCoveredLines",
+    "ExecutionTime",
+    "hIndexModificationsPerCoveredLine_window5",
+    "hIndexModificationsPerCoveredLine_window10",
+    "hIndexModificationsPerCoveredLine_window25",
+    "hIndexModificationsPerCoveredLine_window50",
+    "num_third_party_libs"
+  ],
+  "features_excluded": [
+    "projectSourceLinesCovered",
+    "projectSourceClassesCovered"
+  ]
+}

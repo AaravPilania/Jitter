@@ -1,0 +1,93 @@
+{
+  "dataset": "FlakeFlagger (Alshammari et al., ICSE 2021)",
+  "dataset_url": "https://zenodo.org/records/5014076",
+  "timestamp": "2026-12-05T15:03:23.594298",
+  "methodology": "Random stratified 5-fold CV + SMOTE + RandomForestClassifier (matching paper)",
+  "n_samples": 22236,
+  "n_flaky": 811,
+  "cv_type": "stratified_random",
+  "metrics": {
+    "precision": {
+      "mean": 0.43902491642225494,
+      "std": 0.03496666682589377
+    },
+    "recall": {
+      "mean": 0.7657502082859956,
+      "std": 0.0210224411848224
+    },
+    "f1": {
+      "mean": 0.5575943554868891,
+      "std": 0.03229259910237857
+    },
+    "pr_auc": {
+      "mean": 0.7161702620513376,
+      "std": 0.019975642272202384
+    },
+    "roc_auc": {
+      "mean": 0.9555207088025236,
+      "std": 0.007300722070710312
+    }
+  },
+  "confusion_matrix": {
+    "TP": 621,
+    "FN": 190,
+    "FP": 800,
+    "TN": 20625
+  },
+  "paper_comparison": {
+    "paper": {
+      "precision": 0.6,
+      "recall": 0.74,
+      "f1": 0.66,
+      "auc": 0.86
+    },
+    "ours": {
+      "precision": 0.4370161857846587,
+      "recall": 0.7657213316892725,
+      "f1": 0.5564516129032258,
+      "auc": 0.9555207088025236
+    }
+  },
+  "features": [
+    "assertion-roulette",
+    "conditional-test-logic",
+    "eager-test",
+    "fire-and-forget",
+    "indirect-testing",
+    "mystery-guest",
+    "resource-optimism",
+    "test-run-war",
+    "testLength",
+    "numAsserts",
+    "numCoveredLines",
+    "ExecutionTime",
+    "projectSourceLinesCovered",
+    "projectSourceClassesCovered",
+    "hIndexModificationsPerCoveredLine_window5",
+    "hIndexModificationsPerCoveredLine_window10",
+    "hIndexModificationsPerCoveredLine_window25",
+    "hIndexModificationsPerCoveredLine_window50",
+    "num_third_party_libs"
+  ],
+  "feature_importance": {
+    "assertion-roulette": 0.011523633872683594,
+    "conditional-test-logic": 0.0021275558560463767,
+    "eager-test": 0.004720574290341516,
+    "fire-and-forget": 0.022695144461597636,
+    "indirect-testing": 0.019791207364344556,
+    "mystery-guest": 0.008030750497614834,
+    "resource-optimism": 0.008044861661223235,
+    "test-run-war": 0.01128661523788221,
+    "testLength": 0.06189258040371576,
+    "numAsserts": 0.035662562001603636,
+    "numCoveredLines": 0.06245370064863675,
+    "ExecutionTime": 0.22806215580743375,
+    "projectSourceLinesCovered": 0.11999436971333127,
+    "projectSourceClassesCovered": 0.12515415459759804,
+    "hIndexModificationsPerCoveredLine_window5": 0.02223273417524278,
+    "hIndexModificationsPerCoveredLine_window10": 0.05908320234213638,
+    "hIndexModificationsPerCoveredLine_window25": 0.06005720406514877,
+    "hIndexModificationsPerCoveredLine_window50": 0.09926648937931933,
+    "num_third_party_libs": 0.037920503624099385
+  }
+}
