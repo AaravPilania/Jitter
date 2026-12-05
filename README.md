@@ -12,7 +12,7 @@ jitter scan https://github.com/spulec/freezegun --rev b46da782a7a051081fd5157774
 
 ## What it does
 
-1. **Discover + rank** — static features (37 smells / structure signals) + vocabulary, scored by a hybrid LightGBM / TF-IDF model trained on IDoFT.
+1. **Discover + rank** — static features (37 smells / structure + within-project relative ranks) scored by a tuned XGBoost model trained on IDoFT (ablation vs hybrid / LightGBM / code n-grams in `EXPERIMENTS.md`).
 2. **Active detection** — reverse order, seeded shuffles, replay of failing orders, CPU stress, isolation, and (Python / JUnit 4) in-session re-execution. Auto-detects pytest, Maven, or Gradle.
 3. **Classify** — order-dependent, non-idempotent, timing, concurrency, network, randomness, from the evidence of *which* perturbation flipped the test.
 
@@ -26,9 +26,12 @@ Produced by `scripts/train_ranker.py` and `scripts/run_idoft_e2e.py`. Full table
 
 | | Frac of suite to find 80% of known flaky | Total reruns vs random @80% |
 |---|---|---|
-| Random order | 0.668 | 1.00× |
-| Smell heuristic | 0.546 | 0.72× |
-| **Hybrid ranker** | **0.525** [0.50, 0.55] | **0.75×** [0.66, 0.83] |
+| Random order | 0.668 [0.64, 0.69] | 0.98× |
+| Smell heuristic | 0.544 [0.52, 0.57] | 0.73× |
+| Previous hybrid | 0.527 [0.50, 0.55] | 0.75× [0.66, 0.83] |
+| **XGBoost tuned (selected)** | **0.500 [0.47, 0.53]** | **0.69× [0.60, 0.78]** |
+
+Pooled ROC-AUC for the selected model: 0.789; pooled PR-AUC: 0.080. Full ablation + category classifier: [`EXPERIMENTS.md`](EXPERIMENTS.md) / [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md).
 
 **Active scans on real IDoFT commits (8 projects, Python + Java):** 212 flaky tests confirmed (206 also in IDoFT), 28,218 test executions, 279s wall. Example: `http-request` 28/28 known OD victims; `visualee` 47/47; `freezegun` 13 confirmed (12 overlap).
 
@@ -64,8 +67,8 @@ jitter scan <path-or-github-url>
 
 ## Resume bullets (from these numbers only)
 
-- Built **Jitter**, a hybrid flaky-test detector that ranked 253k IDoFT tests with project-grouped CV and cut reruns to find 80% of known flaky tests to **0.75× random** (95% CI 0.66–0.83) via a LightGBM + TF-IDF blend.
-- Ran active shuffle/stress detection on **8 real IDoFT projects** (pytest + Maven), confirming **212** flaky tests (206 overlapping IDoFT labels) across 28k test executions, with evidence-based OD/NIO classification.
+- Trained and shipped a project-grouped XGBoost flaky-test risk ranker on **253k IDoFT tests** (Optuna-tuned, ablated vs heuristic / hybrid / LightGBM / code n-grams / CodeBERT probe), cutting reruns to find 80% of known flaky tests to **0.69× random** (95% CI 0.60–0.78; suite scan 50.0%).
+- Built the hybrid active detector around that ranker on **8 real IDoFT projects** (pytest + Maven), confirming **212** flaky tests (206 overlapping IDoFT) across 28k executions with evidence-based OD/NIO classification.
 
 ## Layout
 

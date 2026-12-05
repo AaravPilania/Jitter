@@ -1,18 +1,21 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { FlipMatrix } from "../components/FlipMatrix";
+import { AblationBars, PRCurve } from "../components/ModelCharts";
 import {
   IndexData,
   RankerCV,
+  RankerEval,
   ScanReport,
   fmt,
   loadRanker,
+  loadRankerEval,
   loadScan,
   shortSha,
 } from "../lib/data";
 
 const METHOD = [
-  { n: "01", title: "Rank", body: "Score every test with static smells + vocabulary. Highest risk goes first." },
+  { n: "01", title: "Rank", body: "Score every test with tuned XGBoost on static + relative features. Highest risk goes first." },
   { n: "02", title: "Shuffle", body: "Rerun the suite in reverse and random orders. Order-dependent victims flip." },
   { n: "03", title: "Replay", body: "Replay every failing order. If it fails again, the dependence is confirmed." },
   { n: "04", title: "Stress", body: "Rerun the top-ranked tests under CPU load. Timing and concurrency show up." },
@@ -23,6 +26,7 @@ const METHOD = [
 export function LandingPage({ index }: { index: IndexData | null }) {
   const [hero, setHero] = useState<ScanReport | null>(null);
   const [ranker, setRanker] = useState<RankerCV | null>(null);
+  const [evalData, setEvalData] = useState<RankerEval | null>(null);
 
   const featured = useMemo(
     () => index?.projects.find((p) => p.mode === "active" && (p.confirmed_flaky || 0) > 0)?.name,
@@ -31,6 +35,7 @@ export function LandingPage({ index }: { index: IndexData | null }) {
 
   useEffect(() => {
     loadRanker().then(setRanker);
+    loadRankerEval().then(setEvalData);
   }, []);
 
   useEffect(() => {
@@ -42,10 +47,15 @@ export function LandingPage({ index }: { index: IndexData | null }) {
     return <div className="shell missing mono">Loading committed scan reports…</div>;
   }
 
-  const hybrid = ranker?.models?.hybrid?.all;
+  const selectedKey = evalData?.selected || ranker?.selected || "hybrid";
+  const selected = ranker?.models?.[selectedKey]?.all || ranker?.models?.hybrid?.all || ranker?.models?.fusion?.all;
   const random = ranker?.models?.random?.all;
   const heur = ranker?.models?.heuristic?.all;
+  const prev = ranker?.models?.hybrid_v1?.all || ranker?.models?.hybrid?.all;
   const runLabels = hero?.runs?.map((r) => r.label) || [];
+  const ablation = evalData?.ablation || [];
+  const selectedCurve = ablation.find((a) => a.model === selectedKey)?.pr_curve
+    || ablation.find((a) => a.selected)?.pr_curve;
 
   return (
     <main>
@@ -131,44 +141,54 @@ export function LandingPage({ index }: { index: IndexData | null }) {
             rerun to find 80% of that project&apos;s known flaky tests, versus a random order.
           </p>
         </div>
-        {hybrid ? (
-          <div className="rank-grid">
-            <div className="bars">
-              {[
-                { name: "Random order", value: random?.frac_80?.[0], cls: "muted" },
-                { name: "Smell heuristic", value: heur?.frac_80?.[0], cls: "ok" },
-                { name: "Hybrid ranker", value: hybrid?.frac_80?.[0], cls: "" },
-              ].map((row) => (
-                <div className="bar-row" key={row.name}>
-                  <div style={{ display: "flex", justifyContent: "space-between" }}>
-                    <span className="label">{row.name}</span>
-                    <span className="mono">{row.value != null ? `${(row.value * 100).toFixed(1)}%` : "—"}</span>
+        {selected ? (
+          <>
+            <div className="rank-grid">
+              <div className="bars">
+                {[
+                  { name: "Random order", value: random?.frac_80?.[0], cls: "muted" },
+                  { name: "Smell heuristic", value: heur?.frac_80?.[0], cls: "ok" },
+                  { name: "Previous hybrid", value: prev?.frac_80?.[0], cls: "ok" },
+                  { name: `Selected (${selectedKey})`, value: selected?.frac_80?.[0], cls: "" },
+                ].map((row) => (
+                  <div className="bar-row" key={row.name}>
+                    <div style={{ display: "flex", justifyContent: "space-between" }}>
+                      <span className="label">{row.name}</span>
+                      <span className="mono">{row.value != null ? `${(row.value * 100).toFixed(1)}% suite @80%` : "—"}</span>
+                    </div>
+                    <div className="bar-track">
+                      <div
+                        className={`bar-fill ${row.cls}`}
+                        style={{ width: `${Math.min(100, (row.value || 0) * 100)}%`, transform: "scaleX(1)" }}
+                      />
+                    </div>
                   </div>
-                  <div className="bar-track">
-                    <div
-                      className={`bar-fill ${row.cls}`}
-                      style={{ width: `${Math.min(100, (row.value || 0) * 100)}%`, transform: "scaleX(1)" }}
-                    />
-                  </div>
-                </div>
-              ))}
-              <p className="mono" style={{ color: "var(--bone-dim)", fontSize: 12, lineHeight: 1.55 }}>
-                Hybrid total reruns to 80% vs random:{" "}
-                {hybrid.reruns_ratio_80
-                  ? `${(hybrid.reruns_ratio_80[0] * 100).toFixed(1)}% (${(hybrid.reruns_ratio_80[1] * 100).toFixed(1)}–${(hybrid.reruns_ratio_80[2] * 100).toFixed(1)}% CI)`
-                  : "—"}
-                . Source: <code>data/results/ranker_cv.json</code>, {hybrid.n_projects} projects with ≥1 known flaky test.
-              </p>
+                ))}
+                <p className="mono" style={{ color: "var(--bone-dim)", fontSize: 12, lineHeight: 1.55 }}>
+                  Selected reruns vs random @80%:{" "}
+                  {selected.reruns_ratio_80
+                    ? `${selected.reruns_ratio_80[0].toFixed(3)}× [${selected.reruns_ratio_80[1].toFixed(3)}, ${selected.reruns_ratio_80[2].toFixed(3)}]`
+                    : "—"}
+                  . {selected.n_projects} projects · <code>data/results/ranker_cv.json</code>
+                </p>
+              </div>
+              <div className="method-card">
+                <div className="label">selected model</div>
+                <h3 className="display" style={{ fontSize: 42 }}>{selectedKey}</h3>
+                <p>
+                  Project-grouped CV. Ablation includes tuned LightGBM/XGBoost, code char-ngrams,
+                  optional frozen embeddings, and the previous hybrid. The shipped artifact is whichever
+                  wins on frac@80% — if a fancier arm loses, we say so and keep the best.
+                </p>
+              </div>
             </div>
-            <div className="method-card">
-              <div className="label">selected model</div>
-              <h3 className="display" style={{ fontSize: 42 }}>{ranker?.selected || "hybrid"}</h3>
-              <p>
-                LightGBM on 37 static features blended with TF-IDF + logistic regression over test
-                tokens. Trained on IDoFT; end-to-end scans use a holdout model that never saw those repos.
-              </p>
-            </div>
-          </div>
+            {ablation.length > 0 && (
+              <div className="rank-grid" style={{ marginTop: 36 }}>
+                <AblationBars rows={ablation} />
+                <PRCurve curve={selectedCurve} title={`PR curve · ${selectedKey}`} />
+              </div>
+            )}
+          </>
         ) : (
           <p className="mono" style={{ color: "var(--bone-dim)" }}>Ranking metrics not exported yet.</p>
         )}

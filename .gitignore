@@ -63,6 +63,7 @@ data/raw/*.json
 *.h5
 *.pt
 *.onnx
+*.memmap
 !data/models/.gitkeep
 !jitter/assets/ranker.joblib
 !data/models/ranker_e2e_holdout.joblib
@@ -70,6 +71,11 @@ data/raw/*.json
 !data/processed/idoft_projects.csv
 !results/scans/*.log
 .jitter/
+
+# Regenerable large intermediates (enrich_idoft_sources / embed_code)
+data/processed/idoft_sources.csv.gz
+data/processed/*_embeddings.f16.memmap
+data/processed/*_embeddings.index.json
 
 # Database
 *.db

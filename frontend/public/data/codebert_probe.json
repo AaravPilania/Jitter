@@ -1,0 +1,62 @@
+{
+  "model": "microsoft/codebert-base",
+  "sample_size": 8000,
+  "n_flaky_in_sample": 3822,
+  "folds": [
+    {
+      "fold": 0,
+      "n": 1599,
+      "flaky": 764,
+      "prevalence": 0.47779862414008756,
+      "codebert_pr_auc": 0.562926417814026,
+      "codebert_roc_auc": 0.6431639339122802,
+      "heuristic_pr_auc": 0.5012762163561383,
+      "heuristic_roc_auc": 0.5426043201555004
+    },
+    {
+      "fold": 1,
+      "n": 1601,
+      "flaky": 764,
+      "prevalence": 0.4772017489069332,
+      "codebert_pr_auc": 0.5988753551236754,
+      "codebert_roc_auc": 0.624373698136576,
+      "heuristic_pr_auc": 0.560563299786359,
+      "heuristic_roc_auc": 0.6274184165587645
+    },
+    {
+      "fold": 2,
+      "n": 1599,
+      "flaky": 764,
+      "prevalence": 0.47779862414008756,
+      "codebert_pr_auc": 0.6349615012805528,
+      "codebert_roc_auc": 0.6387802928175064,
+      "heuristic_pr_auc": 0.592845738527321,
+      "heuristic_roc_auc": 0.62219174217011
+    },
+    {
+      "fold": 3,
+      "n": 1599,
+      "flaky": 764,
+      "prevalence": 0.47779862414008756,
+      "codebert_pr_auc": 0.6587102560770449,
+      "codebert_roc_auc": 0.6854672853246386,
+      "heuristic_pr_auc": 0.6031678755433804,
+      "heuristic_roc_auc": 0.6419953287142992
+    },
+    {
+      "fold": 4,
+      "n": 1602,
+      "flaky": 766,
+      "prevalence": 0.4781523096129838,
+      "codebert_pr_auc": 0.6177189704286354,
+      "codebert_roc_auc": 0.6649421589815983,
+      "heuristic_pr_auc": 0.5338153676985021,
+      "heuristic_roc_auc": 0.5398851612177845
+    }
+  ],
+  "mean_codebert_pr_auc": 0.6146385001447869,
+  "mean_codebert_roc_auc": 0.6513454738345199,
+  "mean_heuristic_pr_auc": 0.5583336995823401,
+  "mean_prevalence": 0.4777499861880359,
+  "note": "Grouped CV on a stratified 8k sample. Headline suite-ranking metrics are in ranker_cv.json."
+}
