@@ -5,7 +5,11 @@ Every number below is produced by a script in this repository. Re-run the chain 
 ```bash
 python scripts/download_datasets.py          # data/raw/ + MANIFEST.json
 python scripts/build_idoft_dataset.py        # data/processed/idoft_*.csv*
-python scripts/train_ranker.py               # data/results/ranker_cv.json + jitter/assets/ranker.joblib
+python scripts/enrich_idoft_sources.py       # optional: test source for n-grams / CodeBERT
+python scripts/embed_code.py --sample 8000 --model microsoft/codebert-base   # optional CodeBERT probe
+python scripts/train_ranker.py --optuna-trials 16
+python scripts/eval_ranker.py                # data/results/ranker_eval.json
+python scripts/eval_codebert_probe.py        # optional sample probe
 python scripts/run_idoft_e2e.py              # results/scans/*.json
 python scripts/export_frontend_data.py       # frontend/public/data/*
 ```
@@ -22,40 +26,67 @@ Source: [TestingResearchIllinois/idoft](https://github.com/TestingResearchIllino
 | Tests discovered | 253,391 |
 | IDoFT labels matched to source | 3,817 / 4,354 (87.7%) |
 | Matched flaky tests in the training table | 3,822 |
-| Features per test | 37 static + token string |
+| Features per test | 37 static (+ 36 within-project relative ranks) + tokens + source |
 
 By language (matched flaky / discovered): Python 1,226 / 28,618 · Java 2,596 / 224,773.
 
 Provenance digests: `data/raw/MANIFEST.json`. Per-project match status: `data/processed/idoft_projects.csv`.
 
-## Ranking model (grouped CV)
+## Ranking model upgrade (grouped CV)
 
-Script: `scripts/train_ranker.py`. Splitter: `StratifiedGroupKFold(groups=project, n_splits=5)`. Models compared: uniform random, static-smell heuristic, LightGBM on the 37 features, TF-IDF + logistic regression on tokens, and a per-project rank blend (`hybrid`).
+Scripts: `scripts/train_ranker.py`, `scripts/eval_ranker.py`. Splitter: `StratifiedGroupKFold(groups=project, n_splits=5)`. Optuna tunes LightGBM and XGBoost on a 60k stratified subsample (16 trials, inner 3-fold grouped CV), then outer evaluation is on the full table. Selection criterion: lowest mean `frac_80`, then `reruns_ratio_80`.
 
-**Headline metric:** within each held-out project that has ≥1 known flaky test, the fraction of the suite that must be inspected in ranked order to reach 50% / 80% of that project's known flaky tests, versus the exact expectation for a random order. 95% CIs are bootstrap percentiles over projects (2,000 resamples).
+**Headline metric:** within each held-out project that has ≥1 known flaky test, the fraction of the suite that must be inspected in ranked order to reach 80% of that project's known flaky tests, versus the exact expectation for a random order. 95% CIs are bootstrap percentiles over projects (2,000 resamples). Source JSON: `data/results/ranker_cv.json` / `ranker_eval.json`.
 
-### All languages (423 projects with ≥1 known flaky)
+### Ablation (423 projects with ≥1 known flaky)
 
-| Model | Mean frac to 50% | Mean frac to 80% | Total-reruns ratio vs random @80% (95% CI) | Per-project AP |
+| Model | Frac suite @80% (95% CI) | Reruns vs random @80% | Per-project AP | Pooled PR-AUC | Pooled ROC-AUC |
+|---|---|---|---|---|---|
+| Random | 0.668 [0.643, 0.690] | 0.980 [0.910, 1.043] | 0.171 | 0.015 | 0.500 |
+| Smell heuristic | 0.544 [0.515, 0.570] | 0.732 [0.605, 0.876] | 0.224 | 0.021 | 0.593 |
+| Previous hybrid (`hybrid_v1`) | 0.527 [0.500, 0.553] | 0.747 [0.662, 0.833] | 0.221 | 0.021 | 0.554 |
+| TF-IDF + LR | 0.569 [0.542, 0.595] | 0.828 [0.722, 0.933] | 0.208 | 0.022 | 0.593 |
+| Code char-ngrams (3–5) + LR | 0.550 [0.522, 0.577] | 0.807 [0.690, 0.919] | 0.226 | 0.030 | 0.631 |
+| LightGBM tuned + relative feats | 0.516 [0.488, 0.545] | 0.738 [0.627, 0.841] | 0.225 | 0.080 | 0.754 |
+| Fusion (LGBM+text+ngrams) | 0.505 [0.478, 0.534] | 0.722 [0.609, 0.830] | 0.229 | 0.022 | 0.575 |
+| **XGBoost tuned + relative feats (selected)** | **0.500 [0.473, 0.527]** | **0.693 [0.601, 0.781]** | **0.244** | **0.080** | **0.789** |
+
+Versus the previously shipped hybrid (0.747× / 52.5% suite): tuned XGBoost reaches **0.693×** random reruns and **50.0%** of the suite to find 80% of known flaky tests. Compute for this train run: **933s** on a 4-vCPU CPU host.
+
+### By language (`xgb_tuned`)
+
+| Language | Projects | Frac to 80% | Random frac to 80% | Reruns ratio @80% (95% CI) |
 |---|---|---|---|---|
-| Random | 0.468 | 0.668 | 0.980 [0.912, 1.047] | 0.171 |
-| Smell heuristic | 0.395 | 0.546 | 0.724 [0.603, 0.838] | 0.230 |
-| LightGBM | 0.401 | 0.529 | 0.759 | 0.229 |
-| TF-IDF + LR | 0.406 | 0.569 | 0.828 | 0.208 |
-| **Hybrid (selected)** | **0.380** [0.356, 0.404] | **0.525** [0.498, 0.553] | **0.747 [0.662, 0.827]** | **0.224** [0.198, 0.250] |
+| Python | 283 | 0.522 | 0.658 | 0.737 [0.642, 0.835] |
+| Java | 140 | 0.449 | 0.674 | 0.689 [0.594, 0.784] |
 
-Reading the headline: across projects, the hybrid order needs about **75% of the reruns a random order would need** to surface 80% of known flaky tests (bootstrap CI 66–83%).
+### Root-cause classifier (static → coarse IDoFT category)
 
-### By language (hybrid)
+Grouped CV on the 3,821 flaky tests that carry an IDoFT category. Predicts `{order-dependent, non-deterministic, non-idempotent, timing, unordered, other}` from static features only.
 
-| Language | Projects | Frac to 80% (mean) | Random frac to 80% | Reruns ratio @80% |
-|---|---|---|---|---|
-| Python | 283 | 0.541 | 0.658 | 0.707 [0.636, 0.786] |
-| Java | 140 | 0.517 | 0.674 | 0.751 [0.660, 0.845] |
+| Metric | Value |
+|---|---|
+| Accuracy | 0.611 ± 0.060 |
+| Macro-F1 | 0.162 ± 0.032 |
 
-Pooled fold PR-AUC stays near prevalence (hybrid ≈ 0.021, prevalence ≈ 0.015). That is expected for this positive-unlabelled, cross-project setting and is **not** the headline — prioritisation within a project is.
+Macro-F1 is weak (classes are heavily skewed toward order-dependent). Active evidence in `jitter scan` remains the primary cause labeler; this classifier is an ablation on static cues alone.
 
-Artifact used by `jitter scan` by default: `jitter/assets/ranker.joblib` (trained on all IDoFT projects). End-to-end scans in `results/scans/` use `data/models/ranker_e2e_holdout.joblib`, trained with those scan targets held out, so their prioritisation numbers are out-of-sample.
+### CodeBERT / neural embeddings
+
+Full CodeBERT over 253k tests is not CPU-feasible here (~4 seq/s ≈ 18h). We ship:
+
+1. **Code char-ngrams** as the full-data code representation (table above). They did **not** beat tuned XGBoost on frac@80% / reruns ratio.
+2. **Flakify-style frozen CodeBERT probe** (`scripts/embed_code.py --model microsoft/codebert-base --sample 8000` → `scripts/eval_codebert_probe.py`):
+
+| | Mean PR-AUC | Mean ROC-AUC |
+|---|---|---|
+| Frozen CodeBERT + LR (8k stratified sample, grouped CV) | 0.615 | 0.651 |
+| Smell heuristic on the same rows | 0.558 | 0.595 |
+| Sample prevalence (balanced by construction) | 0.478 | — |
+
+Source: `data/results/codebert_probe.json`. This probe is **not** the headline suite-ranking metric; embeddings help vs heuristic on the sample, but the full-data ranking winner remains **xgb_tuned**.
+
+Artifact used by `jitter scan`: `jitter/assets/ranker.joblib` (**xgb_tuned**). Holdout for e2e targets: `data/models/ranker_e2e_holdout.joblib`. Model card: `docs/MODEL_CARD.md`.
 
 ## Active detection on real IDoFT projects
 
@@ -105,8 +136,9 @@ Confirms three planted flakes with the right causes: `test_a_victim` (OD-victim)
 
 ## What is still weak / missing
 
-- Cross-project PR-AUC remains near prevalence; do not cite it as a detection score.
+- Cross-project PR-AUC (0.080 for xgb_tuned) is better than prevalence (0.015) but still not a detection score — cite within-project frac/reruns.
+- Coarse category classifier macro-F1 (0.16) is weak; active evidence remains the cause of record.
+- Full-corpus CodeBERT ranking was not CPU-feasible; sample probe helps vs heuristic but did not displace xgb_tuned.
 - `marine-api` ran clean under our seed budget — IDoFT still lists 12 known flakes there.
 - Gradle method-level ordering is not validated end-to-end.
 - Loopback `netem` stress needs the `sch_netem` kernel module.
-- CodeBERT / UniXcoder fusion was not run in this revision.

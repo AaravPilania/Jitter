@@ -101,9 +101,29 @@ async function getJson<T>(path: string): Promise<T | null> {
   }
 }
 
+export type RankerEval = {
+  generated_at?: string;
+  selected?: string;
+  compute_seconds?: number;
+  ablation?: Array<{
+    model: string;
+    selected?: boolean;
+    frac_80?: number[];
+    rand_frac_80?: number;
+    reruns_ratio_80?: number[];
+    ap?: number[];
+    pooled_pr_auc?: number[];
+    pooled_roc_auc?: number[];
+    pr_curve?: { recall: number[]; precision: number[]; ap: number; prevalence: number };
+  }>;
+  category_classifier?: Record<string, unknown>;
+  baseline_comparison?: Record<string, unknown>;
+};
+
 export const loadIndex = () => getJson<IndexData>("/data/index.json");
 export const loadScan = (name: string) => getJson<ScanReport>(`/data/${name}.json`);
 export const loadRanker = () => getJson<RankerCV>("/data/ranker_cv.json");
+export const loadRankerEval = () => getJson<RankerEval>("/data/ranker_eval.json");
 
 export function fmt(n: number | undefined | null, digits = 0) {
   if (n == null || Number.isNaN(n)) return "—";

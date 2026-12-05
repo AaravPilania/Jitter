@@ -11,6 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "results" / "scans"
 RANK = ROOT / "data" / "results" / "ranker_cv.json"
+EVAL = ROOT / "data" / "results" / "ranker_eval.json"
+PROBE = ROOT / "data" / "results" / "codebert_probe.json"
 OUT = ROOT / "frontend" / "public" / "data"
 
 # Prefer these for the landing flip-matrix (active scans with confirmed flaky tests).
@@ -77,8 +79,9 @@ def main():
         },
     }
     (OUT / "index.json").write_text(json.dumps(index, indent=2))
-    if RANK.exists():
-        shutil.copy2(RANK, OUT / "ranker_cv.json")
+    for src in (RANK, EVAL, PROBE):
+        if src.exists():
+            shutil.copy2(src, OUT / src.name)
     print(f"exported {len(projects)} scans → {OUT}")
 
 
