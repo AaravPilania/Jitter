@@ -1,0 +1,4254 @@
+{
+  "jitter_version": "0.3.0",
+  "generated_at": "2026-12-05T15:52:40.413313+00:00",
+  "repo": {
+    "url": "https://github.com/json-iterator/java",
+    "sha": "6925cf4c19d313504b416f58a349a36bf563e0e1",
+    "build": "maven",
+    "language": "java"
+  },
+  "host": {
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "cpus": 4,
+    "python": "3.12.3"
+  },
+  "model": "hybrid ranker (LightGBM on static features + TF-IDF vocabulary LR), trained on IDoFT excluding the 16 end-to-end projects",
+  "n_tests_static": 385,
+  "mode": "active",
+  "known_flaky": {
+    "source": "idoft",
+    "n": 27
+  },
+  "setup": {
+    "summary": "mvn install -DskipTests ok in 2s; JUnit 4 method-level ordering via JitterJUnit4Runner (346 tests in 53 classes, listed by one surefire run)",
+    "seconds": 8.4
+  },
+  "n_tests_executed": 346,
+  "suite_seconds_original_order": 0.52,
+  "test_executions_total": 4353,
+  "flaky_tests": [
+    {
+      "test_id": "com.jsoniter.extra.TestNamingStrategy.test",
+      "rank": 12,
+      "risk": 0.9154,
+      "cause": "non-idempotent",
+      "kind": "NIO",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 0 failed / 5 runs",
+        "shuffled: 0 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes on first execution, fails when re-executed in the same session"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 5,
+          "failed": 0
+        },
+        "shuffled": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": null,
+      "found_by": "targeted",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          40,
+          "p"
+        ],
+        [
+          40,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.jsoniter.TestBoolean.test_streaming",
+      "rank": 35,
+      "risk": 0.7865,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          22,
+          "p"
+        ],
+        [
+          40,
+          "f"
+        ],
+        [
+          40,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.jsoniter.TestIO.test_unread_byte",
+      "rank": 54,
+      "risk": 0.7396,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          26,
+          "p"
+        ],
+        [
+          40,
+          "f"
+        ],
+        [
+          40,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.jsoniter.TestIO.test_read_bytes",
+      "rank": 68,
+      "risk": 0.7214,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          24,
+          "p"
+        ],
+        [
+          40,
+          "f"
+        ],
+        [
+          40,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.jsoniter.TestIO.test_read_byte",
+      "rank": 77,
+      "risk": 0.7031,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          25,
+          "p"
+        ],
+        [
+          40,
+          "f"
+        ],
+        [
+          40,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.jsoniter.output.TestObject.test_omit_selft_defined",
+      "rank": 80,
+      "risk": 0.6836,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 1 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "fails in the original order, passes in isolation and in other orders"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "f"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          37,
+          "p"
+        ],
+        [
+          40,
+          "f"
+        ],
+        [
+          40,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.jsoniter.IterImplForStreamingTest.testLoadMore",
+      "rank": 109,
+      "risk": 0.6198,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          21,
+          "p"
+        ],
+        [
+          40,
+          "f"
+        ],
+        [
+          40,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.jsoniter.output.TestObject.test_omit_default",
+      "rank": 118,
+      "risk": 0.6003,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 1 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "fails in the original order, passes in isolation and in other orders"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "ID",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "f"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          38,
+          "p"
+        ],
+        [
+          40,
+          "p"
+        ],
+        [
+          40,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.jsoniter.TestSkip.test_skip_string_streaming",
+      "rank": 140,
+      "risk": 0.5677,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          30,
+          "p"
+        ],
+        [
+          40,
+          "f"
+        ],
+        [
+          40,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.jsoniter.TestString.test_string_across_buffer",
+      "rank": 186,
+      "risk": 0.4961,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          33,
+          "p"
+        ],
+        [
+          40,
+          "f"
+        ],
+        [
+          40,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.jsoniter.TestReadAny.test_read_any_in_streaming",
+      "rank": 228,
+      "risk": 0.4284,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          29,
+          "p"
+        ],
+        [
+          40,
+          "f"
+        ],
+        [
+          40,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.jsoniter.TestObject.test_inheritance",
+      "rank": 246,
+      "risk": 0.3945,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          28,
+          "p"
+        ],
+        [
+          40,
+          "f"
+        ],
+        [
+          40,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.jsoniter.TestMap.test_MapKeyCodec",
+      "rank": 253,
+      "risk": 0.3867,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 1 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "fails in the original order, passes in isolation and in other orders"
+      ],
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "f"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          27,
+          "p"
+        ],
+        [
+          40,
+          "f"
+        ],
+        [
+          40,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.jsoniter.output.TestObject.test_transient_field_getter",
+      "rank": 258,
+      "risk": 0.3828,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 1 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "fails in the original order, passes in isolation and in other orders"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "f"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          39,
+          "p"
+        ],
+        [
+          40,
+          "f"
+        ],
+        [
+          40,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.jsoniter.TestString.test_long_string_in_streaming",
+      "rank": 260,
+      "risk": 0.3802,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          35,
+          "p"
+        ],
+        [
+          40,
+          "f"
+        ],
+        [
+          40,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.jsoniter.TestString.test_utf8",
+      "rank": 269,
+      "risk": 0.3698,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          31,
+          "p"
+        ],
+        [
+          40,
+          "f"
+        ],
+        [
+          40,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.jsoniter.TestString.test_unicode_escape",
+      "rank": 286,
+      "risk": 0.3503,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          32,
+          "p"
+        ],
+        [
+          40,
+          "f"
+        ],
+        [
+          40,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.jsoniter.TestString.test_normal_escape",
+      "rank": 299,
+      "risk": 0.3359,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          34,
+          "p"
+        ],
+        [
+          40,
+          "f"
+        ],
+        [
+          40,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.jsoniter.output.TestFloat.test_infinity",
+      "rank": 302,
+      "risk": 0.3294,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 1 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "fails in the original order, passes in isolation and in other orders"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": null,
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "f"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          36,
+          "p"
+        ],
+        [
+          40,
+          "p"
+        ],
+        [
+          40,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.jsoniter.TestFloat.test_streaming",
+      "rank": 375,
+      "risk": 0.1263,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          23,
+          "p"
+        ],
+        [
+          40,
+          "f"
+        ],
+        [
+          40,
+          "f"
+        ]
+      ]
+    }
+  ],
+  "consistently_failing": [],
+  "cause_counts": {
+    "non-idempotent": 1,
+    "order-dependent": 19
+  },
+  "prioritisation": {
+    "n_ranked_executed_tests": 346,
+    "suite_test_seconds": 0.59,
+    "known_flaky": {
+      "n": 26,
+      "reach_50pct": {
+        "ranked_tests": 135,
+        "random_expected_tests": 167.1,
+        "ranked_seconds": 0.26,
+        "random_expected_seconds": 0.29
+      },
+      "reach_80pct": {
+        "ranked_tests": 252,
+        "random_expected_tests": 269.9,
+        "ranked_seconds": 0.49,
+        "random_expected_seconds": 0.46
+      },
+      "reach_100pct": {
+        "ranked_tests": 341,
+        "random_expected_tests": 334.1,
+        "ranked_seconds": 0.59,
+        "random_expected_seconds": 0.57
+      }
+    },
+    "confirmed_flaky": {
+      "n": 20,
+      "reach_50pct": {
+        "ranked_tests": 178,
+        "random_expected_tests": 165.2,
+        "ranked_seconds": 0.32,
+        "random_expected_seconds": 0.28
+      },
+      "reach_80pct": {
+        "ranked_tests": 257,
+        "random_expected_tests": 264.4,
+        "ranked_seconds": 0.49,
+        "random_expected_seconds": 0.45
+      },
+      "reach_100pct": {
+        "ranked_tests": 341,
+        "random_expected_tests": 330.5,
+        "ranked_seconds": 0.59,
+        "random_expected_seconds": 0.57
+      }
+    }
+  },
+  "runtime_seconds": 24.2,
+  "stress_skipped": [
+    "net: tc netem unavailable (needs tc, passwordless sudo and the sch_netem kernel module)"
+  ],
+  "runs": [
+    {
+      "label": "original",
+      "order": "original",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.522,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 346,
+      "n_failed": 5
+    },
+    {
+      "label": "reverse",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": "reverse",
+      "wall_seconds": 0.499,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 346,
+      "n_failed": 15
+    },
+    {
+      "label": "shuffle-1",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 1,
+      "wall_seconds": 0.579,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 346,
+      "n_failed": 18
+    },
+    {
+      "label": "shuffle-2",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 2,
+      "wall_seconds": 0.569,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 346,
+      "n_failed": 5
+    },
+    {
+      "label": "shuffle-3",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 3,
+      "wall_seconds": 0.564,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 346,
+      "n_failed": 17
+    },
+    {
+      "label": "shuffle-4",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 4,
+      "wall_seconds": 0.528,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 346,
+      "n_failed": 18
+    },
+    {
+      "label": "replay-reverse",
+      "order": "replay",
+      "stress": "none",
+      "seed": "reverse",
+      "wall_seconds": 0.534,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 346,
+      "n_failed": 15
+    },
+    {
+      "label": "replay-1",
+      "order": "replay",
+      "stress": "none",
+      "seed": 1,
+      "wall_seconds": 0.559,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 346,
+      "n_failed": 18
+    },
+    {
+      "label": "replay-2",
+      "order": "replay",
+      "stress": "none",
+      "seed": 2,
+      "wall_seconds": 0.563,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 346,
+      "n_failed": 5
+    },
+    {
+      "label": "replay-3",
+      "order": "replay",
+      "stress": "none",
+      "seed": 3,
+      "wall_seconds": 0.486,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 346,
+      "n_failed": 17
+    },
+    {
+      "label": "replay-4",
+      "order": "replay",
+      "stress": "none",
+      "seed": 4,
+      "wall_seconds": 0.535,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 346,
+      "n_failed": 18
+    },
+    {
+      "label": "targeted-1",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.259,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 44,
+      "n_failed": 17
+    },
+    {
+      "label": "targeted-2",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.28,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 44,
+      "n_failed": 17
+    },
+    {
+      "label": "targeted-3",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.25,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 44,
+      "n_failed": 17
+    },
+    {
+      "label": "targeted-4",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.265,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 44,
+      "n_failed": 17
+    },
+    {
+      "label": "targeted-5",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.304,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 44,
+      "n_failed": 17
+    },
+    {
+      "label": "targeted+cpu-1",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 0.518,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 44,
+      "n_failed": 17
+    },
+    {
+      "label": "targeted+cpu-2",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 0.525,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 44,
+      "n_failed": 17
+    },
+    {
+      "label": "targeted+cpu-3",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 0.612,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 44,
+      "n_failed": 17
+    },
+    {
+      "label": "targeted+cpu-4",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 0.558,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 44,
+      "n_failed": 17
+    },
+    {
+      "label": "targeted+cpu-5",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 0.602,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 44,
+      "n_failed": 17
+    },
+    {
+      "label": "isolated-com.jsoniter.IterImplForStreamingTest.testLoadMore",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.121,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.jsoniter.TestBoolean.test_streaming",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.107,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.jsoniter.TestFloat.test_streaming",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.103,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.jsoniter.TestIO.test_read_bytes",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.106,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.jsoniter.TestIO.test_read_byte",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.099,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.jsoniter.TestIO.test_unread_byte",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.116,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.jsoniter.TestMap.test_MapKeyCodec",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.111,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.jsoniter.TestObject.test_inheritance",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.091,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.jsoniter.TestReadAny.test_read_any_in_streaming",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.134,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.jsoniter.TestSkip.test_skip_string_streaming",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.131,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.jsoniter.TestString.test_utf8",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.12,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.jsoniter.TestString.test_unicode_escape",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.15,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.jsoniter.TestString.test_string_across_buffer",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.277,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.jsoniter.TestString.test_normal_escape",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.259,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.jsoniter.TestString.test_long_string_in_streaming",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.134,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.jsoniter.output.TestFloat.test_infinity",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.209,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.jsoniter.output.TestObject.test_omit_selft_defined",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.367,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.jsoniter.output.TestObject.test_omit_default",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.359,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.jsoniter.output.TestObject.test_transient_field_getter",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.218,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "repeat-in-session",
+      "order": "repeat-in-session",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.565,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 88,
+      "n_failed": 35
+    }
+  ],
+  "ranking": [
+    {
+      "test_id": "com.jsoniter.output.TestGson.test_setFieldNamingStrategy",
+      "file": "src/test/java/com/jsoniter/output/TestGson.java",
+      "rank": 1,
+      "risk": 0.9948,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestGson.test_disableHtmlEscaping_off",
+      "file": "src/test/java/com/jsoniter/output/TestGson.java",
+      "rank": 2,
+      "risk": 0.9766,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestGson.test_setFieldNamingStrategy",
+      "file": "src/test/java/com/jsoniter/TestGson.java",
+      "rank": 3,
+      "risk": 0.974,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestGson.test_setFieldNamingPolicy",
+      "file": "src/test/java/com/jsoniter/output/TestGson.java",
+      "rank": 4,
+      "risk": 0.9688,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestGson.test_disableHtmlEscaping_on",
+      "file": "src/test/java/com/jsoniter/output/TestGson.java",
+      "rank": 5,
+      "risk": 0.9648,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestGson.test_excludeFieldsWithoutExposeAnnotation",
+      "file": "src/test/java/com/jsoniter/output/TestGson.java",
+      "rank": 6,
+      "risk": 0.9557,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestGson.test_surrogate",
+      "file": "src/test/java/com/jsoniter/output/TestGson.java",
+      "rank": 7,
+      "risk": 0.9531,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestGson.test_Expose",
+      "file": "src/test/java/com/jsoniter/output/TestGson.java",
+      "rank": 8,
+      "risk": 0.9505,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestGson.test_setVersion",
+      "file": "src/test/java/com/jsoniter/output/TestGson.java",
+      "rank": 9,
+      "risk": 0.9401,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestGson.test_setFieldNamingPolicy",
+      "file": "src/test/java/com/jsoniter/TestGson.java",
+      "rank": 10,
+      "risk": 0.9375,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestGson.test_getter_should_be_ignored",
+      "file": "src/test/java/com/jsoniter/output/TestGson.java",
+      "rank": 11,
+      "risk": 0.9375,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.extra.TestNamingStrategy.test",
+      "file": "src/test/java/com/jsoniter/extra/TestNamingStrategy.java",
+      "rank": 12,
+      "risk": 0.9154,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestGson.test_setDateFormat_with_format",
+      "file": "src/test/java/com/jsoniter/output/TestGson.java",
+      "rank": 13,
+      "risk": 0.9115,
+      "static_signals": [
+        "env_global"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestGson.test_serializeNulls",
+      "file": "src/test/java/com/jsoniter/output/TestGson.java",
+      "rank": 14,
+      "risk": 0.8854,
+      "static_signals": [],
+      "known_flaky": "ID"
+    },
+    {
+      "test_id": "com.jsoniter.TestGson.test_setDateFormat_format",
+      "file": "src/test/java/com/jsoniter/TestGson.java",
+      "rank": 15,
+      "risk": 0.8789,
+      "static_signals": [
+        "env_global"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestCustomizeType.test_customize_through_extension",
+      "file": "src/test/java/com/jsoniter/TestCustomizeType.java",
+      "rank": 16,
+      "risk": 0.8789,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestCustomizeType.test_customize_impl",
+      "file": "src/test/java/com/jsoniter/TestCustomizeType.java",
+      "rank": 17,
+      "risk": 0.8776,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestSpiTypeEncoder.test_TypeEncoder",
+      "file": "src/test/java/com/jsoniter/output/TestSpiTypeEncoder.java",
+      "rank": 18,
+      "risk": 0.8698,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestGson.test_setDateFormat_with_style",
+      "file": "src/test/java/com/jsoniter/output/TestGson.java",
+      "rank": 19,
+      "risk": 0.8568,
+      "static_signals": [
+        "env_global"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestGson.test_bool_as_string",
+      "file": "src/test/java/com/jsoniter/TestGson.java",
+      "rank": 20,
+      "risk": 0.8516,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestArray.test_iterator",
+      "file": "src/test/java/com/jsoniter/TestArray.java",
+      "rank": 21,
+      "risk": 0.849,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestGson.test_int_as_string",
+      "file": "src/test/java/com/jsoniter/TestGson.java",
+      "rank": 22,
+      "risk": 0.8451,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestSlice.test_equals",
+      "file": "src/test/java/com/jsoniter/TestSlice.java",
+      "rank": 23,
+      "risk": 0.8385,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestAnnotation.test_inherited_setter_is_not_duplicate",
+      "file": "src/test/java/com/jsoniter/TestAnnotation.java",
+      "rank": 24,
+      "risk": 0.8359,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestObject.test_iterator",
+      "file": "src/test/java/com/jsoniter/TestObject.java",
+      "rank": 25,
+      "risk": 0.8346,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestGson.test_Expose",
+      "file": "src/test/java/com/jsoniter/TestGson.java",
+      "rank": 26,
+      "risk": 0.8333,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestReadAny.test_read_any",
+      "file": "src/test/java/com/jsoniter/TestReadAny.java",
+      "rank": 27,
+      "risk": 0.8281,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestGson.test_null_as_int",
+      "file": "src/test/java/com/jsoniter/TestGson.java",
+      "rank": 28,
+      "risk": 0.8099,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestObject.test_indention",
+      "file": "src/test/java/com/jsoniter/output/TestObject.java",
+      "rank": 29,
+      "risk": 0.8086,
+      "static_signals": [],
+      "known_flaky": "ID"
+    },
+    {
+      "test_id": "com.jsoniter.TestReadAny.test_bind_to_any",
+      "file": "src/test/java/com/jsoniter/TestReadAny.java",
+      "rank": 30,
+      "risk": 0.8021,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestGson.test_setVersion",
+      "file": "src/test/java/com/jsoniter/TestGson.java",
+      "rank": 31,
+      "risk": 0.7995,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestSpiTypeDecoder.test_direct",
+      "file": "src/test/java/com/jsoniter/TestSpiTypeDecoder.java",
+      "rank": 32,
+      "risk": 0.7982,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestObject.test_object_creation",
+      "file": "src/test/java/com/jsoniter/TestObject.java",
+      "rank": 33,
+      "risk": 0.793,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.any.TestArray.test_fill_partial_then_iterate",
+      "file": "src/test/java/com/jsoniter/any/TestArray.java",
+      "rank": 34,
+      "risk": 0.7904,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestBoolean.test_streaming",
+      "file": "src/test/java/com/jsoniter/TestBoolean.java",
+      "rank": 35,
+      "risk": 0.7865,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "com.jsoniter.TestAnnotationJsonObject.test_unknown_properties_blacklist",
+      "file": "src/test/java/com/jsoniter/TestAnnotationJsonObject.java",
+      "rank": 36,
+      "risk": 0.7852,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestGson.test_null_as_boolean",
+      "file": "src/test/java/com/jsoniter/TestGson.java",
+      "rank": 37,
+      "risk": 0.7839,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestAnnotationJsonUnwrapper.test_unwrapper",
+      "file": "src/test/java/com/jsoniter/output/TestAnnotationJsonUnwrapper.java",
+      "rank": 38,
+      "risk": 0.7721,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestDemo.test_iterator_api_and_bind",
+      "file": "src/test/java/com/jsoniter/TestDemo.java",
+      "rank": 39,
+      "risk": 0.7669,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestGson.test_null_as_long",
+      "file": "src/test/java/com/jsoniter/TestGson.java",
+      "rank": 40,
+      "risk": 0.7643,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestGson.test_SerializedName_on_field",
+      "file": "src/test/java/com/jsoniter/output/TestGson.java",
+      "rank": 41,
+      "risk": 0.7643,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestGson.test_null_as_float",
+      "file": "src/test/java/com/jsoniter/TestGson.java",
+      "rank": 42,
+      "risk": 0.7604,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestGson.test_setPrettyPrinting",
+      "file": "src/test/java/com/jsoniter/output/TestGson.java",
+      "rank": 43,
+      "risk": 0.7578,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestAnnotationJsonCreator.test_ctor_and_setter_binding",
+      "file": "src/test/java/com/jsoniter/TestAnnotationJsonCreator.java",
+      "rank": 44,
+      "risk": 0.7565,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestAnnotationJsonWrapper.test_binding",
+      "file": "src/test/java/com/jsoniter/TestAnnotationJsonWrapper.java",
+      "rank": 45,
+      "risk": 0.7539,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestSpiTypeDecoder.test_as_field_type",
+      "file": "src/test/java/com/jsoniter/TestSpiTypeDecoder.java",
+      "rank": 46,
+      "risk": 0.7526,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestReadAny.test_read_int_array",
+      "file": "src/test/java/com/jsoniter/TestReadAny.java",
+      "rank": 47,
+      "risk": 0.75,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestStreamBuffer.test_write_bytes",
+      "file": "src/test/java/com/jsoniter/output/TestStreamBuffer.java",
+      "rank": 48,
+      "risk": 0.75,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestObject.test_enum",
+      "file": "src/test/java/com/jsoniter/output/TestObject.java",
+      "rank": 49,
+      "risk": 0.7461,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestAnnotationJsonCreator.test_ctor",
+      "file": "src/test/java/com/jsoniter/TestAnnotationJsonCreator.java",
+      "rank": 50,
+      "risk": 0.7422,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestStreamBuffer.test_write_int",
+      "file": "src/test/java/com/jsoniter/output/TestStreamBuffer.java",
+      "rank": 51,
+      "risk": 0.7409,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestArray.test_one_element",
+      "file": "src/test/java/com/jsoniter/TestArray.java",
+      "rank": 52,
+      "risk": 0.7409,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestAnnotation.test_single_param_setter",
+      "file": "src/test/java/com/jsoniter/TestAnnotation.java",
+      "rank": 53,
+      "risk": 0.7396,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestIO.test_unread_byte",
+      "file": "src/test/java/com/jsoniter/TestIO.java",
+      "rank": 54,
+      "risk": 0.7396,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "com.jsoniter.TestAnnotation.test_static_factory",
+      "file": "src/test/java/com/jsoniter/TestAnnotation.java",
+      "rank": 55,
+      "risk": 0.737,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestStreamBuffer.test_write_string",
+      "file": "src/test/java/com/jsoniter/output/TestStreamBuffer.java",
+      "rank": 56,
+      "risk": 0.737,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestAnnotationJsonIgnore.test_private_serialize",
+      "file": "src/test/java/com/jsoniter/output/TestAnnotationJsonIgnore.java",
+      "rank": 57,
+      "risk": 0.7357,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestDemo.test_iterator",
+      "file": "src/test/java/com/jsoniter/TestDemo.java",
+      "rank": 58,
+      "risk": 0.7331,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestStreamBuffer.test_write_long",
+      "file": "src/test/java/com/jsoniter/output/TestStreamBuffer.java",
+      "rank": 59,
+      "risk": 0.7331,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestString.test_escape_unicode",
+      "file": "src/test/java/com/jsoniter/output/TestString.java",
+      "rank": 60,
+      "risk": 0.7305,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestGson.test_null_as_double",
+      "file": "src/test/java/com/jsoniter/TestGson.java",
+      "rank": 61,
+      "risk": 0.7292,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.any.TestArray.test_get_from_nested",
+      "file": "src/test/java/com/jsoniter/any/TestArray.java",
+      "rank": 62,
+      "risk": 0.7292,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestAnnotationJsonWrapper.test_key_value",
+      "file": "src/test/java/com/jsoniter/TestAnnotationJsonWrapper.java",
+      "rank": 63,
+      "risk": 0.7266,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestReadAny.test_read_any_from_string",
+      "file": "src/test/java/com/jsoniter/TestReadAny.java",
+      "rank": 64,
+      "risk": 0.724,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestReadAny.test_read_float_as_int",
+      "file": "src/test/java/com/jsoniter/TestReadAny.java",
+      "rank": 65,
+      "risk": 0.7227,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestGson.test_addDeserializationExclusionStrategy",
+      "file": "src/test/java/com/jsoniter/TestGson.java",
+      "rank": 66,
+      "risk": 0.7227,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestObject.test_two_fields",
+      "file": "src/test/java/com/jsoniter/TestObject.java",
+      "rank": 67,
+      "risk": 0.7227,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestIO.test_read_bytes",
+      "file": "src/test/java/com/jsoniter/TestIO.java",
+      "rank": 68,
+      "risk": 0.7214,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "com.jsoniter.TestDemo.test_iterator_api",
+      "file": "src/test/java/com/jsoniter/TestDemo.java",
+      "rank": 69,
+      "risk": 0.7201,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestArray.test_empty_array",
+      "file": "src/test/java/com/jsoniter/TestArray.java",
+      "rank": 70,
+      "risk": 0.7174,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestAny.test_object",
+      "file": "src/test/java/com/jsoniter/output/TestAny.java",
+      "rank": 71,
+      "risk": 0.7174,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.example.myapplication.ExampleInstrumentedTest.useAppContext",
+      "file": "android-demo/src/androidTest/java/com/example/myapplication/ExampleInstrumentedTest.java",
+      "rank": 72,
+      "risk": 0.7161,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestAnnotationJsonWrapper.test_issue_104",
+      "file": "src/test/java/com/jsoniter/TestAnnotationJsonWrapper.java",
+      "rank": 73,
+      "risk": 0.7122,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestAnnotationJsonUnwrapper.test_unwrapper_with_map",
+      "file": "src/test/java/com/jsoniter/output/TestAnnotationJsonUnwrapper.java",
+      "rank": 74,
+      "risk": 0.7096,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestDemo.test_any_api",
+      "file": "src/test/java/com/jsoniter/TestDemo.java",
+      "rank": 75,
+      "risk": 0.7096,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestDemo.test_any_is_fun",
+      "file": "src/test/java/com/jsoniter/TestDemo.java",
+      "rank": 76,
+      "risk": 0.7057,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestIO.test_read_byte",
+      "file": "src/test/java/com/jsoniter/TestIO.java",
+      "rank": 77,
+      "risk": 0.7031,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "com.jsoniter.output.TestGson.test_addSerializationExclusionStrategy",
+      "file": "src/test/java/com/jsoniter/output/TestGson.java",
+      "rank": 78,
+      "risk": 0.6979,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.TestSkip.test_skip_nested",
+      "file": "src/test/java/com/jsoniter/TestSkip.java",
+      "rank": 79,
+      "risk": 0.6875,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.jsoniter.output.TestObject.test_omit_selft_defined",
+      "file": "src/test/java/com/jsoniter/output/TestObject.java",
+      "rank": 80,
+      "risk": 0.6836,
+      "static_signals": [],
+      "known_flaky": "OD"
+    }
+  ]
+}

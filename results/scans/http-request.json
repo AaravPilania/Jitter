@@ -1,0 +1,6610 @@
+{
+  "jitter_version": "0.3.0",
+  "generated_at": "2026-12-05T15:55:15.948707+00:00",
+  "repo": {
+    "url": "https://github.com/kevinsawicki/http-request",
+    "sha": "2d62a3e9da726942a93cf16b6e91c0187e6c0136",
+    "build": "maven",
+    "language": "java"
+  },
+  "host": {
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "cpus": 4,
+    "python": "3.12.3"
+  },
+  "config": {
+    "target": "https://github.com/kevinsawicki/http-request",
+    "rev": "2d62a3e9da726942a93cf16b6e91c0187e6c0136",
+    "runs": 5,
+    "rerun_top": 25,
+    "reruns": 5,
+    "stress": [
+      "cpu"
+    ],
+    "repeat_in_session": true,
+    "static_only": false,
+    "budget_minutes": null,
+    "module": "lib",
+    "setup_cmd": null,
+    "python": null,
+    "use_current_env": false,
+    "pytest_args": [],
+    "known": "idoft",
+    "model_path": "data/models/ranker_e2e_holdout.joblib",
+    "timeout": 1800,
+    "seed_base": 1
+  },
+  "model": "hybrid ranker (LightGBM on static features + TF-IDF vocabulary LR), trained on IDoFT excluding the 16 end-to-end projects",
+  "n_tests_static": 163,
+  "mode": "active",
+  "runs": [
+    {
+      "label": "original",
+      "order": "original",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 1.141,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 163,
+      "n_failed": 0
+    },
+    {
+      "label": "reverse",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": "reverse",
+      "wall_seconds": 0.9,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 163,
+      "n_failed": 28
+    },
+    {
+      "label": "shuffle-1",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 1,
+      "wall_seconds": 1.111,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 163,
+      "n_failed": 5
+    },
+    {
+      "label": "shuffle-2",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 2,
+      "wall_seconds": 1.157,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 163,
+      "n_failed": 13
+    },
+    {
+      "label": "shuffle-3",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 3,
+      "wall_seconds": 1.637,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 163,
+      "n_failed": 2
+    },
+    {
+      "label": "shuffle-4",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 4,
+      "wall_seconds": 1.438,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 163,
+      "n_failed": 12
+    },
+    {
+      "label": "replay-reverse",
+      "order": "replay",
+      "stress": "none",
+      "seed": "reverse",
+      "wall_seconds": 1.266,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 163,
+      "n_failed": 28
+    },
+    {
+      "label": "replay-1",
+      "order": "replay",
+      "stress": "none",
+      "seed": 1,
+      "wall_seconds": 1.705,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 163,
+      "n_failed": 5
+    },
+    {
+      "label": "replay-2",
+      "order": "replay",
+      "stress": "none",
+      "seed": 2,
+      "wall_seconds": 1.518,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 163,
+      "n_failed": 13
+    },
+    {
+      "label": "replay-3",
+      "order": "replay",
+      "stress": "none",
+      "seed": 3,
+      "wall_seconds": 1.543,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 163,
+      "n_failed": 2
+    },
+    {
+      "label": "replay-4",
+      "order": "replay",
+      "stress": "none",
+      "seed": 4,
+      "wall_seconds": 1.408,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 163,
+      "n_failed": 12
+    },
+    {
+      "label": "targeted-1",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 1.168,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 53,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted-2",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.801,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 53,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted-3",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.789,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 53,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted-4",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.794,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 53,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted-5",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.814,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 53,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted+cpu-1",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 1.289,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 53,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted+cpu-2",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 1.459,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 53,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted+cpu-3",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 1.331,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 53,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted+cpu-4",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 1.478,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 53,
+      "n_failed": 0
+    },
+    {
+      "label": "targeted+cpu-5",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 1.748,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 53,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.getUrlEncodedWithSpace",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.733,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.getUrlEncodedWithUnicode",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.692,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.getUrlEncodedWithPercent",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.732,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.basicProxyAuthentication",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.933,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.verifierAccepts",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.774,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.singleVerifier",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.77,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.singleSslSocketFactory",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.79,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.postWithMappedQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.695,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.postWithVaragsQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.744,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.postWithEscapedMappedQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.744,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.postWithEscapedVarargsQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.685,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.postWithNumericQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.722,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.getWithMappedQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.751,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.getWithVarargsQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.663,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.getWithEscapedMappedQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.387,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.getWithEscapedVarargsQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.366,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.deleteWithMappedQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.376,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.deleteWithVarargsQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.381,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.deleteWithEscapedMappedQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.379,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.deleteWithEscapedVarargsQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.416,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.putWithMappedQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.381,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.putWithVarargsQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.38,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.putWithEscapedMappedQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.38,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.putWithEscapedVarargsQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.387,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.headWithMappedQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.395,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.headWithVaragsQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.394,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.headWithEscapedMappedQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.383,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-com.github.kevinsawicki.http.HttpRequestTest.headWithEscapedVarargsQueryParams",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.426,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "repeat-in-session",
+      "order": "repeat-in-session",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 7.602,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 106,
+      "n_failed": 0
+    }
+  ],
+  "known_flaky": {
+    "source": "idoft",
+    "n": 28
+  },
+  "setup": {
+    "summary": "mvn install -DskipTests ok in 4s; JUnit 4 method-level ordering via JitterJUnit4Runner (163 tests in 2 classes, listed by one surefire run)",
+    "seconds": 10.9
+  },
+  "targeted": {
+    "top_k": [
+      "com.github.kevinsawicki.http.HttpRequestTest.chunkPost",
+      "com.github.kevinsawicki.http.HttpRequestTest.getEmpty",
+      "com.github.kevinsawicki.http.HttpRequestTest.postWithLength",
+      "com.github.kevinsawicki.http.HttpRequestTest.postFormWithNoCharset",
+      "com.github.kevinsawicki.http.HttpRequestTest.uploadProgressSendByteArray",
+      "com.github.kevinsawicki.http.HttpRequestTest.postForm",
+      "com.github.kevinsawicki.http.HttpRequestTest.numberHeader",
+      "com.github.kevinsawicki.http.HttpRequestTest.headers",
+      "com.github.kevinsawicki.http.HttpRequestTest.httpTrust",
+      "com.github.kevinsawicki.http.HttpRequestTest.uploadProgressSend",
+      "com.github.kevinsawicki.http.EncodeTest.encode",
+      "com.github.kevinsawicki.http.HttpRequestTest.getUrlEmpty",
+      "com.github.kevinsawicki.http.HttpRequestTest.getNoContent",
+      "com.github.kevinsawicki.http.HttpRequestTest.serverErrorCode",
+      "com.github.kevinsawicki.http.HttpRequestTest.cacheControlHeader",
+      "com.github.kevinsawicki.http.HttpRequestTest.basicAuthentication",
+      "com.github.kevinsawicki.http.HttpRequestTest.postFormEntryWithNullValue",
+      "com.github.kevinsawicki.http.HttpRequestTest.streamOfEmptyOkResponse",
+      "com.github.kevinsawicki.http.HttpRequestTest.bodyOfEmptyErrorResponse",
+      "com.github.kevinsawicki.http.HttpRequestTest.dateHeader",
+      "com.github.kevinsawicki.http.HttpRequestTest.getReader",
+      "com.github.kevinsawicki.http.HttpRequestTest.getBufferedReader",
+      "com.github.kevinsawicki.http.HttpRequestTest.getToOutputBody",
+      "com.github.kevinsawicki.http.HttpRequestTest.httpsTrust",
+      "com.github.kevinsawicki.http.HttpRequestTest.sendReceiveWithoutCode"
+    ],
+    "suspects_from_suite_runs": [
+      "com.github.kevinsawicki.http.HttpRequestTest.getUrlEncodedWithSpace",
+      "com.github.kevinsawicki.http.HttpRequestTest.getUrlEncodedWithUnicode",
+      "com.github.kevinsawicki.http.HttpRequestTest.getUrlEncodedWithPercent",
+      "com.github.kevinsawicki.http.HttpRequestTest.basicProxyAuthentication",
+      "com.github.kevinsawicki.http.HttpRequestTest.verifierAccepts",
+      "com.github.kevinsawicki.http.HttpRequestTest.singleVerifier",
+      "com.github.kevinsawicki.http.HttpRequestTest.singleSslSocketFactory",
+      "com.github.kevinsawicki.http.HttpRequestTest.postWithMappedQueryParams",
+      "com.github.kevinsawicki.http.HttpRequestTest.postWithVaragsQueryParams",
+      "com.github.kevinsawicki.http.HttpRequestTest.postWithEscapedMappedQueryParams",
+      "com.github.kevinsawicki.http.HttpRequestTest.postWithEscapedVarargsQueryParams",
+      "com.github.kevinsawicki.http.HttpRequestTest.postWithNumericQueryParams",
+      "com.github.kevinsawicki.http.HttpRequestTest.getWithMappedQueryParams",
+      "com.github.kevinsawicki.http.HttpRequestTest.getWithVarargsQueryParams",
+      "com.github.kevinsawicki.http.HttpRequestTest.getWithEscapedMappedQueryParams",
+      "com.github.kevinsawicki.http.HttpRequestTest.getWithEscapedVarargsQueryParams",
+      "com.github.kevinsawicki.http.HttpRequestTest.deleteWithMappedQueryParams",
+      "com.github.kevinsawicki.http.HttpRequestTest.deleteWithVarargsQueryParams",
+      "com.github.kevinsawicki.http.HttpRequestTest.deleteWithEscapedMappedQueryParams",
+      "com.github.kevinsawicki.http.HttpRequestTest.deleteWithEscapedVarargsQueryParams",
+      "com.github.kevinsawicki.http.HttpRequestTest.putWithMappedQueryParams",
+      "com.github.kevinsawicki.http.HttpRequestTest.putWithVarargsQueryParams",
+      "com.github.kevinsawicki.http.HttpRequestTest.putWithEscapedMappedQueryParams",
+      "com.github.kevinsawicki.http.HttpRequestTest.putWithEscapedVarargsQueryParams",
+      "com.github.kevinsawicki.http.HttpRequestTest.headWithMappedQueryParams",
+      "com.github.kevinsawicki.http.HttpRequestTest.headWithVaragsQueryParams",
+      "com.github.kevinsawicki.http.HttpRequestTest.headWithEscapedMappedQueryParams",
+      "com.github.kevinsawicki.http.HttpRequestTest.headWithEscapedVarargsQueryParams"
+    ]
+  },
+  "n_tests_executed": 163,
+  "suite_seconds_original_order": 1.14,
+  "test_executions_total": 2457,
+  "flaky_tests": [
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.singleSslSocketFactory",
+      "rank": 30,
+      "risk": 0.5802,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 5 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "network"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 4,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          27,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postWithNumericQueryParams",
+      "rank": 54,
+      "risk": 0.5309,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          32,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postWithVaragsQueryParams",
+      "rank": 59,
+      "risk": 0.5185,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 5 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 4,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          29,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postWithMappedQueryParams",
+      "rank": 72,
+      "risk": 0.5,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 5 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 4,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          28,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.deleteWithVarargsQueryParams",
+      "rank": 79,
+      "risk": 0.4907,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 5 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 4,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          38,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.deleteWithMappedQueryParams",
+      "rank": 85,
+      "risk": 0.4877,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          37,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.headWithVaragsQueryParams",
+      "rank": 90,
+      "risk": 0.4753,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          46,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getWithVarargsQueryParams",
+      "rank": 95,
+      "risk": 0.4691,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          34,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getUrlEncodedWithPercent",
+      "rank": 96,
+      "risk": 0.466,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          23,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getUrlEncodedWithSpace",
+      "rank": 98,
+      "risk": 0.466,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          21,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.putWithVarargsQueryParams",
+      "rank": 100,
+      "risk": 0.466,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          42,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.headWithMappedQueryParams",
+      "rank": 102,
+      "risk": 0.4599,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          45,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postWithEscapedVarargsQueryParams",
+      "rank": 107,
+      "risk": 0.4568,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 5 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 4,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          31,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.putWithMappedQueryParams",
+      "rank": 108,
+      "risk": 0.4568,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          41,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.singleVerifier",
+      "rank": 110,
+      "risk": 0.4537,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "network"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getWithMappedQueryParams",
+      "rank": 112,
+      "risk": 0.4506,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          33,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postWithEscapedMappedQueryParams",
+      "rank": 119,
+      "risk": 0.4414,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          30,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.deleteWithEscapedMappedQueryParams",
+      "rank": 120,
+      "risk": 0.4414,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          39,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getUrlEncodedWithUnicode",
+      "rank": 124,
+      "risk": 0.4259,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          22,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.deleteWithEscapedVarargsQueryParams",
+      "rank": 126,
+      "risk": 0.4228,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          40,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getWithEscapedMappedQueryParams",
+      "rank": 128,
+      "risk": 0.4074,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 5 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 4,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          35,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.putWithEscapedMappedQueryParams",
+      "rank": 129,
+      "risk": 0.4074,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          43,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.basicProxyAuthentication",
+      "rank": 131,
+      "risk": 0.4074,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "network",
+        "concurrency"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          24,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.verifierAccepts",
+      "rank": 134,
+      "risk": 0.4043,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "network"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          25,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getWithEscapedVarargsQueryParams",
+      "rank": 136,
+      "risk": 0.4043,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          36,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.putWithEscapedVarargsQueryParams",
+      "rank": 137,
+      "risk": 0.4043,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          44,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.headWithEscapedMappedQueryParams",
+      "rank": 138,
+      "risk": 0.4043,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.headWithEscapedVarargsQueryParams",
+      "rank": 139,
+      "risk": 0.3981,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD-Vic",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          48,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ]
+      ]
+    }
+  ],
+  "consistently_failing": [],
+  "cause_counts": {
+    "order-dependent": 28
+  },
+  "ranking": [
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.chunkPost",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 1,
+      "risk": 0.9568,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getEmpty",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 2,
+      "risk": 0.9198,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postWithLength",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 3,
+      "risk": 0.9167,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postFormWithNoCharset",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 4,
+      "risk": 0.8519,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.uploadProgressSendByteArray",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 5,
+      "risk": 0.8488,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postForm",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 6,
+      "risk": 0.8364,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.numberHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 7,
+      "risk": 0.821,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.headers",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 8,
+      "risk": 0.8056,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.httpTrust",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 9,
+      "risk": 0.787,
+      "static_signals": [
+        "network"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.uploadProgressSend",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 10,
+      "risk": 0.7253,
+      "static_signals": [
+        "concurrency",
+        "file_io"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.EncodeTest.encode",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/EncodeTest.java",
+      "rank": 11,
+      "risk": 0.7191,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getUrlEmpty",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 12,
+      "risk": 0.7099,
+      "static_signals": [
+        "network",
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getNoContent",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 13,
+      "risk": 0.7006,
+      "static_signals": [
+        "network",
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.serverErrorCode",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 14,
+      "risk": 0.6852,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.cacheControlHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 15,
+      "risk": 0.6451,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.basicAuthentication",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 16,
+      "risk": 0.6358,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postFormEntryWithNullValue",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 17,
+      "risk": 0.6327,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.streamOfEmptyOkResponse",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 18,
+      "risk": 0.6296,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.bodyOfEmptyErrorResponse",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 19,
+      "risk": 0.6296,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.dateHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 20,
+      "risk": 0.6265,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getReader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 21,
+      "risk": 0.6142,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getBufferedReader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 22,
+      "risk": 0.6142,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getToOutputBody",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 23,
+      "risk": 0.608,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.httpsTrust",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 24,
+      "risk": 0.5895,
+      "static_signals": [
+        "network"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.sendReceiveWithoutCode",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 25,
+      "risk": 0.5895,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.EncodeTest.encodeMalformedUri",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/EncodeTest.java",
+      "rank": 26,
+      "risk": 0.5895,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.traceUrlEmpty",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 27,
+      "risk": 0.5864,
+      "static_signals": [
+        "network",
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.serverHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 28,
+      "risk": 0.5864,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getToOutputBodyWithCharset",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 29,
+      "risk": 0.5833,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.singleSslSocketFactory",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 30,
+      "risk": 0.5802,
+      "static_signals": [
+        "network"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getNonEmptyString",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 31,
+      "risk": 0.5772,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.nullConnectionFactory",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 32,
+      "risk": 0.5741,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.badRequestCode",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 33,
+      "risk": 0.571,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.receivePrintStream",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 34,
+      "risk": 0.5648,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postFormAsEntries",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 35,
+      "risk": 0.5648,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.appendNullMappedQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 36,
+      "risk": 0.5617,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.customConnectionFactory",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 37,
+      "risk": 0.5617,
+      "static_signals": [
+        "network"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.refererHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 38,
+      "risk": 0.5556,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getParameters",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 39,
+      "risk": 0.5556,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getReaderWithCharset",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 40,
+      "risk": 0.5525,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.missingDateHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 41,
+      "risk": 0.5525,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.uploadProgressSendReader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 42,
+      "risk": 0.5525,
+      "static_signals": [
+        "concurrency",
+        "file_io"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.contentTypeHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 43,
+      "risk": 0.5463,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.deleteEmpty",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 44,
+      "risk": 0.5432,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postUrlEmpty",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 45,
+      "risk": 0.5432,
+      "static_signals": [
+        "network",
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.appendMultipleVarargsQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 46,
+      "risk": 0.5432,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.appendEmptyMappedQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 47,
+      "risk": 0.5432,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.uploadProgressSendInputStream",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 48,
+      "risk": 0.5432,
+      "static_signals": [
+        "concurrency",
+        "file_io"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.appendNullVaragsQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 49,
+      "risk": 0.5401,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postNonEmptyString",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 50,
+      "risk": 0.537,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getBytes",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 51,
+      "risk": 0.537,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.appendEmptyVarargsQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 52,
+      "risk": 0.537,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.bodyOfNonEmptyErrorResponse",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 53,
+      "risk": 0.534,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postWithNumericQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 54,
+      "risk": 0.5309,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.appendWithNullMappedQueryParamValues",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 55,
+      "risk": 0.5309,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.deleteUrlEmpty",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 56,
+      "risk": 0.5278,
+      "static_signals": [
+        "network",
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.appendWithNullVaragsQueryParamValues",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 57,
+      "risk": 0.5278,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getAllHeaders",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 58,
+      "risk": 0.5216,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postWithVaragsQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 59,
+      "risk": 0.5185,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.sendHeadersWithoutCode",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 60,
+      "risk": 0.5185,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.sendWithWriter",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 61,
+      "risk": 0.5185,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.appendMultipleMappedQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 62,
+      "risk": 0.5185,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.locationHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 63,
+      "risk": 0.5154,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.malformedStringUrl",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 64,
+      "risk": 0.5154,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.appendOddNumberOfParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 65,
+      "risk": 0.5123,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postEmptyForm",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 66,
+      "risk": 0.5123,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.appendVarargsQueryParmasWithNoPath",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 67,
+      "risk": 0.5123,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.negativeBufferSize",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 68,
+      "risk": 0.5093,
+      "static_signals": [
+        "network"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.appendVarargsQueryParamsWithExistingQueryStart",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 69,
+      "risk": 0.5093,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.appendMappedQueryParamsWithNoPath",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 70,
+      "risk": 0.5062,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.nullUploadProgress",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 71,
+      "risk": 0.5031,
+      "static_signals": [
+        "concurrency",
+        "file_io"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postWithMappedQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 72,
+      "risk": 0.5,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postNonEmptyByteArray",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 73,
+      "risk": 0.4969,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.noError",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 74,
+      "risk": 0.4969,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.requestContentTypeNullCharset",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 75,
+      "risk": 0.4969,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getQuotedParameters",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 76,
+      "risk": 0.4969,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.appendMappedQueryParamsWithExistingQueryStart",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 77,
+      "risk": 0.4969,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.putUrlEmpty",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 78,
+      "risk": 0.4938,
+      "static_signals": [
+        "network",
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.deleteWithVarargsQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 79,
+      "risk": 0.4907,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.traceEmpty",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 80,
+      "risk": 0.4907,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.requestContentTypeEmptyCharset",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 81,
+      "risk": 0.4907,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postMultipartWithContentType",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 82,
+      "risk": 0.4907,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.malformedDateHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 83,
+      "risk": 0.4877,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.missingIntHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 84,
+      "risk": 0.4877,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.deleteWithMappedQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 85,
+      "risk": 0.4877,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postMultipleFiles",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 86,
+      "risk": 0.4846,
+      "static_signals": [
+        "concurrency",
+        "file_io"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.sendIntHeaderWithoutCode",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 87,
+      "risk": 0.4784,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postNonEmptyFile",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 88,
+      "risk": 0.4753,
+      "static_signals": [
+        "concurrency",
+        "file_io"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postNonEmptyReader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 89,
+      "risk": 0.4753,
+      "static_signals": [
+        "concurrency",
+        "file_io"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.headWithVaragsQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 90,
+      "risk": 0.4753,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.appendWithVarargsQueryParamsWithExistingParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 91,
+      "risk": 0.4753,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.headUrlEmpty",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 92,
+      "risk": 0.4722,
+      "static_signals": [
+        "network",
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.sendDateHeaderWithoutCode",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 93,
+      "risk": 0.4722,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getEmptyParameters",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 94,
+      "risk": 0.4691,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getWithVarargsQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 95,
+      "risk": 0.4691,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getUrlEncodedWithPercent",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 96,
+      "risk": 0.466,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getNonGzippedWithUncompressEnabled",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 97,
+      "risk": 0.466,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getUrlEncodedWithSpace",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 98,
+      "risk": 0.466,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getMultipleParameters",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 99,
+      "risk": 0.466,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.putWithVarargsQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 100,
+      "risk": 0.466,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postEmpty",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 101,
+      "risk": 0.463,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.headWithMappedQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 102,
+      "risk": 0.4599,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.userAgentHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 103,
+      "risk": 0.4599,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.acceptJson",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 104,
+      "risk": 0.4599,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.eTagHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 105,
+      "risk": 0.4568,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getGzipped",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 106,
+      "risk": 0.4568,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postWithEscapedVarargsQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 107,
+      "risk": 0.4568,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.putWithMappedQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 108,
+      "risk": 0.4568,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.contentEncodingHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 109,
+      "risk": 0.4537,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.singleVerifier",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 110,
+      "risk": 0.4537,
+      "static_signals": [
+        "network"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.optionsUrlEmpty",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 111,
+      "risk": 0.4506,
+      "static_signals": [
+        "network",
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getWithMappedQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 112,
+      "risk": 0.4506,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.acceptHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 113,
+      "risk": 0.4444,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getMixQuotedParameters",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 114,
+      "risk": 0.4444,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.expiresHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 115,
+      "risk": 0.4414,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.requestContentType",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 116,
+      "risk": 0.4414,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getEmptyParameter",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 117,
+      "risk": 0.4414,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.notModifiedCode",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 118,
+      "risk": 0.4414,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postWithEscapedMappedQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 119,
+      "risk": 0.4414,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.deleteWithEscapedMappedQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 120,
+      "risk": 0.4414,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getMultipleParametersQuoted",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 121,
+      "risk": 0.4352,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getParameterFromMissingHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 122,
+      "risk": 0.4321,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.appendVarargsQueryParamsWithPath",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 123,
+      "risk": 0.429,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getUrlEncodedWithUnicode",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 124,
+      "risk": 0.4259,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getError",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 125,
+      "risk": 0.4228,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.deleteWithEscapedVarargsQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 126,
+      "risk": 0.4228,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.sendErrorCloseStream",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 127,
+      "risk": 0.4198,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getWithEscapedMappedQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 128,
+      "risk": 0.4074,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.putWithEscapedMappedQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 129,
+      "risk": 0.4074,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getWithResponseCharsetAsSecondParam",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 130,
+      "risk": 0.4074,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.basicProxyAuthentication",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 131,
+      "risk": 0.4074,
+      "static_signals": [
+        "network",
+        "concurrency"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getEmptyHeaders",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 132,
+      "risk": 0.4074,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.lastModifiedHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 133,
+      "risk": 0.4043,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.verifierAccepts",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 134,
+      "risk": 0.4043,
+      "static_signals": [
+        "network"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.malformedIntHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 135,
+      "risk": 0.4043,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getWithEscapedVarargsQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 136,
+      "risk": 0.4043,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.putWithEscapedVarargsQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 137,
+      "risk": 0.4043,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.headWithEscapedMappedQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 138,
+      "risk": 0.4043,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.headWithEscapedVarargsQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 139,
+      "risk": 0.3981,
+      "static_signals": [
+        "concurrency",
+        "unordered_collection"
+      ],
+      "known_flaky": "OD-Vic"
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.malformedStringUrlCause",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 140,
+      "risk": 0.392,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getWithResponseCharset",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 141,
+      "risk": 0.392,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.putEmpty",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 142,
+      "risk": 0.3889,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getToOutputCode",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 143,
+      "risk": 0.3858,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getSingleParameter",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 144,
+      "risk": 0.3827,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.sendErrorReadStream",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 145,
+      "risk": 0.3796,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.ifNoneMatchHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 146,
+      "risk": 0.3735,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.headEmpty",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 147,
+      "risk": 0.3673,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.receiveAppendable",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 148,
+      "risk": 0.3611,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.emptyHeaders",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 149,
+      "risk": 0.358,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getHeaders",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 150,
+      "risk": 0.3549,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getMissingParameter",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 151,
+      "risk": 0.3519,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.optionsEmpty",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 152,
+      "risk": 0.3457,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.acceptEncodingHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 153,
+      "risk": 0.3457,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.getSingleParameterQuoted",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 154,
+      "risk": 0.3241,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.acceptCharsetHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 155,
+      "risk": 0.321,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.receiveWriter",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 156,
+      "risk": 0.2994,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.appendListQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 157,
+      "risk": 0.2809,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.appendMappedQueryParamsWithExistingParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 158,
+      "risk": 0.2747,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.appendMappedQueryParamsWithPath",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 159,
+      "risk": 0.2562,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.appendArrayQueryParams",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 160,
+      "risk": 0.2253,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.receiveFile",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 161,
+      "risk": 0.2099,
+      "static_signals": [
+        "file_io",
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.ifModifiedSinceHeader",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 162,
+      "risk": 0.2037,
+      "static_signals": [
+        "concurrency"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "com.github.kevinsawicki.http.HttpRequestTest.postMultipart",
+      "file": "lib/src/test/java/com/github/kevinsawicki/http/HttpRequestTest.java",
+      "rank": 163,
+      "risk": 0.0556,
+      "static_signals": [
+        "file_io",
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    }
+  ],
+  "prioritisation": {
+    "n_ranked_executed_tests": 163,
+    "suite_test_seconds": 0.47,
+    "known_flaky": {
+      "n": 28,
+      "reach_50pct": {
+        "ranked_tests": 108,
+        "random_expected_tests": 79.2,
+        "ranked_seconds": 0.24,
+        "random_expected_seconds": 0.23
+      },
+      "reach_80pct": {
+        "ranked_tests": 131,
+        "random_expected_tests": 130.1,
+        "ranked_seconds": 0.36,
+        "random_expected_seconds": 0.38
+      },
+      "reach_100pct": {
+        "ranked_tests": 139,
+        "random_expected_tests": 158.3,
+        "ranked_seconds": 0.37,
+        "random_expected_seconds": 0.46
+      }
+    },
+    "confirmed_flaky": {
+      "n": 28,
+      "reach_50pct": {
+        "ranked_tests": 108,
+        "random_expected_tests": 79.2,
+        "ranked_seconds": 0.24,
+        "random_expected_seconds": 0.23
+      },
+      "reach_80pct": {
+        "ranked_tests": 131,
+        "random_expected_tests": 130.1,
+        "ranked_seconds": 0.36,
+        "random_expected_seconds": 0.38
+      },
+      "reach_100pct": {
+        "ranked_tests": 139,
+        "random_expected_tests": 158.3,
+        "ranked_seconds": 0.37,
+        "random_expected_seconds": 0.46
+      }
+    }
+  },
+  "runtime_seconds": 62.5
+}

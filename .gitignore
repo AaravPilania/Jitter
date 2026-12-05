@@ -63,6 +63,12 @@ data/raw/*.json
 *.pt
 *.onnx
 !data/models/.gitkeep
+!jitter/assets/ranker.joblib
+!data/models/ranker_e2e_holdout.joblib
+!data/raw/MANIFEST.json
+!data/processed/idoft_projects.csv
+!results/scans/*.log
+.jitter/
 
 # Database
 *.db
@@ -85,3 +91,14 @@ Thumbs.db
 tmp/
 temp/
 *.tmp
+
+# Keep reproducible results
+!data/results/
+!data/results/**
+!results/
+!results/scans/
+!results/scans/*.json
+!frontend/public/data/
+!frontend/public/data/**
+!docs/screenshots/
+!docs/screenshots/**

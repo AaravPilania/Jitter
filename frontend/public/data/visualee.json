@@ -1,0 +1,8376 @@
+{
+  "jitter_version": "0.3.0",
+  "generated_at": "2026-12-05T15:55:15.913139+00:00",
+  "repo": {
+    "url": "https://github.com/Thomas-S-B/visualee",
+    "sha": "88732d9dbe5031dad9c9f85a4c4b35e5f1551f95",
+    "build": "maven",
+    "language": "java"
+  },
+  "host": {
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "cpus": 4,
+    "python": "3.12.3"
+  },
+  "model": "hybrid ranker (LightGBM on static features + TF-IDF vocabulary LR), trained on IDoFT excluding the 16 end-to-end projects",
+  "n_tests_static": 120,
+  "mode": "active",
+  "known_flaky": {
+    "source": "idoft",
+    "n": 47
+  },
+  "setup": {
+    "summary": "mvn install -DskipTests ok in 4s; JUnit 4 method-level ordering via JitterJUnit4Runner (120 tests in 25 classes, listed by one surefire run)",
+    "seconds": 10.5
+  },
+  "n_tests_executed": 120,
+  "suite_seconds_original_order": 0.33,
+  "test_executions_total": 2058,
+  "flaky_tests": [
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerObservesTest.testObservesWithPhases",
+      "rank": 5,
+      "risk": 0.8529,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          40,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.jpa.JPAExaminerTest.testFindAndSetAttributesManyToMany",
+      "rank": 7,
+      "risk": 0.8151,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          48,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerObservesTest.testObservesDuring",
+      "rank": 9,
+      "risk": 0.7983,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          42,
+          "p"
+        ],
+        [
+          51,
+          "f"
+        ],
+        [
+          51,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerEventTest.testFindAndSetAttributesSetInstance",
+      "rank": 11,
+      "risk": 0.7899,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          32,
+          "p"
+        ],
+        [
+          51,
+          "f"
+        ],
+        [
+          51,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerObservesTest.testObservesNotify",
+      "rank": 12,
+      "risk": 0.7815,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          39,
+          "p"
+        ],
+        [
+          51,
+          "f"
+        ],
+        [
+          51,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerObservesTest.testFindAndSetAttributesObserves",
+      "rank": 13,
+      "risk": 0.7731,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 1 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [
+        "wall_clock"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          38,
+          "p"
+        ],
+        [
+          51,
+          "f"
+        ],
+        [
+          51,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.dependency.boundary.DependencyContainerTest.testGetRelevantClassesFilter",
+      "rank": 16,
+      "risk": 0.7353,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 5 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 4,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          21,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerResourceTest.testFindAndSetAttributesResourceMappedName",
+      "rank": 17,
+      "risk": 0.7311,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          46,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.jpa.JPAExaminerTest.testFindAndSetAttributesManyToOne",
+      "rank": 18,
+      "risk": 0.7269,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          50,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerObservesTest.testObservesAnnotated",
+      "rank": 19,
+      "risk": 0.7269,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          41,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.source.boundary.JavaSourceContainerTest.testAddJavaSourceDoublette",
+      "rank": 21,
+      "risk": 0.7227,
+      "cause": "order-dependent",
+      "kind": "OD",
+      "evidence": [
+        "original: 1 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "fails in the original order, passes only when other tests run first"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "f"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerResourceTest.testFindAndSetAttributesResourceInstance",
+      "rank": 22,
+      "risk": 0.7185,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          45,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerEventTest.testFindEvents",
+      "rank": 25,
+      "risk": 0.7017,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 4 failed / 5 runs",
+        "shuffled: 4 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "subprocess_db"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 1,
+          "failed": 4
+        },
+        "shuffled": {
+          "passed": 1,
+          "failed": 4
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          31,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.ui.graph.boundary.GraphCreatorTest.testBuildJSONNodes",
+      "rank": 26,
+      "risk": 0.6933,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerInstanceTest.testFindAndSetAttributesSetInstanceGeneric",
+      "rank": 30,
+      "risk": 0.6849,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          37,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.source.boundary.JavaSourceContainerTest.testGetJavaSourceByName",
+      "rank": 32,
+      "risk": 0.6597,
+      "cause": "order-dependent",
+      "kind": "OD",
+      "evidence": [
+        "original: 1 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "fails in the original order, passes only when other tests run first"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 0,
+          "failed": 1
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "f"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.SourcecodeFilterTest.testIsOkExcludeFalse",
+      "rank": 33,
+      "risk": 0.6555,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.source.entity.JavaSourceTest.testGetDependenciesOfType",
+      "rank": 34,
+      "risk": 0.6471,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 1 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 0,
+          "failed": 1
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "f"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.ui.graph.boundary.GraphCreatorTest.testBuildJSONNode",
+      "rank": 35,
+      "risk": 0.6261,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerInstanceTest.testFindAndSetAttributesSetInstance",
+      "rank": 36,
+      "risk": 0.6261,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          36,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.dependency.boundary.DependencyContainerTest.testFindAllDependenciesWith",
+      "rank": 37,
+      "risk": 0.6176,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 5 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 4,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          22,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.JavaSourceInspectorTest.testSetGroupNrs",
+      "rank": 39,
+      "risk": 0.6008,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          25,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerInjectTest.testFindEventNamedClass",
+      "rank": 43,
+      "risk": 0.584,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          33,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerInjectTest.testFindAndSetAttributesInjectSetterWithAnnotations",
+      "rank": 44,
+      "risk": 0.5672,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          34,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.JavaSourceInspectorTest.testFindAndSetAttributesIgnoreCommentBlocks",
+      "rank": 45,
+      "risk": 0.5588,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          26,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerEJBTest.testFindAndSetAttributesEJBWithParameter",
+      "rank": 46,
+      "risk": 0.542,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          29,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.ui.graph.control.DescriptionTest.testGenerateDescription",
+      "rank": 47,
+      "risk": 0.542,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 5 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 4,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.boundary.FilterContainerTest.testIsOkExcludeFalse",
+      "rank": 48,
+      "risk": 0.5252,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerEJBTest.testFindAndSetAttributesSetEJBPackageView",
+      "rank": 51,
+      "risk": 0.5042,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          27,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.PackageFilterTest.testIsOkExcludeFalse",
+      "rank": 52,
+      "risk": 0.5042,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.ui.graph.boundary.GraphCreatorTest.testBuildJSONLinks",
+      "rank": 53,
+      "risk": 0.5,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.PackageFilterTest.testIsOkIncludeTrue",
+      "rank": 57,
+      "risk": 0.4874,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerEJBTest.testFindAndSetAttributesEJBSetterWithAnnotations",
+      "rank": 59,
+      "risk": 0.4832,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          28,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.ClassFilterTest.testIsOkExcludeFalse",
+      "rank": 62,
+      "risk": 0.4706,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.JavaSourceInspectorTest.testFindAndSetAttributesIgnoreComments",
+      "rank": 63,
+      "risk": 0.458,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          24,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.jpa.JPAExaminerTest.testFindAndSetAttributesIgnoreCommentBlocks",
+      "rank": 72,
+      "risk": 0.4286,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.ClassFilterTest.testIsOkIncludeTrue",
+      "rank": 74,
+      "risk": 0.4286,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "f"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "f"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerInjectTest.testFindAndSetAttributesSetInject",
+      "rank": 75,
+      "risk": 0.4286,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "subprocess_db"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          35,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerEJBTest.testFindAndSetAttributesSetEJB",
+      "rank": 78,
+      "risk": 0.416,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "subprocess_db"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          30,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.boundary.FilterContainerTest.testIsOkIncludeTrue",
+      "rank": 79,
+      "risk": 0.416,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 5 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 4,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.dependency.boundary.DependencyContainerTest.testGetRelevantClassesDirectlyConnected",
+      "rank": 80,
+      "risk": 0.416,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 5 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 4,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          23,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerProducesTest.testFindAndSetAttributesStaticProduces",
+      "rank": 88,
+      "risk": 0.3697,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          43,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.SourcecodeFilterTest.testIsOkIncludeTrue",
+      "rank": 89,
+      "risk": 0.3697,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "subprocess_db"
+      ],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "f"
+        ],
+        [
+          3,
+          "p"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "f"
+        ],
+        [
+          8,
+          "p"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.jpa.JPAExaminerTest.testFindAndSetAttributesIgnoreComments",
+      "rank": 91,
+      "risk": 0.3655,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 2 failed / 5 runs",
+        "shuffled: 2 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 3,
+          "failed": 2
+        },
+        "shuffled": {
+          "passed": 3,
+          "failed": 2
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          49,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.ui.graph.control.DescriptionTest.testGenerateDescription2",
+      "rank": 93,
+      "risk": 0.3529,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 1 failed / 5 runs",
+        "shuffled: 1 failed / 5 runs",
+        "subset: 5 failed / 5 runs",
+        "subset+cpu: 5 failed / 5 runs",
+        "passes in the original order, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order"
+      ],
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "outcomes": {
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 4,
+          "failed": 1
+        },
+        "shuffled": {
+          "passed": 4,
+          "failed": 1
+        },
+        "subset": {
+          "passed": 0,
+          "failed": 5
+        },
+        "subset+cpu": {
+          "passed": 0,
+          "failed": 5
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "p"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "p"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "p"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "p"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "f"
+        ],
+        [
+          12,
+          "f"
+        ],
+        [
+          13,
+          "f"
+        ],
+        [
+          14,
+          "f"
+        ],
+        [
+          15,
+          "f"
+        ],
+        [
+          16,
+          "f"
+        ],
+        [
+          17,
+          "f"
+        ],
+        [
+          18,
+          "f"
+        ],
+        [
+          19,
+          "f"
+        ],
+        [
+          20,
+          "f"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerResourceTest.testFindAndSetAttributesResource",
+      "rank": 104,
+      "risk": 0.2815,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "subprocess_db"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          47,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerProducesTest.testFindAndSetAttributesProduces",
+      "rank": 116,
+      "risk": 0.1597,
+      "cause": "order-dependent",
+      "kind": "OD-victim",
+      "evidence": [
+        "isolated: 0 failed / 1 runs",
+        "original: 0 failed / 1 runs",
+        "repeat-1st: 0 failed / 1 runs",
+        "repeat-2nd: 0 failed / 1 runs",
+        "replay: 3 failed / 5 runs",
+        "shuffled: 3 failed / 5 runs",
+        "subset: 0 failed / 5 runs",
+        "subset+cpu: 0 failed / 5 runs",
+        "passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order"
+      ],
+      "static_signals": [
+        "subprocess_db"
+      ],
+      "outcomes": {
+        "isolated": {
+          "passed": 1,
+          "failed": 0
+        },
+        "original": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-1st": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat-2nd": {
+          "passed": 1,
+          "failed": 0
+        },
+        "replay": {
+          "passed": 2,
+          "failed": 3
+        },
+        "shuffled": {
+          "passed": 2,
+          "failed": 3
+        },
+        "subset": {
+          "passed": 5,
+          "failed": 0
+        },
+        "subset+cpu": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "known_flaky": "OD",
+      "found_by": "suite",
+      "timeline": [
+        [
+          0,
+          "p"
+        ],
+        [
+          1,
+          "f"
+        ],
+        [
+          2,
+          "p"
+        ],
+        [
+          3,
+          "f"
+        ],
+        [
+          4,
+          "f"
+        ],
+        [
+          5,
+          "p"
+        ],
+        [
+          6,
+          "f"
+        ],
+        [
+          7,
+          "p"
+        ],
+        [
+          8,
+          "f"
+        ],
+        [
+          9,
+          "f"
+        ],
+        [
+          10,
+          "p"
+        ],
+        [
+          11,
+          "p"
+        ],
+        [
+          12,
+          "p"
+        ],
+        [
+          13,
+          "p"
+        ],
+        [
+          14,
+          "p"
+        ],
+        [
+          15,
+          "p"
+        ],
+        [
+          16,
+          "p"
+        ],
+        [
+          17,
+          "p"
+        ],
+        [
+          18,
+          "p"
+        ],
+        [
+          19,
+          "p"
+        ],
+        [
+          20,
+          "p"
+        ],
+        [
+          44,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ],
+        [
+          51,
+          "p"
+        ]
+      ]
+    }
+  ],
+  "consistently_failing": [],
+  "cause_counts": {
+    "order-dependent": 47
+  },
+  "prioritisation": {
+    "n_ranked_executed_tests": 120,
+    "suite_test_seconds": 0.18,
+    "known_flaky": {
+      "n": 47,
+      "reach_50pct": {
+        "ranked_tests": 44,
+        "random_expected_tests": 60.5,
+        "ranked_seconds": 0.06,
+        "random_expected_seconds": 0.09
+      },
+      "reach_80pct": {
+        "ranked_tests": 75,
+        "random_expected_tests": 95.8,
+        "ranked_seconds": 0.11,
+        "random_expected_seconds": 0.14
+      },
+      "reach_100pct": {
+        "ranked_tests": 116,
+        "random_expected_tests": 118.5,
+        "ranked_seconds": 0.18,
+        "random_expected_seconds": 0.18
+      }
+    },
+    "confirmed_flaky": {
+      "n": 47,
+      "reach_50pct": {
+        "ranked_tests": 44,
+        "random_expected_tests": 60.5,
+        "ranked_seconds": 0.06,
+        "random_expected_seconds": 0.09
+      },
+      "reach_80pct": {
+        "ranked_tests": 75,
+        "random_expected_tests": 95.8,
+        "ranked_seconds": 0.11,
+        "random_expected_seconds": 0.14
+      },
+      "reach_100pct": {
+        "ranked_tests": 116,
+        "random_expected_tests": 118.5,
+        "ranked_seconds": 0.18,
+        "random_expected_seconds": 0.18
+      }
+    }
+  },
+  "runtime_seconds": 28.2,
+  "runs": [
+    {
+      "label": "original",
+      "order": "original",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.334,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 120,
+      "n_failed": 2
+    },
+    {
+      "label": "reverse",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": "reverse",
+      "wall_seconds": 0.25,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 120,
+      "n_failed": 35
+    },
+    {
+      "label": "shuffle-1",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 1,
+      "wall_seconds": 0.379,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 120,
+      "n_failed": 27
+    },
+    {
+      "label": "shuffle-2",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 2,
+      "wall_seconds": 0.349,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 120,
+      "n_failed": 26
+    },
+    {
+      "label": "shuffle-3",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 3,
+      "wall_seconds": 0.294,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 120,
+      "n_failed": 15
+    },
+    {
+      "label": "shuffle-4",
+      "order": "shuffled",
+      "stress": "none",
+      "seed": 4,
+      "wall_seconds": 0.408,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 120,
+      "n_failed": 15
+    },
+    {
+      "label": "replay-reverse",
+      "order": "replay",
+      "stress": "none",
+      "seed": "reverse",
+      "wall_seconds": 0.322,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 120,
+      "n_failed": 35
+    },
+    {
+      "label": "replay-1",
+      "order": "replay",
+      "stress": "none",
+      "seed": 1,
+      "wall_seconds": 0.226,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 120,
+      "n_failed": 27
+    },
+    {
+      "label": "replay-2",
+      "order": "replay",
+      "stress": "none",
+      "seed": 2,
+      "wall_seconds": 0.328,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 120,
+      "n_failed": 26
+    },
+    {
+      "label": "replay-3",
+      "order": "replay",
+      "stress": "none",
+      "seed": 3,
+      "wall_seconds": 0.37,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 120,
+      "n_failed": 15
+    },
+    {
+      "label": "replay-4",
+      "order": "replay",
+      "stress": "none",
+      "seed": 4,
+      "wall_seconds": 0.307,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 120,
+      "n_failed": 15
+    },
+    {
+      "label": "targeted-1",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.295,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 59,
+      "n_failed": 10
+    },
+    {
+      "label": "targeted-2",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.386,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 59,
+      "n_failed": 10
+    },
+    {
+      "label": "targeted-3",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.353,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 59,
+      "n_failed": 10
+    },
+    {
+      "label": "targeted-4",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.239,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 59,
+      "n_failed": 10
+    },
+    {
+      "label": "targeted-5",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.303,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 59,
+      "n_failed": 10
+    },
+    {
+      "label": "targeted+cpu-1",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 0.456,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 59,
+      "n_failed": 10
+    },
+    {
+      "label": "targeted+cpu-2",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 0.503,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 59,
+      "n_failed": 10
+    },
+    {
+      "label": "targeted+cpu-3",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 0.439,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 59,
+      "n_failed": 10
+    },
+    {
+      "label": "targeted+cpu-4",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 0.502,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 59,
+      "n_failed": 10
+    },
+    {
+      "label": "targeted+cpu-5",
+      "order": "fixed-subset",
+      "stress": "cpu",
+      "seed": null,
+      "wall_seconds": 0.464,
+      "returncode": 0,
+      "note": "stress-ng --cpu 4 --cpu-load 100",
+      "n_executions": 59,
+      "n_failed": 10
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.dependency.boundary.DependencyContainerTest.testGetRelevantClassesFilter",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.249,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.dependency.boundary.DependencyContainerTest.testFindAllDependenciesWith",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.328,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.dependency.boundary.DependencyContainerTest.testGetRelevantClassesDirectlyConnected",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.229,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.JavaSourceInspectorTest.testFindAndSetAttributesIgnoreComments",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.289,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.JavaSourceInspectorTest.testSetGroupNrs",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.259,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.JavaSourceInspectorTest.testFindAndSetAttributesIgnoreCommentBlocks",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.298,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerEJBTest.testFindAndSetAttributesSetEJBPackageView",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.273,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerEJBTest.testFindAndSetAttributesEJBSetterWithAnnotations",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.282,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerEJBTest.testFindAndSetAttributesEJBWithParameter",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.369,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerEJBTest.testFindAndSetAttributesSetEJB",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.265,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerEventTest.testFindEvents",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.257,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerEventTest.testFindAndSetAttributesSetInstance",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.303,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerInjectTest.testFindEventNamedClass",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.286,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerInjectTest.testFindAndSetAttributesInjectSetterWithAnnotations",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.272,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerInjectTest.testFindAndSetAttributesSetInject",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.348,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerInstanceTest.testFindAndSetAttributesSetInstance",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.261,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerInstanceTest.testFindAndSetAttributesSetInstanceGeneric",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.259,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerObservesTest.testFindAndSetAttributesObserves",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.279,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerObservesTest.testObservesNotify",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.304,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerObservesTest.testObservesWithPhases",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.274,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerObservesTest.testObservesAnnotated",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.303,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerObservesTest.testObservesDuring",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.326,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerProducesTest.testFindAndSetAttributesStaticProduces",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.311,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerProducesTest.testFindAndSetAttributesProduces",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.307,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerResourceTest.testFindAndSetAttributesResourceInstance",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.313,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerResourceTest.testFindAndSetAttributesResourceMappedName",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.27,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.cdi.ExaminerResourceTest.testFindAndSetAttributesResource",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.304,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.jpa.JPAExaminerTest.testFindAndSetAttributesManyToMany",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.179,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.jpa.JPAExaminerTest.testFindAndSetAttributesIgnoreComments",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.191,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "isolated-de.strullerbaumann.visualee.examiner.jpa.JPAExaminerTest.testFindAndSetAttributesManyToOne",
+      "order": "fixed-subset",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.156,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 1,
+      "n_failed": 0
+    },
+    {
+      "label": "repeat-in-session",
+      "order": "repeat-in-session",
+      "stress": "none",
+      "seed": null,
+      "wall_seconds": 0.33,
+      "returncode": 0,
+      "note": "",
+      "n_executions": 118,
+      "n_failed": 11
+    }
+  ],
+  "ranking": [
+    {
+      "test_id": "de.strullerbaumann.visualee.source.entity.JavaSourceFactoryTest.testNewJavaSourceByPath",
+      "file": "src/test/java/de/strullerbaumann/visualee/source/entity/JavaSourceFactoryTest.java",
+      "rank": 1,
+      "risk": 0.9748,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.source.entity.JavaSourceFactoryTest.testGetInstance",
+      "file": "src/test/java/de/strullerbaumann/visualee/source/entity/JavaSourceFactoryTest.java",
+      "rank": 2,
+      "risk": 0.9286,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.boundary.FilterContainerTest.testAdd",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/boundary/FilterContainerTest.java",
+      "rank": 3,
+      "risk": 0.9076,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.source.entity.JavaSourceFactoryTest.testNewJavaSource",
+      "file": "src/test/java/de/strullerbaumann/visualee/source/entity/JavaSourceFactoryTest.java",
+      "rank": 4,
+      "risk": 0.8571,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerObservesTest.testObservesWithPhases",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerObservesTest.java",
+      "rank": 5,
+      "risk": 0.8529,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.boundary.FilterConfiguratorTest.testSetFilterUnknown",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/boundary/FilterConfiguratorTest.java",
+      "rank": 6,
+      "risk": 0.8235,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.jpa.JPAExaminerTest.testFindAndSetAttributesManyToMany",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/jpa/JPAExaminerTest.java",
+      "rank": 7,
+      "risk": 0.8151,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.boundary.FilterConfiguratorTest.testSetFilterConfigsClass",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/boundary/FilterConfiguratorTest.java",
+      "rank": 8,
+      "risk": 0.8025,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerObservesTest.testObservesDuring",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerObservesTest.java",
+      "rank": 9,
+      "risk": 0.7983,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.boundary.FilterConfiguratorTest.testSetFilterConfigsSource",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/boundary/FilterConfiguratorTest.java",
+      "rank": 10,
+      "risk": 0.7983,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerEventTest.testFindAndSetAttributesSetInstance",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerEventTest.java",
+      "rank": 11,
+      "risk": 0.7899,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerObservesTest.testObservesNotify",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerObservesTest.java",
+      "rank": 12,
+      "risk": 0.7815,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerObservesTest.testFindAndSetAttributesObserves",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerObservesTest.java",
+      "rank": 13,
+      "risk": 0.7731,
+      "static_signals": [
+        "wall_clock"
+      ],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.boundary.FilterContainerTest.testClear",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/boundary/FilterContainerTest.java",
+      "rank": 14,
+      "risk": 0.7647,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.boundary.FilterContainerTest.testGetInstance",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/boundary/FilterContainerTest.java",
+      "rank": 15,
+      "risk": 0.7437,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.dependency.boundary.DependencyContainerTest.testGetRelevantClassesFilter",
+      "file": "src/test/java/de/strullerbaumann/visualee/dependency/boundary/DependencyContainerTest.java",
+      "rank": 16,
+      "risk": 0.7353,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerResourceTest.testFindAndSetAttributesResourceMappedName",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerResourceTest.java",
+      "rank": 17,
+      "risk": 0.7311,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.jpa.JPAExaminerTest.testFindAndSetAttributesManyToOne",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/jpa/JPAExaminerTest.java",
+      "rank": 18,
+      "risk": 0.7269,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerObservesTest.testObservesAnnotated",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerObservesTest.java",
+      "rank": 19,
+      "risk": 0.7269,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.boundary.FilterContainerTest.testGetFilters",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/boundary/FilterContainerTest.java",
+      "rank": 20,
+      "risk": 0.7269,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.source.boundary.JavaSourceContainerTest.testAddJavaSourceDoublette",
+      "file": "src/test/java/de/strullerbaumann/visualee/source/boundary/JavaSourceContainerTest.java",
+      "rank": 21,
+      "risk": 0.7227,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerResourceTest.testFindAndSetAttributesResourceInstance",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerResourceTest.java",
+      "rank": 22,
+      "risk": 0.7185,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.boundary.FilterConfiguratorTest.testSetFilterConfigsPackage",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/boundary/FilterConfiguratorTest.java",
+      "rank": 23,
+      "risk": 0.7143,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.FilterConfigTest.testGetExclude",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/entity/FilterConfigTest.java",
+      "rank": 24,
+      "risk": 0.7059,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerEventTest.testFindEvents",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerEventTest.java",
+      "rank": 25,
+      "risk": 0.7017,
+      "static_signals": [
+        "subprocess_db"
+      ],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.ui.graph.boundary.GraphCreatorTest.testBuildJSONNodes",
+      "file": "src/test/java/de/strullerbaumann/visualee/ui/graph/boundary/GraphCreatorTest.java",
+      "rank": 26,
+      "risk": 0.6933,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.FilterConfigTest.testSetExclude",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/entity/FilterConfigTest.java",
+      "rank": 27,
+      "risk": 0.6933,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.FilterConfigTest.testSetType",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/entity/FilterConfigTest.java",
+      "rank": 28,
+      "risk": 0.6933,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.maven.PluginTest.testCreateDirs",
+      "file": "src/test/java/de/strullerbaumann/visualee/maven/PluginTest.java",
+      "rank": 29,
+      "risk": 0.6891,
+      "static_signals": [
+        "file_io"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerInstanceTest.testFindAndSetAttributesSetInstanceGeneric",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerInstanceTest.java",
+      "rank": 30,
+      "risk": 0.6849,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.FilterConfigTest.testGetType",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/entity/FilterConfigTest.java",
+      "rank": 31,
+      "risk": 0.6849,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.source.boundary.JavaSourceContainerTest.testGetJavaSourceByName",
+      "file": "src/test/java/de/strullerbaumann/visualee/source/boundary/JavaSourceContainerTest.java",
+      "rank": 32,
+      "risk": 0.6597,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.SourcecodeFilterTest.testIsOkExcludeFalse",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/entity/SourcecodeFilterTest.java",
+      "rank": 33,
+      "risk": 0.6555,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.source.entity.JavaSourceTest.testGetDependenciesOfType",
+      "file": "src/test/java/de/strullerbaumann/visualee/source/entity/JavaSourceTest.java",
+      "rank": 34,
+      "risk": 0.6471,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.ui.graph.boundary.GraphCreatorTest.testBuildJSONNode",
+      "file": "src/test/java/de/strullerbaumann/visualee/ui/graph/boundary/GraphCreatorTest.java",
+      "rank": 35,
+      "risk": 0.6261,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerInstanceTest.testFindAndSetAttributesSetInstance",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerInstanceTest.java",
+      "rank": 36,
+      "risk": 0.6261,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.dependency.boundary.DependencyContainerTest.testFindAllDependenciesWith",
+      "file": "src/test/java/de/strullerbaumann/visualee/dependency/boundary/DependencyContainerTest.java",
+      "rank": 37,
+      "risk": 0.6176,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.SourcecodeFilterTest.testIsOkIncludeFalse",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/entity/SourcecodeFilterTest.java",
+      "rank": 38,
+      "risk": 0.605,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.JavaSourceInspectorTest.testSetGroupNrs",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/JavaSourceInspectorTest.java",
+      "rank": 39,
+      "risk": 0.6008,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.source.entity.JavaSourceTest.testGetEscapedSourceCode",
+      "file": "src/test/java/de/strullerbaumann/visualee/source/entity/JavaSourceTest.java",
+      "rank": 40,
+      "risk": 0.6008,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.source.entity.JavaSourceTest.testGetSourceCodeWithoutComments",
+      "file": "src/test/java/de/strullerbaumann/visualee/source/entity/JavaSourceTest.java",
+      "rank": 41,
+      "risk": 0.6008,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.source.boundary.JavaSourceContainerTest.testAddNullJavaSource",
+      "file": "src/test/java/de/strullerbaumann/visualee/source/boundary/JavaSourceContainerTest.java",
+      "rank": 42,
+      "risk": 0.5882,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerInjectTest.testFindEventNamedClass",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerInjectTest.java",
+      "rank": 43,
+      "risk": 0.584,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerInjectTest.testFindAndSetAttributesInjectSetterWithAnnotations",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerInjectTest.java",
+      "rank": 44,
+      "risk": 0.5672,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.JavaSourceInspectorTest.testFindAndSetAttributesIgnoreCommentBlocks",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/JavaSourceInspectorTest.java",
+      "rank": 45,
+      "risk": 0.5588,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerEJBTest.testFindAndSetAttributesEJBWithParameter",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerEJBTest.java",
+      "rank": 46,
+      "risk": 0.542,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.ui.graph.control.DescriptionTest.testGenerateDescription",
+      "file": "src/test/java/de/strullerbaumann/visualee/ui/graph/control/DescriptionTest.java",
+      "rank": 47,
+      "risk": 0.542,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.boundary.FilterContainerTest.testIsOkExcludeFalse",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/boundary/FilterContainerTest.java",
+      "rank": 48,
+      "risk": 0.5252,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.PackageFilterTest.testIsOkExcludeTrue",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/entity/PackageFilterTest.java",
+      "rank": 49,
+      "risk": 0.5126,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.boundary.FilterContainerTest.testIsOkExcludeTrue",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/boundary/FilterContainerTest.java",
+      "rank": 50,
+      "risk": 0.5084,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerEJBTest.testFindAndSetAttributesSetEJBPackageView",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerEJBTest.java",
+      "rank": 51,
+      "risk": 0.5042,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.PackageFilterTest.testIsOkExcludeFalse",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/entity/PackageFilterTest.java",
+      "rank": 52,
+      "risk": 0.5042,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.ui.graph.boundary.GraphCreatorTest.testBuildJSONLinks",
+      "file": "src/test/java/de/strullerbaumann/visualee/ui/graph/boundary/GraphCreatorTest.java",
+      "rank": 53,
+      "risk": 0.5,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerEventTest.testIsRelevantType",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerEventTest.java",
+      "rank": 54,
+      "risk": 0.5,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.FilterConfigTest.testSetFilterToken",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/entity/FilterConfigTest.java",
+      "rank": 55,
+      "risk": 0.4916,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.ExaminerTest.testCountChar",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/ExaminerTest.java",
+      "rank": 56,
+      "risk": 0.4874,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.PackageFilterTest.testIsOkIncludeTrue",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/entity/PackageFilterTest.java",
+      "rank": 57,
+      "risk": 0.4874,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.PackageFilterTest.testIsOkIncludeFalse",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/entity/PackageFilterTest.java",
+      "rank": 58,
+      "risk": 0.4832,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerEJBTest.testFindAndSetAttributesEJBSetterWithAnnotations",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerEJBTest.java",
+      "rank": 59,
+      "risk": 0.4832,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.FilterConfigTest.testGetFilterToken",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/entity/FilterConfigTest.java",
+      "rank": 60,
+      "risk": 0.479,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerEventTest.testgetTypeFromToken",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerEventTest.java",
+      "rank": 61,
+      "risk": 0.4706,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.ClassFilterTest.testIsOkExcludeFalse",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/entity/ClassFilterTest.java",
+      "rank": 62,
+      "risk": 0.4706,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.JavaSourceInspectorTest.testFindAndSetAttributesIgnoreComments",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/JavaSourceInspectorTest.java",
+      "rank": 63,
+      "risk": 0.458,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.ClassFilterTest.testIsOkExcludeTrue",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/entity/ClassFilterTest.java",
+      "rank": 64,
+      "risk": 0.458,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.SourcecodeFilterTest.testGetType",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/entity/SourcecodeFilterTest.java",
+      "rank": 65,
+      "risk": 0.4538,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.ClassFilterTest.testGetType",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/entity/ClassFilterTest.java",
+      "rank": 66,
+      "risk": 0.4538,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.ClassFilterTest.testIsOkIncludeFalse",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/entity/ClassFilterTest.java",
+      "rank": 67,
+      "risk": 0.4496,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.ExaminerTest.testGetClassBody",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/ExaminerTest.java",
+      "rank": 68,
+      "risk": 0.4412,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.ExaminerTest.testCleanupGeneric",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/ExaminerTest.java",
+      "rank": 69,
+      "risk": 0.4412,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.SourcecodeFilterTest.testIsOkExcludeTrue",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/entity/SourcecodeFilterTest.java",
+      "rank": 70,
+      "risk": 0.437,
+      "static_signals": [
+        "subprocess_db"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.boundary.FilterContainerTest.testIsOkIncludeFalse",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/boundary/FilterContainerTest.java",
+      "rank": 71,
+      "risk": 0.4328,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.jpa.JPAExaminerTest.testFindAndSetAttributesIgnoreCommentBlocks",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/jpa/JPAExaminerTest.java",
+      "rank": 72,
+      "risk": 0.4286,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerResourceTest.testIsRelevantType",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerResourceTest.java",
+      "rank": 73,
+      "risk": 0.4286,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.entity.ClassFilterTest.testIsOkIncludeTrue",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/entity/ClassFilterTest.java",
+      "rank": 74,
+      "risk": 0.4286,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerInjectTest.testFindAndSetAttributesSetInject",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerInjectTest.java",
+      "rank": 75,
+      "risk": 0.4286,
+      "static_signals": [
+        "subprocess_db"
+      ],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerInstanceTest.testIsRelevantType",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerInstanceTest.java",
+      "rank": 76,
+      "risk": 0.4286,
+      "static_signals": [
+        "unordered_collection"
+      ],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.ExaminerTest.testExtractClassInstanceOrEvent",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/ExaminerTest.java",
+      "rank": 77,
+      "risk": 0.4202,
+      "static_signals": [],
+      "known_flaky": null
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.examiner.cdi.ExaminerEJBTest.testFindAndSetAttributesSetEJB",
+      "file": "src/test/java/de/strullerbaumann/visualee/examiner/cdi/ExaminerEJBTest.java",
+      "rank": 78,
+      "risk": 0.416,
+      "static_signals": [
+        "subprocess_db"
+      ],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.filter.boundary.FilterContainerTest.testIsOkIncludeTrue",
+      "file": "src/test/java/de/strullerbaumann/visualee/filter/boundary/FilterContainerTest.java",
+      "rank": 79,
+      "risk": 0.416,
+      "static_signals": [],
+      "known_flaky": "OD"
+    },
+    {
+      "test_id": "de.strullerbaumann.visualee.dependency.boundary.DependencyContainerTest.testGetRelevantClassesDirectlyConnected",
+      "file": "src/test/java/de/strullerbaumann/visualee/dependency/boundary/DependencyContainerTest.java",
+      "rank": 80,
+      "risk": 0.416,
+      "static_signals": [],
+      "known_flaky": "OD"
+    }
+  ]
+}
