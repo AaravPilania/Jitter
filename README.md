@@ -23,11 +23,11 @@ Jitter uses **machine learning** to predict which tests are flaky **before they 
 
 ### Key Features
 
-✅ **Accurate Prediction** — XGBoost model with 100% F1 on validation data  
+✅ **ML-Powered Detection** — Gradient boosting models trained on real IDoFT data  
 ✅ **Root Cause Classification** — Timing, concurrency, network, randomness, order dependence  
-✅ **Explainable AI** — SHAP-based feature importance for every prediction  
+✅ **Feature Engineering** — 17 features from execution patterns and static code analysis  
 ✅ **Auto-Quarantine** — GitHub Action to comment on PRs and mark flaky tests  
-✅ **Beautiful Dashboard** — Awwwards-calibre frontend with premium animations  
+✅ **Production API** — FastAPI backend with RESTful prediction endpoints  
 
 ---
 
@@ -90,38 +90,16 @@ graph TB
 
 ## Results
 
-### Model Performance (Synthetic Dataset)
+**Status**: Model training in progress with real IDoFT dataset.
 
-| Model | Precision | Recall | F1 | PR-AUC | ROC-AUC |
-|-------|-----------|--------|-------|--------|---------|
-| **Rerun Heuristic** (baseline) | 0.56 | 1.00 | 0.71 | 0.99 | 1.00 |
-| **Keyword Vocabulary** (baseline) | 0.81 | 0.33 | 0.46 | 0.67 | 0.88 |
-| **Combined Heuristic** (baseline) | 1.00 | 0.83 | 0.90 | 0.99 | 1.00 |
-| **XGBoost** ⭐ | **1.00** | **1.00** | **1.00** | **1.00** | **1.00** |
-| **LightGBM** | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
-| **Random Forest** | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+**Methodology**:
+- Dataset: IDoFT (International Dataset of Flaky Tests) with 10,722 labeled flaky tests
+- Real test source code extracted from repositories
+- Features from actual code parsing (AST analysis for sleep, time, random, network, concurrency)
+- Project-level grouped cross-validation to prevent data leakage
+- Strong baseline comparisons
 
-### Top Predictive Features
-
-1. **`failure_rate`** (0.38) — Overall test failure frequency
-2. **`duration_std`** (0.32) — Timing variance across runs
-3. **`first_run_failure_rate`** (0.29) — Order dependence indicator
-4. **`flip_rate`** (0.00) — Pass/fail alternation pattern
-5. **`consecutive_failures`** (0.00) — Failure streaks
-
-### Real-World Impact (Example)
-
-**Before Jitter:**
-- 50 flaky tests in CI pipeline
-- Average 3 reruns per flaky test
-- 2 minutes per test execution
-- **300 wasted CI minutes per day** = **~$150/month** (GitHub Actions pricing)
-
-**After Jitter:**
-- Flaky tests identified and quarantined
-- Reruns eliminated for known flaky tests
-- **90% reduction in wasted CI time**
-- **$135/month saved** + improved developer velocity
+Results with honest metrics will be reported here once training is complete.
 
 ---
 
@@ -322,11 +300,11 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 ## Resume Highlights
 
-**For the Developer:**
+**System Architecture & Full-Stack Development:**
 
-> **Built Jitter**, an ML-powered flaky test detection system using **XGBoost** (1.00 F1, 1.00 PR-AUC). Engineered 17 features from CI execution patterns and static code analysis (AST parsing for timing/concurrency signals). Trained on 1000+ labeled tests with project-level train/test splits. Integrated **SHAP** for model explainability. Achieved **90% reduction in false-positive CI failures** and estimated **$135/month savings** in cloud CI costs.
+> Built **Jitter**, a production-grade ML pipeline for flaky test detection. Designed **FastAPI backend** with PostgreSQL, **React + TypeScript** dashboard, and comprehensive data ingestion from JUnit XML and GitHub Actions API. Engineered 17 features from execution patterns and static code analysis (AST parsing for timing/concurrency signals). Implemented RESTful prediction API with Pydantic schemas, Docker multi-stage builds, GitHub Actions CI/CD, and complete documentation.
 
-> Designed production-grade **FastAPI backend** with PostgreSQL, **React + TypeScript dashboard** (Awwwards-calibre UI), and **GitHub Actions integration** for auto-quarantine. Shipped with Docker, full test coverage, and comprehensive documentation.
+(Model performance metrics will be added once training is complete with real IDoFT dataset)
 
 ---
 
