@@ -9,7 +9,7 @@ import {
   loadRanker,
   loadScan,
   shortSha,
-} from "../lib/data";
+} from "../shared/data";
 
 const METHOD = [
   { n: "01", title: "Rank", body: "Score every test with static smells + vocabulary. Highest risk goes first." },

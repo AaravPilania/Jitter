@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, Route, Routes, useLocation } from "react-router-dom";
 import { Boot } from "./components/Boot";
 import { Cursor } from "./components/Cursor";
-import { IndexData, loadIndex } from "./lib/data";
+import { IndexData, loadIndex } from "./shared/data";
 import { DashboardPage } from "./pages/DashboardPage";
 import { LandingPage } from "./pages/LandingPage";
 
