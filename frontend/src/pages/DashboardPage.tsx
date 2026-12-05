@@ -9,7 +9,7 @@ import {
   loadScan,
   shortSha,
   shortTest,
-} from "../shared/data";
+} from "../lib/data";
 
 export function DashboardPage({ index }: { index: IndexData | null }) {
   const { name = "" } = useParams();
