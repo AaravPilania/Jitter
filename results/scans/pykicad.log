@@ -1,0 +1,117 @@
+[jitter] repo=https://github.com/dvc94ch/pykicad sha=cdebcaeb4ab6 build=pytest
+[jitter] discovered 48 tests statically; ranked with hybrid ranker (LightGBM on static features + TF-IDF vocabulary LR), trained on IDoFT excluding the 16 end-to-end projects
+[jitter] environment ready in 1.4s
+[jitter] original order: 48 results, 48 passed, 1.0s
+[jitter] reversed run seed=reverse: 27 failures, 2.6s
+[jitter] shuffled run seed=1: 27 failures, 2.3s
+[jitter] shuffled run seed=2: 22 failures, 1.7s
+[jitter] shuffled run seed=3: 22 failures, 2.2s
+[jitter] shuffled run seed=4: 26 failures, 1.6s
+[jitter] replayed seed=reverse: 27 failures
+[jitter] replayed seed=1: 27 failures
+[jitter] replayed seed=2: 22 failures
+[jitter] replayed seed=3: 22 failures
+[jitter] replayed seed=4: 26 failures
+[jitter] targeted reruns: 38 tests x 5
+[jitter] targeted reruns under cpu stress (stress-ng --cpu 4 --cpu-load 100): 38 tests x 5
+[jitter] done: 28 flaky tests confirmed in 57.9s
+
+================================================================================================
+Jitter 0.3.0  https://github.com/dvc94ch/pykicad  @ cdebcaeb4ab6  [pytest]
+================================================================================================
+MODE: ACTIVE  tests discovered=48  executed=48  runs=50  test executions=1012  wall=57.9s
+ranking model: hybrid ranker (LightGBM on static features + TF-IDF vocabulary LR), trained on IDoFT excluding the 16 end-to-end projects
+known flaky (from idoft): 28
+
+CONFIRMED FLAKY: 28   causes: {"order-dependent": 28}
+ rank  cause                  kind        found     test
+    1  order-dependent        OD-victim   suite     tests/test_pcb.py::PcbTests::test_minimal_pcb  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+    2  order-dependent        OD-victim   suite     tests/test_pcb.py::PcbTests::test_num_nets  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+    3  order-dependent        OD-victim   suite     tests/test_pcb.py::NetClassTests::test_with_net  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 5/5, shuffled 5/5, subset 0/5, subset+cpu 0/5
+    4  order-dependent        OD-victim   suite     tests/test_pcb.py::NetClassTests::test_without_net  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 5/5, shuffled 5/5, subset 0/5, subset+cpu 0/5
+    5  order-dependent        OD-victim   suite     tests/test_pcb.py::PcbTests::test_layers  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+    7  order-dependent        OD-victim   suite     tests/test_pcb.py::PcbTests::test_single_module  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+    8  order-dependent        OD-victim   suite     tests/test_pcb.py::PcbTests::test_comment  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+   11  order-dependent        OD-victim   suite     tests/test_module.py::PadTests::test_pad  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 5/5, shuffled 5/5, subset 5/5, subset+cpu 5/5
+   12  order-dependent        OD-victim   suite     tests/test_module.py::PolygonTests::test_polygon  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 4/5, shuffled 4/5, subset 5/5, subset+cpu 5/5
+   13  order-dependent        OD-victim   suite     tests/test_pcb.py::NetClassTests::test_with_multiple_nets  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 5/5, shuffled 5/5, subset 0/5, subset+cpu 0/5
+   14  order-dependent        OD-victim   suite     tests/test_module.py::DrillTests::test_drill_offset  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 5/5, shuffled 5/5, subset 5/5, subset+cpu 5/5
+   15  order-dependent        OD-victim   suite     tests/test_module.py::PadTests::test_pad_with_drill  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 5/5, shuffled 5/5, subset 5/5, subset+cpu 5/5
+   18  order-dependent        OD-victim   suite     tests/test_pcb.py::ZoneTests::test_parse  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 5/5, shuffled 5/5, subset 5/5, subset+cpu 5/5
+   21  order-dependent        OD-victim   suite     tests/test_pcb.py::PcbTests::test_page  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 3/5, shuffled 3/5, subset 0/5, subset+cpu 0/5
+   24  order-dependent        OD-victim   suite     tests/test_pcb.py::NetClassTests::test_parse  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 0/1, repeat-2nd 0/1, replay 5/5, shuffled 5/5, subset 0/5, subset+cpu 0/5
+   26  order-dependent        OD-victim   suite     tests/test_module.py::NetTests::test_net_auto_numbering  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 2/5, shuffled 2/5, subset 5/5, subset+cpu 5/5
+   27  order-dependent        OD-victim   suite     tests/test_module.py::TextTests::test_text_with_thickness  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 5/5, shuffled 5/5, subset 5/5, subset+cpu 5/5
+   28  order-dependent        OD-victim   suite     tests/test_module.py::TextTests::test_text_with_justify  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 5/5, shuffled 5/5, subset 5/5, subset+cpu 5/5
+   31  order-dependent        OD-victim   suite     tests/test_module.py::PadTests::test_pad_with_multiple_layers  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 5/5, shuffled 5/5, subset 5/5, subset+cpu 5/5
+   32  order-dependent        OD-victim   suite     tests/test_module.py::DrillTests::test_drill  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 5/5, shuffled 5/5, subset 5/5, subset+cpu 5/5
+   33  order-dependent        OD-victim   suite     tests/test_module.py::DrillTests::test_drill_oval  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 5/5, shuffled 5/5, subset 5/5, subset+cpu 5/5
+   34  order-dependent        OD-victim   suite     tests/test_module.py::ModuleTests::test_module  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 5/5, shuffled 5/5, subset 5/5, subset+cpu 5/5
+   38  order-dependent        OD-victim   suite     tests/test_module.py::CurveTests::test_curve  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 5/5, shuffled 5/5, subset 5/5, subset+cpu 5/5
+   41  order-dependent        OD-victim   suite     tests/test_module.py::TextTests::test_text  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 5/5, shuffled 5/5, subset 5/5, subset+cpu 5/5
+   42  order-dependent        OD-victim   suite     tests/test_module.py::TextTests::test_text_with_hide  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 5/5, shuffled 5/5, subset 5/5, subset+cpu 5/5
+   43  order-dependent        OD-victim   suite     tests/test_module.py::LineTests::test_line  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 5/5, shuffled 5/5, subset 5/5, subset+cpu 5/5
+   47  order-dependent        OD-victim   suite     tests/test_module.py::TextTests::test_text_with_rotation  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 5/5, shuffled 5/5, subset 5/5, subset+cpu 5/5
+   48  order-dependent        OD-victim   suite     tests/test_module.py::ModelTests::test_model  [IDoFT:OD-Vic]
+       passes in the original order and in isolation, fails only after certain other tests run first; reproduced by replaying the failing order; fails deterministically in a fixed subset order
+       failed/runs by mode: isolated 0/1, original 0/1, repeat-1st 1/1, repeat-2nd 1/1, replay 5/5, shuffled 5/5, subset 5/5, subset+cpu 5/5
+
+prioritisation vs random (known_flaky, n=28): reach all in 48 ranked tests / 0.39s  vs random expected 47.3 tests / 0.39s
+
+prioritisation vs random (confirmed_flaky, n=28): reach all in 48 ranked tests / 0.39s  vs random expected 47.3 tests / 0.39s
+
+report written to results/scans/pykicad.json
