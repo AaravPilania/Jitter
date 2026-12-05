@@ -9,7 +9,7 @@ import {
   loadScan,
   shortSha,
   shortTest,
-} from "../lib/data";
+} from "../shared/data";
 
 export function DashboardPage({ index }: { index: IndexData | null }) {
   const { name = "" } = useParams();
@@ -28,7 +28,9 @@ export function DashboardPage({ index }: { index: IndexData | null }) {
   }, [name]);
 
   const runLabels = useMemo(() => report?.runs?.map((r) => r.label) || [], [report]);
-  const causes = Object.entries(report?.cause_counts || {}).sort((a, b) => b[1] - a[1]);
+  const causes: Array<[string, number]> = Object.entries(report?.cause_counts || {})
+    .map(([k, v]) => [k, Number(v)] as [string, number])
+    .sort((a, b) => b[1] - a[1]);
   const known = report?.prioritisation?.known_flaky;
   const summary = index?.projects.find((p) => p.name === name);
 

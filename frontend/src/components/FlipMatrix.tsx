@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { FlakyTest, shortTest } from "../lib/data";
+import { FlakyTest, shortTest } from "../shared/data";
 
 type Props = {
   tests: FlakyTest[];
