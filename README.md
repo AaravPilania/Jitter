@@ -18,7 +18,40 @@ jitter scan https://github.com/spulec/freezegun --rev b46da782a7a051081fd5157774
 
 Static-only mode is labelled as such when a suite cannot be executed.
 
-## Honest headline numbers
+## Results at a glance
+
+![Budget curve, project-grouped CV](docs/figures/budget_curve_cv.png)
+
+Every curve is out-of-fold: the projects being scored were never in training. One command regenerates the
+curves, the tables below, and `data/results/generalisation.json` (about 6 min on 8 CPU cores):
+
+```bash
+python scripts/eval_generalisation.py --seeds 0,1
+```
+
+**Same 423 held-out projects, seed 0** (seed 1 agrees, both in the JSON). Frac@80% = share of each suite run, in ranked order, before 80% of its known flaky tests have run (mean over projects, 95% bootstrap CI over projects). Tests ratio = total tests run to reach 80%, summed over projects, divided by random order's.
+
+| Ranker | Frac suite @80% | Tests vs random @80% |
+|---|---|---|
+| Random order (sampled) | 0.650 [0.626, 0.674] | 1.039 [0.977, 1.103] |
+| Longest test first | 0.551 [0.524, 0.579] | 0.808 [0.718, 0.899] |
+| Smell heuristic | 0.550 [0.523, 0.578] | 0.712 [0.599, 0.819] |
+| **Jitter `xgb_rich`** | **0.497 [0.470, 0.526]** | **0.692 [0.573, 0.798]** |
+
+Paired by project, `xgb_rich` minus the smell heuristic is **−0.053 [−0.083, −0.023]** on frac@80% (both seeds). On the size-weighted tests ratio the gap over the heuristic is **not** significant (0.972 [0.823, 1.133]): on the largest suites a good smell heuristic is about as useful. Recency or most-failed baselines are not shown because IDoFT has no CI run history, so they can't be computed honestly here.
+
+**Cross-language transfer.** The model was trained on one language only and scored on every project of the other (no project overlap):
+
+![Budget curve, cross-language transfer](docs/figures/budget_curve_transfer.png)
+
+| Split (seed 0) | Held-out projects | `xgb_rich` frac@80% | Random | Paired Δ vs heuristic | Paired Δ vs random |
+|---|---|---|---|---|---|
+| Train Java → test Python | 283 | 0.547 [0.510, 0.583] | 0.662 | −0.015 [−0.050, +0.021] | −0.116 [−0.156, −0.069] |
+| Train Python → test Java | 140 | 0.460 [0.414, 0.507] | 0.678 | −0.051 [−0.100, +0.000] | −0.217 [−0.271, −0.162] |
+
+Honest read: the ranker transfers across languages and clearly beats random order in both directions (both seeds). Its edge over the hand-written smell heuristic after transfer is small and only CI-clear in one of four seed × direction cases (seed 1 Java → Python: −0.041 [−0.076, −0.005]).
+
+## Honest headline numbers (training protocol)
 
 Produced by `scripts/train_ranker.py` / `scripts/eval_ranker.py`. Full tables: [`EXPERIMENTS.md`](EXPERIMENTS.md). Timestamped eval: `data/results/ranker_eval_2026-12-05T195754.289018+0000.json`.
 
@@ -38,7 +71,7 @@ Honest read: richer features give a modest gain on the headline reruns ratio (0.
 | 0 | 0.504 [0.477, 0.531] | 0.704 [0.601, 0.795] |
 | 1 | 0.500 [0.473, 0.528] | 0.680 [0.574, 0.781] |
 
-Seeds agree (overlapping CIs; Δfrac≈0.003). Extended sweeps / LTR / train-only priors did **not** beat `xgb_rich` on both seeds with clear CI evidence — artifact unchanged. Held-out `jitter scan` freezegun (model never trained on it): 67 vs 87.2 tests to reach 80% of 14 known flaky (`data/results/e2e_holdout_freezegun.json`).
+Seeds agree (overlapping CIs; Δfrac≈0.003). Extended sweeps / LTR / train-only priors did **not** beat `xgb_rich` on both seeds with clear CI evidence — artifact unchanged. A single held-out `jitter scan` on freezegun (14 known flaky) is in `EXPERIMENTS.md`; one project is too noisy to quote as a headline.
 
 **Active scans on real IDoFT commits (8 projects, Python + Java):** 212 flaky tests confirmed (206 also in IDoFT), 28,218 test executions, 279s wall. Example: `http-request` 28/28 known OD victims; `visualee` 47/47; `freezegun` 13 confirmed (12 overlap).
 
@@ -51,6 +84,7 @@ python scripts/enrich_idoft_sources.py
 python scripts/train_ranker.py --optuna-trials 8
 python scripts/eval_ranker.py
 python scripts/sweep_and_verify.py --trials-per-round 12 --max-rounds 5 --seeds 0,1
+python scripts/eval_generalisation.py --seeds 0,1   # budget curves, baselines, cross-language transfer
 python scripts/run_idoft_e2e.py          # or --only freezegun,http-request,visualee
 python scripts/export_frontend_data.py
 cd frontend && npm ci && npm run build
@@ -62,6 +96,9 @@ Committed scan JSON lives in `results/scans/` and is mirrored to `frontend/publi
 ## CLI
 
 ```text
+jitter rank <path-or-github-url>     # risk order only, nothing is executed
+  --top N  --format ids|json  --out FILE  --rev SHA  --model PATH
+
 jitter scan <path-or-github-url>
   --rev SHA              pin a commit (required for fair IDoFT comparisons)
   --runs N               shuffled/reverse suite runs (default 5)
@@ -75,11 +112,24 @@ jitter scan <path-or-github-url>
   --out report.json
 ```
 
+## GitHub Action
+
+Puts the risk-ordered test list in a file and in the job summary. It is static only and never runs your tests. The `jitter rank` command it wraps is covered by `tests/test_scan_e2e.py`.
+
+```yaml
+- uses: actions/checkout@v4
+- id: jitter
+  uses: AaravPilania/Jitter@main
+  with: { path: ".", top: "50" }
+- run: pytest $(cat ${{ steps.jitter.outputs.order-file }})   # pytest repos; or feed it to a rerun job
+```
+
+
 ## Resume bullets (from these numbers only)
 
 - Built a project-grouped XGBoost flaky-test risk ranker on **253,391 IDoFT tests** (`xgb_rich`); dual-seed CV (seeds 0/1) needs **~50% of each suite** to surface 80% of known flaky tests and **~0.69×** the reruns of a random order (`dual_seed_eval.json`).
 - Versus the prior hybrid (0.75×), rich-feature XGB remains ahead on the same protocol; Optuna + learning-to-rank sweeps plateaued without a CI-clear win over `xgb_rich` (`dual_seed_eval.json` decisions).
-- Ran held-out active detection on freezegun with the e2e holdout model: **67 vs 87.2** tests to reach 80% of 14 known flaky (`e2e_holdout_freezegun.json`).
+- Showed cross-language generalisation: trained only on Python, the ranker reaches 80% of known flaky tests in **46% of each Java suite vs 68% for random order** (140 unseen projects; paired Δ −0.22 [−0.27, −0.16]); Java → Python 0.55 vs 0.66 (`generalisation.json`).
 
 ## Layout
 

@@ -1,0 +1,29 @@
+name: Jitter flaky-test risk order
+description: Rank the repository's tests by predicted flakiness risk (static only, nothing is executed).
+inputs:
+  path:
+    description: Repository path to rank
+    default: "."
+  top:
+    description: Keep only the first N tests (empty = all)
+    default: ""
+  out:
+    description: Output file (one test id per line, highest risk first)
+    default: jitter-order.txt
+outputs:
+  order-file:
+    description: Path of the ranked test list
+    value: ${{ inputs.out }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+    - shell: bash
+      run: pip install -q "${{ github.action_path }}"
+    - shell: bash
+      run: |
+        jitter rank "${{ inputs.path }}" ${{ inputs.top && format('--top {0}', inputs.top) || '' }} --out "${{ inputs.out }}"
+        echo "### Jitter: highest-risk tests" >> "$GITHUB_STEP_SUMMARY"
+        head -n 20 "${{ inputs.out }}" | sed 's/^/- `/; s/$/`/' >> "$GITHUB_STEP_SUMMARY"

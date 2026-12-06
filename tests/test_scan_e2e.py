@@ -1,4 +1,5 @@
 """End-to-end: actually run the fixture suite with shuffled orders and check what Jitter confirms."""
+import json
 import shutil
 from pathlib import Path
 
@@ -43,3 +44,18 @@ def test_static_only_mode_is_labelled(tmp_path):
     assert rep["static_only_reason"]
     assert rep["flaky_tests"] == []
     assert len(rep["ranking"]) == 5
+
+
+def test_rank_cli_outputs_full_risk_order(tmp_path, capsys):
+    from jitter.cli import main
+
+    repo = tmp_path / "py_flaky"
+    shutil.copytree(FIXTURE, repo, ignore=shutil.ignore_patterns(".jitter", "__pycache__"))
+    out = tmp_path / "order.txt"
+    assert main(["rank", str(repo), "--out", str(out)]) == 0
+    ids = out.read_text().split()
+    assert len(ids) == 5 and len(set(ids)) == 5
+    assert main(["rank", str(repo), "--format", "json", "--top", "2"]) == 0
+    rows = json.loads(capsys.readouterr().out)
+    assert [r["test_id"] for r in rows] == ids[:2]
+    assert rows[0]["risk"] >= rows[1]["risk"]

@@ -111,6 +111,46 @@ Seeds **agree** for `xgb_rich` (overlapping CIs; Δfrac≈0.003). No challenger 
 ### Held-out e2e scan
 `jitter scan` freezegun @ `b46da782…` with `data/models/ranker_e2e_holdout.joblib` (freezegun excluded from training): known-flaky reach@80% = **67 ranked vs 87.2 random** (ratio 0.77); reach@50% = 22 vs 50.9. JSON: `data/results/e2e_holdout_freezegun.json`, report `results/scans/freezegun_holdout_v2.json`.
 
+## Held-out generalisation + budget curves
+
+Script: `scripts/eval_generalisation.py --seeds 0,1` → `data/results/generalisation.json`, `docs/figures/budget_curve_cv.png`, `docs/figures/budget_curve_transfer.png`. Model: `xgb_rich` hyperparameters (`BASELINE_CLF`), refit on each training split. Each split asserts that no project is in both train and test. CIs: bootstrap over projects (2,000). Paired deltas resample projects jointly for both rankers. Wall time for both seeds: about 6 min on 8 cores.
+
+Run note: `idoft_sources.csv.gz` is a regenerable intermediate that isn't committed, and it wasn't present for this run, so source-derived extras fell back to the token column (`sweep_and_verify.load_frame`). The grouped-CV row still reproduces the committed headline: 0.497 [0.470, 0.526] here vs 0.498 [0.470, 0.526] in `ranker_eval.json`.
+
+| Protocol | Seed | Ranker | Frac @80% | Tests vs random @80% | Projects |
+|---|---|---|---|---|---|
+| Grouped 5-fold CV | 0 | xgb_rich | 0.497 [0.470, 0.526] | 0.692 [0.573, 0.798] | 423 |
+| | 0 | heuristic | 0.550 [0.523, 0.578] | 0.712 [0.599, 0.819] | 423 |
+| | 0 | longest first | 0.551 [0.524, 0.579] | 0.808 [0.718, 0.899] | 423 |
+| | 0 | random (sampled) | 0.650 [0.626, 0.674] | 1.039 [0.977, 1.103] | 423 |
+| | 1 | xgb_rich | 0.497 [0.470, 0.526] | 0.704 [0.601, 0.808] | 423 |
+| | 1 | heuristic | 0.550 [0.522, 0.579] | 0.725 [0.619, 0.834] | 423 |
+| Java → Python | 0 | xgb_rich | 0.547 [0.510, 0.583] | 0.766 [0.671, 0.873] | 283 |
+| | 0 | heuristic | 0.562 [0.526, 0.594] | 0.824 [0.738, 0.920] | 283 |
+| | 1 | xgb_rich | 0.543 [0.509, 0.580] | 0.759 [0.661, 0.859] | 283 |
+| | 1 | heuristic | 0.584 [0.548, 0.618] | 0.858 [0.765, 0.959] | 283 |
+| Python → Java | 0 | xgb_rich | 0.460 [0.414, 0.507] | 0.660 [0.570, 0.762] | 140 |
+| | 0 | heuristic | 0.511 [0.460, 0.560] | 0.719 [0.589, 0.865] | 140 |
+| | 1 | xgb_rich | 0.460 [0.416, 0.507] | 0.707 [0.603, 0.815] | 140 |
+| | 1 | heuristic | 0.499 [0.451, 0.548] | 0.691 [0.568, 0.805] | 140 |
+
+Paired, xgb_rich minus baseline, frac@80% (negative = fewer tests). The second number in each cell is the paired size-weighted tests ratio.
+
+| Protocol | Seed | vs heuristic | vs longest first | vs random |
+|---|---|---|---|---|
+| Grouped CV | 0 | −0.053 [−0.083, −0.023] · 0.972 [0.823, 1.133] | −0.054 [−0.079, −0.027] · 0.856 [0.722, 0.984] | −0.153 [−0.186, −0.116] · 0.666 [0.540, 0.803] |
+| Grouped CV | 1 | −0.053 [−0.083, −0.023] · 0.972 [0.825, 1.124] | −0.053 [−0.079, −0.027] · 0.869 [0.739, 1.001] | −0.167 [−0.204, −0.133] · 0.693 [0.573, 0.800] |
+| Java → Python | 0 | −0.015 [−0.050, +0.021] · 0.929 [0.846, 1.016] | −0.020 [−0.054, +0.012] · 0.969 [0.874, 1.070] | −0.116 [−0.156, −0.069] · 0.756 [0.649, 0.880] |
+| Java → Python | 1 | −0.041 [−0.076, −0.005] · 0.885 [0.808, 0.963] | −0.029 [−0.060, +0.003] · 0.947 [0.856, 1.043] | −0.127 [−0.169, −0.084] · 0.810 [0.689, 0.942] |
+| Python → Java | 0 | −0.051 [−0.100, +0.000] · 0.918 [0.795, 1.074] | −0.056 [−0.101, −0.011] · 0.808 [0.718, 0.920] | −0.217 [−0.271, −0.162] · 0.625 [0.523, 0.732] |
+| Python → Java | 1 | −0.039 [−0.093, +0.014] · 1.024 [0.871, 1.218] | −0.058 [−0.103, −0.014] · 0.870 [0.735, 1.007] | −0.207 [−0.269, −0.146] · 0.717 [0.597, 0.842] |
+
+What this shows:
+- The ranker beats random order in every protocol and seed, with CIs well clear of zero.
+- Within the training protocol, it beats the smell heuristic per project (−5.3 points). It does **not** clearly beat the heuristic on the size-weighted tests ratio, so on the largest suites the heuristic is competitive.
+- After cross-language transfer, the margin over the heuristic shrinks and is CI-clear in only 1 of 4 cases.
+- History baselines (recency, most-failed) can't be computed because IDoFT has no CI history.
+
 ## Active detection on real IDoFT projects
 
 Script: `scripts/run_idoft_e2e.py`. Each row is one `jitter scan <url> --rev <sha> --known idoft` run. Confirmed = observed pass/fail flip under shuffle / reverse / replay / stress / isolation / repeat-in-session.
@@ -159,6 +199,8 @@ Confirms three planted flakes with the right causes: `test_a_victim` (OD-victim)
 
 ## What is still weak / missing
 
+- No evaluation yet against a second labelled corpus (for example FlakeFlagger's rerun-based labels) or against CI-history baselines.
+- Against the smell heuristic, the size-weighted gain is not significant, and after cross-language transfer the gain is small.
 - Cross-project PR-AUC (~0.08) is better than prevalence (~0.015) but still not a detection score — cite within-project frac/reruns.
 - Category classifier remains **experimental** (macro-F1 0.25); active evidence is the cause of record.
 - Calibrated stack / code-SVD did not beat `xgb_rich` on the headline metric.
