@@ -18,11 +18,15 @@ const LABELS: Record<string, string> = {
   hybrid_v1: "Previous hybrid",
   text: "TF-IDF + LR",
   code_ngrams: "Code char-ngrams",
+  code_svd: "Code SVD embedding",
   lgbm_tuned: "LightGBM tuned",
-  xgb_tuned: "XGBoost tuned",
+  lgbm_rich: "LightGBM rich",
+  xgb_tuned: "XGBoost tuned (v1)",
+  xgb_rich: "XGBoost rich",
   code_emb_lr: "Code embeddings + LR",
   codebert_lr: "CodeBERT + LR",
   fusion: "Fusion blend",
+  stack_calibrated: "Calibrated stack",
 };
 
 export function AblationBars({ rows }: { rows: AblationRow[] }) {

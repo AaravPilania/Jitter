@@ -15,7 +15,7 @@ import {
 } from "../lib/data";
 
 const METHOD = [
-  { n: "01", title: "Rank", body: "Score every test with tuned XGBoost on static + relative features. Highest risk goes first." },
+  { n: "01", title: "Rank", body: "Score every test with rich-feature XGBoost (static + source + relative ranks). Highest risk goes first." },
   { n: "02", title: "Shuffle", body: "Rerun the suite in reverse and random orders. Order-dependent victims flip." },
   { n: "03", title: "Replay", body: "Replay every failing order. If it fails again, the dependence is confirmed." },
   { n: "04", title: "Stress", body: "Rerun the top-ranked tests under CPU load. Timing and concurrency show up." },

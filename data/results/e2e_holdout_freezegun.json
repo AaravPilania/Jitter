@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-12-05T20:38:27.496991+00:00",
+  "project": "freezegun",
+  "sha": "b46da782a7a051081fd51577749cfc0074db0cc6",
+  "model": "xgb_rich ranker, trained on IDoFT excluding 17 e2e projects",
+  "model_path": "data/models/ranker_e2e_holdout.joblib",
+  "held_out": true,
+  "n_tests_executed": 111,
+  "n_known_flaky": 14,
+  "known_flaky_prioritisation": {
+    "n": 14,
+    "reach_50pct": {
+      "ranked_tests": 22,
+      "random_expected_tests": 50.9,
+      "ranked_seconds": 0.09,
+      "random_expected_seconds": 0.19
+    },
+    "reach_80pct": {
+      "ranked_tests": 67,
+      "random_expected_tests": 87.2,
+      "ranked_seconds": 0.27,
+      "random_expected_seconds": 0.33
+    },
+    "reach_100pct": {
+      "ranked_tests": 89,
+      "random_expected_tests": 101.7,
+      "ranked_seconds": 0.35,
+      "random_expected_seconds": 0.38
+    }
+  },
+  "ratio_80": 0.768348623853211,
+  "ratio_50": 0.43222003929273084,
+  "frac_suite_80": 0.6203703703703703,
+  "note": "Single held-out project; noisy vs cross-project CV aggregate."
+}

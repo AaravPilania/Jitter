@@ -50,6 +50,23 @@ def _print_summary(rep: dict) -> None:
                   f"{r['random_expected_tests']} tests / {r['random_expected_seconds']}s")
 
 
+def _rank(args) -> int:
+    cfg = ScanConfig(target=args.target, rev=args.rev, static_only=True, known=None, model_path=args.model)
+    rep = scan(cfg, log=lambda m: print(m, file=sys.stderr, flush=True))
+    rows = rep["ranking"][: args.top] if args.top else rep["ranking"]
+    if args.format == "json":
+        text = json.dumps([{k: r[k] for k in ("rank", "test_id", "file", "risk", "static_signals")} for r in rows],
+                          indent=2)
+    else:
+        text = "\n".join(r["test_id"] for r in rows)
+    if args.out:
+        Path(args.out).write_text(text + "\n")
+        print(f"{len(rows)} tests ranked -> {args.out}", file=sys.stderr)
+    else:
+        print(text)
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="jitter", description="Hybrid flaky-test detector")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -74,7 +91,18 @@ def main(argv=None) -> int:
     s.add_argument("--timeout", type=int, default=1800, help="per-run timeout in seconds")
     s.add_argument("--out", default="jitter-report.json")
     s.add_argument("--json", action="store_true", help="print the JSON report to stdout")
+    r = sub.add_parser("rank", help="print the risk-ordered test list without executing anything")
+    r.add_argument("target")
+    r.add_argument("--rev", help="commit/branch/tag to check out (URLs only)")
+    r.add_argument("--model", help="path to a ranker.joblib")
+    r.add_argument("--top", type=int, help="only the first N tests")
+    r.add_argument("--format", choices=("ids", "json"), default="ids",
+                   help="ids: one test id per line; json: rank, id, file, risk, signals")
+    r.add_argument("--out", help="write here instead of stdout")
     args = ap.parse_args(argv)
+
+    if args.cmd == "rank":
+        return _rank(args)
 
     cfg = ScanConfig(
         target=args.target, rev=args.rev, runs=args.runs, rerun_top=args.rerun_top, reruns=args.reruns,
